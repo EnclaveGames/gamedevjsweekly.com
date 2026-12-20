@@ -2,6 +2,15 @@
 import '../styles/global.sass'
 
 const { title, desc, image, noindex } = Astro.props
+const path = Astro.url.pathname.replace(/(?:\.html|\/)$/, '')
+// Only the issue route has an id, so the static 404 has no active section.
+const section = Astro.params.id ? '/archive' : path === '/media-kit' ? '/sponsor' : undefined
+const menu = [
+  ['/archive', 'Archive'],
+  ['/submit', 'Submit'],
+  ['/sponsor', 'Sponsor'],
+  ['/about', 'About']
+]
 ---
 <!doctype html>
 <html lang=en>
@@ -35,11 +44,10 @@ const { title, desc, image, noindex } = Astro.props
     </svg>
   </a>
   <nav id=g-n-n class=f-ac aria-label="Main">
-    <a href="/about">About</a>
-    <a href="/archive">Archive</a>
-    <a href="/submit">Submit</a>
-    <a href="/sponsor">Sponsor</a>
-    <a href="/feed.xml" title=RSS style='--c:#7cacd1;--c-h:#fd1' >
+    {menu.map(([href, label]) => (
+      <a href={href} aria-current={path === href ? 'page' : section === href ? 'location' : undefined}>{label}</a>
+    ))}
+    <a href="/feed.xml" title="RSS" aria-label="RSS">
       <svg width=24 height=24 fill=none stroke=currentColor stroke-linecap=round stroke-linejoin=round stroke-width=2>
         <circle cx=6 cy=18 r=1 />
         <path d='M4 10c6-.0 10 3.5 9.5 9.5'/>

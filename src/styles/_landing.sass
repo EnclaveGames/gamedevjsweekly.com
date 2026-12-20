@@ -18,11 +18,17 @@ $landing: ':is(#m-su, #m-s, #m-i, #m-privacy, #m-h, #m-about, #i, #m-404, #m-kit
     a
       transition-property: color, text-decoration-color
       padding: 10px clamp(5px, 1vw, 14px)
-
-#g-n:has(+ #m-about) #g-n-n a[href="/about"], #g-n:has(+ #m-su) #g-n-n a[href="/submit"], #g-n:has(+ #m-s) #g-n-n a[href="/sponsor"], #g-n:has(+ #m-i) #g-n-n a[href="/archive"]
-  color: $blue
-  text-decoration: underline 4px $g-color-highlight
-  text-underline-offset: 6px
+      &[aria-label="RSS"]
+        color: $blue
+      &[aria-current], &:hover, &:focus-visible
+        color: $blue
+        text-decoration: underline 4px $g-color-highlight
+        text-underline-offset: 6px
+      &:hover svg, &:focus-visible svg
+        color: $ink
+  a:focus-visible
+    outline: 3px solid $blue
+    outline-offset: 1px
 
 #{$landing}
   max-width: $width
