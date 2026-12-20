@@ -2,6 +2,7 @@
 import { parse } from 'node-html-parser'
 import issues from '../data/issue-index'
 import Signup from '../components/Signup.astro'
+import { audience } from '../data/sponsorship'
 import Layout from '../layouts/Layout.astro'
 import '../styles/issue.sass'
 
@@ -18,6 +19,13 @@ const older = issues[index + 1]
 const newer = issues[index - 1]
 const date = issue.at?.replaceAll('/', '-')
 const title = issue.title === 'Gamedev.js Weekly #' + issue.i ? 'Gamedev.js Weekly' : issue.title
+const issueTitle = 'Issue #' + issue.i + (title === 'Gamedev.js Weekly' ? '' : ' - ' + title)
+const lead = issue.lead && issue.lead.length > 95
+  ? issue.lead.slice(0, 94).replace(/\s+\S*$/, '') + '…'
+  : issue.lead
+const description = lead
+  ? 'Gamedev.js Weekly #' + issue.i + ' features “' + lead + '” and more web game development links.'
+  : 'Read Gamedev.js Weekly #' + issue.i + ' for web game development news, tools and games.'
 const sections: { id: string, label: string }[] = []
 // Keep Mailchimp's body and any existing section links intact.
 const body = issue.content.replace(/<h2\b([^>]*)>([\s\S]*?)<\/h2>/gi, (html: string, attrs: string, inner: string) => {
@@ -31,7 +39,7 @@ const body = issue.content.replace(/<h2\b([^>]*)>([\s\S]*?)<\/h2>/gi, (html: str
 })
 ---
 
-<Layout title={issue.title} image={issue.image} desc={'Read Gamedev.js Weekly #' + issue.i + ', a free newsletter about web game development. ' + (issue.lead || '')}>
+<Layout title={issueTitle} image={issue.image} desc={description}>
   <main id="i" class="l-c">
     <header class="issue-header" id="top">
       <div class="issue-meta">
@@ -66,7 +74,7 @@ const body = issue.content.replace(/<h2\b([^>]*)>([\s\S]*?)<\/h2>/gi, (html: str
 
     <section class="panel reader">
       <h2>Get the next issue on Friday</h2>
-      <p>Join 8,000+ developers reading Gamedev.js Weekly.</p>
+      <p>Join {audience.subscribers} developers reading Gamedev.js Weekly.</p>
       <Signup />
     </section>
   </main>

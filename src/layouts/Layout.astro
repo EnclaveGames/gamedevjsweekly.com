@@ -1,8 +1,26 @@
 ---
 import '../styles/global.sass'
+import { email } from '../data/sponsorship'
 
 const { title, desc, image, noindex } = Astro.props
 const path = Astro.url.pathname.replace(/(?:\.html|\/)$/, '')
+const canonical = new URL(path === '/index' ? '/' : path || '/', Astro.site).href
+const pageTitle = title ? title + ' | Gamedev.js Weekly' : 'Gamedev.js Weekly - Web game development every Friday'
+const description = desc || 'Get a free Friday roundup of browser games, JavaScript tools, tutorials and game jams, curated by Andrzej Mazur.'
+
+function shareImage(value?: string) {
+  const fallback = new URL('/gamedevjsweekly.png', Astro.site)
+  if (value) {
+    try {
+      const url = new URL(value, Astro.site)
+      if (url.protocol === 'https:' || url.protocol === 'http:') return url.href
+    } catch {
+      // A malformed campaign image should not prevent the issue from publishing.
+    }
+  }
+  return fallback.href
+}
+const imageUrl = shareImage(image)
 // Only the issue route has an id, so the static 404 has no active section.
 const section = Astro.params.id ? '/archive' : path === '/media-kit' ? '/sponsor' : undefined
 const menu = [
@@ -17,15 +35,21 @@ const menu = [
 <head>
   <meta charset="utf-8">
   {noindex && <meta name="robots" content="noindex" />}
-  <title>{(title ? title + ' | ' : '') + 'Gamedev.js Weekly'}</title>
-  <meta name=description content={desc || 'Subscribe to the free, weekly newsletter about web game development. Curated by Andrzej Mazur, creator of the js13kGames competition.'}>
+  <title>{pageTitle}</title>
+  <meta name="description" content={description} />
+  {!noindex && <link rel="canonical" href={canonical} />}
   <meta name=viewport content='width=device-width'>
   <meta name=theme-color content=#9bd>
-  <meta property=og:site_name content='Gamedev.js Weekly'>
-  <meta property=og:title content={title || 'Gamedev.js Weekly'}>
-  <meta property=og:type content={image ? 'article' : 'website'}>
-  <meta property=og:image content={image ?? '//gamedevjsweekly.com/gamedevjsweekly.png'}>
-  <meta property=twitter:card content=summary_large_image>
+  <meta property="og:site_name" content="Gamedev.js Weekly" />
+  <meta property="og:title" content={pageTitle} />
+  <meta property="og:description" content={description} />
+  {!noindex && <meta property="og:url" content={canonical} />}
+  <meta property="og:type" content={Astro.params.id ? 'article' : 'website'} />
+  <meta property="og:image" content={imageUrl} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={pageTitle} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={imageUrl} />
   <link rel=icon href=/fav.svg>
   <link rel=alternate title='Gamedev.js Weekly' type=application/rss+xml href="/feed.xml">
   <link rel=me href='//mastodon.gamedev.place/@GamedevJS'>
@@ -79,7 +103,7 @@ const menu = [
   <div class="l-c">
     <span>© 2014 - {new Date().getFullYear()} Enclave Games</span>
     <a href="/privacy">Privacy policy</a>
-    <a href="mailto:contact@gamedevjsweekly.com">Contact</a>
+    <a href={'mailto:' + email}>Contact</a>
   </div>
 </footer>
 

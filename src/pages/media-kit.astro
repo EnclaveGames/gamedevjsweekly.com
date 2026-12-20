@@ -1,7 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro'
 import SponsorStats from '../components/SponsorStats.astro'
-import { email, inquiry, issue, rates } from '../data/sponsorship'
+import { copy, email, inquiry, issue, rates } from '../data/sponsorship'
 import '../styles/media-kit.sass'
 ---
 
@@ -45,7 +45,7 @@ import '../styles/media-kit.sass'
       <div>
         <h2>Book a Friday</h2>
         <p>Send me your project link, preferred dates and placement. I’ll check the fit and availability.</p>
-        <p>Once we agree on a date, send a title (around 80 characters), a short description (up to 160 characters) and one link.</p>
+        <p>Once we agree on a date, send a title (around {copy.title} characters), a short description (up to {copy.description} characters) and one link.</p>
       </div>
       <div class="details">
         <div><strong>Andrzej Mazur</strong>, editor</div>

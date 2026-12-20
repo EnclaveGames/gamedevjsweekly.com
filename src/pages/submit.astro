@@ -2,7 +2,8 @@
 import archive from '../data/archive'
 import WeeklyIcon from '../components/WeeklyIcon.astro'
 import Layout from '../layouts/Layout.astro'
-import { jam, classifieds } from '../data/projects'
+import { jam } from '../data/projects'
+import { audience, canBook, classifieds, email, rates } from '../data/sponsorship'
 import '../styles/submit.sass'
 
 // Preview builds can contain only the undated sample issues in .archive.
@@ -10,10 +11,8 @@ const latest = archive[0]?.dt ? archive[0] : null
 const archiveHref = latest ? '/archive' : 'https://gamedevjsweekly.com/archive'
 const latestHref = latest ? '/' + latest.i : archiveHref
 const latestAction = latest ? 'Read the latest issue' : 'Browse recent issues'
-const email = 'contact@gamedevjsweekly.com'
 const example = 'https://gamedevjs.com/tutorials/the-kings-crowns-making-of-a-webxr-game-in-13-kilobytes/'
 const template = 'https://github.com/EnclaveGames/Enclave-Phaser-Template'
-const canBook = classifieds.state === 'open' && !!classifieds.bookingUrl
 const interest = 'mailto:' + email + '?subject=Community%20classifieds%20interest&body=Project%20name%3A%20%0AProject%20URL%3A%20'
 const categories = [
   ['Game', 'What does the player do? For example, “A two-player puzzle where each move rewinds your opponent’s last turn.”'],
@@ -63,7 +62,7 @@ const projects = [
       <div>
         <small>Gamedev.js Weekly</small>
         <h1>Submit a link</h1>
-        <p>Built a browser game, released a tool or figured out a neat trick? Send it my way. Every Friday I share my picks with 8,000+ web game developers.</p>
+        <p>Built a browser game, released a tool or figured out a neat trick? Send it my way. Every Friday I share my picks with {audience.subscribers} web game developers.</p>
         <div class="actions">
           <a class="i-b primary" href="#submit">Submit a link <span aria-hidden="true">↓</span></a>
           <a href={latestHref}>{latestAction}</a>
@@ -155,7 +154,7 @@ const projects = [
           <p>While you’re here, <a href="/#subscribe" target="_blank" rel="noopener">subscribe for free</a> or <a href="#projects">explore our projects</a>.</p>
         </section>
         <p class="hint privacy">Prefer to write directly? <a href={'mailto:' + email}>{email}</a><br />
-          The form saves nothing. I’ll only use your details to follow up on this submission. <a href="/privacy">Privacy policy</a>
+          The form prepares an email in your browser. I’ll receive your details when you send it. <a href="/privacy">Privacy policy</a>
         </p>
       </section>
 
@@ -195,7 +194,7 @@ const projects = [
         <article>
           <h3>Community classifieds</h3>
           <p class="price"><strong>{classifieds.price}</strong> per listing</p>
-          <p>Promote your own game or tool with one link and a short line at the end of the newsletter. Up to {classifieds.capacity} listings per issue, subject to approval and availability.</p>
+          <p>Each issue has room for {classifieds.slots}, subject to approval and availability. Each listing includes one link and up to {classifieds.copyLimit} characters at the end of the newsletter.</p>
           <details>
             <summary>See an example</summary>
             <p><a href={template}>Enclave Phaser Template</a> - Start a Phaser game with a ready-to-use project.</p>
@@ -208,9 +207,9 @@ const projects = [
         </article>
         <article id="paid-sponsorship">
           <h3>Commercial sponsorships</h3>
-          <p class="price">From <strong>$300</strong> per issue</p>
+          <p class="price">From <strong>{rates.standard}</strong> per issue</p>
           <p>Launching a product or hiring? A Standard sponsorship puts your message in the section most relevant to your audience.</p>
-          <p>For <strong>$450</strong>, Featured puts you near the top as the only commercial sponsor of that issue.</p>
+          <p>For <strong>{rates.featured}</strong>, Featured puts you near the top as the only commercial sponsor of that issue.</p>
           <a class="i-b" href="/sponsor">See sponsorship options</a>
         </article>
       </div>

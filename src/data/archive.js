@@ -1,3 +1,4 @@
+import { readCampaigns } from './campaigns'
 import { parse } from 'node-html-parser'
 import fs        from 'node:fs'
 import { Sema }  from 'async-sema'
@@ -64,26 +65,12 @@ const
   sem   = new Sema(5),
   prm   = []
 
-let src = []
-let usingCachedArchive = false
-if (import.meta.env.MAILCHIMP_AUTH) {
-  try {
-    const res = await fetch('https://us3.api.mailchimp.com/3.0/campaigns?folder_id=73571a9f27&count=1000&sort_field=send_time&fields=campaigns.id,campaigns.send_time,campaigns.settings.subject_line,campaigns.social_card.image_url', {
-      headers: {
-        Authorization: import.meta.env.MAILCHIMP_AUTH
-      }
-    })
-    if (!res.ok) {
-      throw new Error(res.status + ': ' + await res.text())
-    }
-    src = (await res.json()).campaigns
-  } catch (_) {
-    src = []
-  }
-}
-
-if (!src.length) {
-  usingCachedArchive = true
+// Only local and non-production preview builds may substitute sample issues.
+const branch = process.env.CF_PAGES_BRANCH
+const production = branch === 'main' || Boolean(process.env.CF_PAGES && !branch)
+let src = await readCampaigns(import.meta.env.MAILCHIMP_AUTH, { production })
+const usingCachedArchive = !src.length
+if (usingCachedArchive) {
   const ids = fs.readdirSync('.archive')
     .filter(v => /^\d+\.html$/.test(v))
     .map(v => Number(v.replace('.html', '')))
@@ -128,7 +115,8 @@ for (let i = 0; i < src.length; i++) {
     }
 
   try {
-    data.content = fs.readFileSync(path).toString()
+    data.content = fs.readFileSync(path, 'utf8')
+    if (!data.content.trim()) throw new Error('Empty cached issue')
   } catch (_) {
     prm.push(sem.acquire().then(async _ => {
       const res = await fetch('https://us3.api.mailchimp.com/3.0/campaigns/' + data.id + '/content?fields=archive_html', {

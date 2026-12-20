@@ -6,8 +6,9 @@ import sitemap          from '@astrojs/sitemap'
 import { minify }       from 'html-minifier-terser'
 
 // https://astro.build/config
+const site = 'https://gamedevjsweekly.com'
 export default defineConfig({
-  site: 'https://gamedevjsweekly.com',
+  site,
   trailingSlash: 'never',
   compressHTML: false,
   build: {
@@ -18,7 +19,8 @@ export default defineConfig({
       cssMinify: 'lightningcss'
     }
   },
-  integrations: [sitemap(), {
+  // Astro excludes /500 as an error route. It is a published issue here.
+  integrations: [sitemap({ customPages: [site + '/500'] }), {
     name: 'gdjs:post:minify',
     hooks: {
       'astro:build:done': ({ dir, pages }) => Promise.all(pages.map(v => {

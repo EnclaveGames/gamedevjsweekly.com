@@ -1,38 +1,58 @@
 ---
 import Layout from '../layouts/Layout.astro'
+import { email } from '../data/sponsorship'
 import '../styles/privacy.sass'
 ---
 
-<Layout title="Privacy policy" desc="How Enclave Games handles Gamedev.js Weekly subscriber data, how to contact us and how to exercise your rights.">
+<Layout title="Privacy policy" desc="How Gamedev.js Weekly handles newsletter signups, link submissions and sponsorship enquiries, and how to ask about your data.">
   <main id="m-privacy" class="l-c">
     <h1>Privacy policy</h1>
 
-    <h2>Who holds your data?</h2>
+    <h2>Who handles your data?</h2>
     <p>
-      That would be <b>Enclave Games</b>, headquartered in Warsaw (Poland). We're registered with tax
-      identification no. (NIP) 7122880773 and REGON no. 366764662.
+      <strong>Enclave Games</strong> runs Gamedev.js Weekly from Warsaw, Poland.
+      Our tax identification number (NIP) is 7122880773 and our REGON number is 366764662.
     </p>
+    <p>For privacy questions or requests, email <a href={'mailto:' + email}>{email}</a>.</p>
+
+    <h2>Newsletter subscriptions</h2>
     <p>
-      Any questions or requests regarding your personal data? Contact us at <b><a href="mailto:contact@gamedevjsweekly.com">contact@gamedevjsweekly.com</a></b>.
+      When you subscribe, the signup form sends your email address to Mailchimp.
+      We use Mailchimp to manage subscriptions and send Gamedev.js Weekly.
+      You can unsubscribe using the link in any issue.
     </p>
 
-    <h2>Where do we get your data from?</h2>
+    <h2>Link submissions</h2>
     <p>
-      Only directly from you – and only the data you explicitly give us by filling it out on any of our subscription
-      forms. We do not receive your data from any third party.
+      The <a href="/submit">submission form</a> prepares a draft in your browser.
+      We receive your details only when you send the email. We use your message, including any
+      contact details you provide, to review the project and follow up about it.
     </p>
+    <p>
+      If we select your project, its public link, description and creator or studio credit may
+      appear in the newsletter and the <a href="/archive">public archive</a>. If you opt in to
+      a developer spotlight or making-of discussion, we may contact you about that project.
+    </p>
+
+    <h2>Sponsorships and classifieds</h2>
+    <p>
+      We use the contact details and project information you email us to answer questions,
+      check availability and arrange placements. If you ask us to let you know when bookings
+      open, we use your address for that update. Booked ads may appear in the public archive.
+    </p>
+    <p>Sending a submission or an enquiry does not subscribe you to the newsletter.</p>
 
     <h2>Your rights</h2>
-    <p>
-      The <a href="https://ec.europa.eu/info/law/law-topic/data-protection_en">GDPR</a> defines certain rights of EU citizens
-      with regards to their personal data, but we extend those to all visitors regardless of their location:
-    </p>
+    <p>We extend these rights to all visitors. Email us if you want to exercise them.</p>
     <ul>
-      <li><b>Access</b> – You can request more information about the personal data we hold about you and request a copy of it.</li>
-      <li><b>Rectification and erasure</b> – If you believe that any personal data we hold about you is incorrect or incomplete, or simply wish to erase some or all of it from our systems, you can request such change.</li>
-      <li><b>Restriction and objection</b> – You can ask us to restrict further processing of your personal data and prohibit certain data processing operations, such as the processing of your data for direct marketing purposes.</li>
-      <li><b>Portability</b> – You can ask for a copy of your personal data in a machine-readable format. You can also request that we transmit the data to another entity where technically feasible.</li>
-      <li><b>Complaint</b> – You have the right to lodge a complaint about our practices with respect to your personal data with the supervisory authority (Data Protection Authority) of your country.</li>
+      <li><strong>Access.</strong> Ask what personal data we hold about you and request a copy.</li>
+      <li><strong>Correction and deletion.</strong> Ask us to correct or erase your personal data.</li>
+      <li><strong>Restriction and objection.</strong> Ask us to limit how we use your data or object to its use, including for direct marketing.</li>
+      <li><strong>Portability.</strong> Request a machine-readable copy or ask us to transfer your data to another provider where technically feasible.</li>
     </ul>
+    <p>
+      You can also lodge a complaint with your data protection authority. The European Commission
+      explains <a href="https://commission.europa.eu/law/law-topic/data-protection/information-individuals_en">your rights under the GDPR</a>.
+    </p>
   </main>
 </Layout>

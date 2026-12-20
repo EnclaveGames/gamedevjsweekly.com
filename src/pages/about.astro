@@ -1,9 +1,8 @@
 ---
+import { email, audience } from '../data/sponsorship'
 import Layout from '../layouts/Layout.astro'
 import { jam } from '../data/projects'
 import '../styles/about.sass'
-
-const email = 'contact@gamedevjsweekly.com'
 ---
 
 <Layout title="About" desc="Meet Andrzej Mazur, the editor of Gamedev.js Weekly. Find out how he picks links for Friday’s newsletter, read the first issue or get in touch.">
@@ -13,7 +12,7 @@ const email = 'contact@gamedevjsweekly.com'
         <small>About Gamedev.js Weekly</small>
         <h1>Hi, I’m Andrzej Mazur</h1>
         <p>I make browser games at <a href="https://enclavegames.com/">Enclave Games</a> and run <a href="https://js13kgames.com/">js13kGames</a> and <a href={jam.detailsUrl}>Gamedev.js Jam</a>.</p>
-        <p>Every Friday I send <strong>8,000+ developers</strong> a free newsletter with games to play, tools to try and tutorials to learn from.</p>
+        <p>Every Friday I send <strong>{audience.subscribers} developers</strong> a free newsletter with games to play, tools to try and tutorials to learn from.</p>
         <div class="actions">
           <a class="i-b primary" href="/#subscribe">Subscribe for free</a>
           <a href="/archive">Browse the archive</a>

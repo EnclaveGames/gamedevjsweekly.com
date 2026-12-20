@@ -1,6 +1,7 @@
 ---
 import issues from '../data/issue-index'
 import Signup from '../components/Signup.astro'
+import { audience } from '../data/sponsorship'
 import Layout from '../layouts/Layout.astro'
 import '../styles/home.sass'
 
@@ -16,7 +17,7 @@ const issueDate = (at: string) => date.format(new Date(at.replaceAll('/', '-')))
       <div>
         <small>Gamedev.js Weekly</small>
         <h1>Web game development, every Friday</h1>
-        <p>Join <strong>8,000+ developers</strong> who read Gamedev.js Weekly for new browser games, practical tutorials, tools and game jams.</p>
+        <p>Join <strong>{audience.subscribers} developers</strong> who read Gamedev.js Weekly for new browser games, practical tutorials, tools and game jams.</p>
         <Signup />
         <p class="byline">Curated by <a href="/about">Andrzej Mazur</a> since 2014. <span>Unsubscribe anytime.</span></p>
       </div>

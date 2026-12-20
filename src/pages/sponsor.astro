@@ -1,11 +1,9 @@
 ---
 import WeeklyIcon from '../components/WeeklyIcon.astro'
 import Layout from '../layouts/Layout.astro'
-import { classifieds } from '../data/projects'
-import '../styles/sponsor.sass'
-
 import SponsorStats from '../components/SponsorStats.astro'
-import { email, inquiry, issue, rates } from '../data/sponsorship'
+import { audience, canBook, classifieds, copy, email, inquiry, issue, rates, savings } from '../data/sponsorship'
+import '../styles/sponsor.sass'
 
 const steps = [
   ['Send me a link', 'Tell me what you’re promoting, which placement you want and the Fridays you have in mind.', 'weekly'],
@@ -14,12 +12,12 @@ const steps = [
 ] as const
 ---
 
-<Layout title="Sponsor" desc={`Reach 8,000+ web game developers in Gamedev.js Weekly. Compare Standard and Featured placements from ${rates.standard} per Friday issue and see past sponsors.`}>
+<Layout title="Sponsor" desc={`Reach ${audience.subscribers} web game developers in Gamedev.js Weekly. Compare Standard and Featured placements from ${rates.standard} per Friday issue and see past sponsors.`}>
   <main id="m-s" class="l-c">
     <header id="p-h">
       <div>
         <small>Sponsor Gamedev.js Weekly</small>
-        <h1>Reach 8,000+ web&nbsp;game developers</h1>
+        <h1>Reach {audience.subscribers} web&nbsp;game developers</h1>
         <p>Every Friday I share games, tools and tutorials with developers building for the web. Sponsor an issue from&nbsp;<strong>{rates.standard}</strong>.</p>
         <div class="actions">
           <a class="i-b primary" href={inquiry()}>Check availability</a>
@@ -66,8 +64,8 @@ const steps = [
           <thead><tr><th scope="col">Issues</th><th scope="col">Total</th><th scope="col">You save</th></tr></thead>
           <tbody>
             <tr><th scope="row">1 issue</th><td>{rates.standard}</td><td>$0</td></tr>
-            <tr><th scope="row">2 issues</th><td>{rates.two}</td><td>$50</td></tr>
-            <tr><th scope="row">4 issues</th><td>{rates.four}</td><td>$200</td></tr>
+            <tr><th scope="row">2 issues</th><td>{rates.two}</td><td>{savings.two}</td></tr>
+            <tr><th scope="row">4 issues</th><td>{rates.four}</td><td>{savings.four}</td></tr>
           </tbody>
         </table>
       </div>
@@ -131,11 +129,11 @@ const steps = [
       <h2>Frequently asked questions</h2>
       <details>
         <summary>What should I send for my placement?</summary>
-        <p>A descriptive title of around 80 characters or fewer, a short description (ideally up to 160 characters) and one destination URL. Featured sponsors can also send a small logo. I check each entry for relevance and accuracy and may suggest edits for clarity.</p>
+        <p>A descriptive title of around {copy.title} characters or fewer, a short description (ideally up to {copy.description} characters) and one destination URL. Featured sponsors can also send a small logo. I check each entry for relevance and accuracy and may suggest edits for clarity.</p>
       </details>
       <details>
         <summary>Can I promote an indie game on a smaller budget?</summary>
-        <p><a href="/submit">Submit your link for free</a> for editorial consideration, or check <a href="/submit#classifieds">Community classifieds</a> for {classifieds.price} text listings. {classifieds.state !== 'open' || !classifieds.bookingUrl ? 'You can register interest now. Bookings haven’t opened yet.' : 'See the submission page for availability.'} These are separate from commercial sponsorships.</p>
+        <p><a href="/submit">Submit your link for free</a> for editorial consideration, or check <a href="/submit#classifieds">Community classifieds</a> for {classifieds.price} text listings. There’s room for {classifieds.slots} per issue. {canBook ? 'Check the submission page for availability.' : 'You can register interest now.'}</p>
       </details>
       <details>
         <summary>Can I advertise a job opening?</summary>

@@ -1,12 +1,12 @@
 ---
-import { sponsors, issue } from '../data/sponsorship'
+import { audience, sponsors, issue } from '../data/sponsorship'
 ---
 
 <section class="numbers panel" aria-label="Newsletter at a glance">
   <dl>
-    <div><dt>Active subscribers</dt><dd>8,000+</dd></div>
-    <div><dt>Open rate</dt><dd>25-35%</dd></div>
-    <div><dt>Click rate</dt><dd>6-12%</dd></div>
+    <div><dt>Active subscribers</dt><dd>{audience.subscribers}</dd></div>
+    <div><dt>Open rate</dt><dd>{audience.opens}</dd></div>
+    <div><dt>Click rate</dt><dd>{audience.clicks}</dd></div>
     <div><dt>Every Friday</dt><dd>Since 2014</dd></div>
   </dl>
   <p>Opens and clicks are recent averages for whole issues. Results for individual placements vary.</p>
