@@ -1,0 +1,88 @@
+name: Complete deferred archive checks
+on:
+  push:
+    branches: ['audit/weekly-links-2026-12-20']
+    paths: ['.github/workflows/complete-link-audit.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  finish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v5
+        with:
+          name: weekly-link-audit
+          path: audit-output
+          run-id: 50669050096
+          github-token: ${{ github.token }}
+      - name: Retry deferred requests slowly and validate report
+        run: |
+          python3 -u - <<'PY'
+          import sys, time, json, collections, re, csv
+          sys.path.insert(0,"scripts")
+          import weekly_link_audit as w
+          data = w.archive()
+          pages = list(dict.fromkeys(map(w.page,data)))
+          logs = collections.defaultdict(list)
+          old = w.OUT/"checks.jsonl"
+          for line in old.read_text().splitlines():
+              u,r = json.loads(line)
+              logs[u].append(r)
+          assert set(logs)==set(pages)
+          deferred = [u for u in pages if logs[u][-1]["result"] in ("rate-limited","429")]
+          print("Deferred hosts",collections.Counter(w.host(u) for u in deferred))
+          assert 490<=len(deferred)<=550
+          original = w.check
+          deadline = time.monotonic()+1200
+          next_allowed = collections.defaultdict(float)
+          def slow(u):
+              h = w.host(u)
+              with w.guard:
+                  t = max(next_allowed[h], time.monotonic())
+                  next_allowed[h] = t+2
+              if t >= deadline or h in w.paused:
+                  return dict(at=w.now(),result="rate-limited",final=u,hops=0)
+              time.sleep(max(0,t-time.monotonic()))
+              return original(u)
+          w.check = slow
+          w.run_batch(deferred,logs,"Delayed checks")
+          again = [u for u in deferred if logs[u][-1]["result"] in w.GONE]
+          if again:
+              time.sleep(30)
+              w.run_batch(again,logs,"Confirmation")
+          w.export(data,logs)
+          saved=json.loads((w.OUT/"links.json").read_text())
+          assert len(saved)==9723 and len(list(csv.reader((w.OUT/"appearances.csv").open())))==10199
+          assert "/*DATA*/" not in (w.OUT/"report.html").read_text()
+          labels=sorted(set(r["category"] for r in saved.values()))
+          print("LABELS",json.dumps(labels))
+          for i in range(0,len(pages),500):
+              print("CODES",i,"".join(chr(65+labels.index(w.category(u,logs[u]))) for u in pages[i:i+500]))
+          print("FIRST",pages[0],"LAST",pages[-1])
+          print("TOP MISSING",collections.Counter(w.host(u) for u,r in saved.items() if r["category"]=="Repeated 404/410").most_common(15))
+          print("TOP RESTRICTED",collections.Counter(w.host(u) for u,r in saved.items() if r["category"]=="Restricted").most_common(10))
+          print("TOP TIMEOUT",collections.Counter(w.host(u) for u,r in saved.items() if r["category"]=="Timeout").most_common(10))
+          print("DEFERRED",collections.Counter(w.host(u) for u in deferred if logs[u][-1]["result"]=="rate-limited"))
+          print("SKIPPED",collections.Counter(w.host(u) for u,r in saved.items() if r["category"]=="Skipped"))
+          own=re.compile(r"(^|\.)(gamedevjs\.com|gamedevjsweekly\.com|js13kgames\.com|end3r\.com|enclavegames\.com|js13kgames\.github\.io)$")
+          print("PROJECTS",collections.Counter(r["category"] for u,r in saved.items() if own.search(w.host(u))))
+          with (w.OUT/"missing.csv").open("w",encoding="utf-8-sig",newline="") as out:
+              rows=csv.reader((w.OUT/"appearances.csv").open(encoding="utf-8-sig"))
+              writer=csv.writer(out)
+              writer.writerow(next(rows))
+              writer.writerows(row for row in rows if row[0]=="Repeated 404/410")
+          for year in range(2014,2027):
+              results = collections.Counter(r["category"] for r in saved.values() for a in r["appearances"] if int(a["date"][:4])==year)
+              print("YEAR",year,results["Repeated 404/410"],sum(results.values()))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: weekly-link-audit-final
+          path: audit-output/
+          retention-days: 90
+      - run: cat audit-output/summary.md >> "$GITHUB_STEP_SUMMARY"
