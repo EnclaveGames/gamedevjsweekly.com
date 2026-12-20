@@ -6,7 +6,6 @@ import { jam } from '../data/projects'
 import { audience, canBook, classifieds, email, rates } from '../data/sponsorship'
 import '../styles/submit.sass'
 
-// Preview builds can contain only the undated sample issues in .archive.
 const latest = archive[0]?.dt ? archive[0] : null
 const archiveHref = latest ? '/archive' : 'https://gamedevjsweekly.com/archive'
 const latestHref = latest ? '/' + latest.i : archiveHref

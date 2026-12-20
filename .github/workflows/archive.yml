@@ -1,0 +1,54 @@
+name: Archive new issues
+
+on:
+  schedule:
+    # UTC. Recheck late Friday and over the weekend for delayed sends.
+    - cron: '23 13,16,19,22 * * 5'
+    - cron: '23 1,12,22 * * 6,0'
+    - cron: '23 7 * * 1-4'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: weekly-archive
+  cancel-in-progress: false
+
+jobs:
+  archive:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci --ignore-scripts
+      - name: Import published issues
+        id: import
+        run: |
+          npm run archive:sync
+          if [ -n "$(git status --porcelain -- archive/ public/issues/)" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Verify the archive and build the site
+        if: steps.import.outputs.changed == 'true'
+        run: |
+          npm test
+          npm run build
+      - name: Save public files only
+        if: steps.import.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- archive/ public/issues/
+          git diff --cached --check
+          git commit -m "Archive Gamedev.js Weekly through #$(cat archive/latest.txt)"
+          gh auth setup-git
+          git push origin HEAD:main
