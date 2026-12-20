@@ -5,11 +5,19 @@
   },
   "https://devcharm.com/pages/78-indie-html5-game-development": {
     "status": "missing",
-    "checked": "2026-12-20"
+    "checked": "2026-12-20",
+    "snapshot": {
+      "url": "https://web.archive.org/web/20140214010104/https://devcharm.com/pages/78-indie-html5-game-development",
+      "date": "2014-02-14"
+    }
   },
   "http://www.gamezebo.com/news/2014/01/20/king-has-trademarked-word-candy-and-youre-probably-infringing": {
     "status": "missing",
-    "checked": "2026-12-20"
+    "checked": "2026-12-20",
+    "snapshot": {
+      "url": "https://web.archive.org/web/20140124230901/http://www.gamezebo.com/news/2014/01/20/king-has-trademarked-word-candy-and-youre-probably-infringing",
+      "date": "2014-01-24"
+    }
   },
   "http://montagejs.org/blog/2014/01/22/build-3d-applications-with-montagejs/": {
     "status": "missing",
@@ -25,11 +33,19 @@
   },
   "http://www.inolen.com/articles/compiling-quake-3-virtual-machines-to-javascript/": {
     "status": "missing",
-    "checked": "2026-12-20"
+    "checked": "2026-12-20",
+    "snapshot": {
+      "url": "https://web.archive.org/web/20140216171030/http://www.inolen.com/articles/compiling-quake-3-virtual-machines-to-javascript/",
+      "date": "2014-02-16"
+    }
   },
   "http://enclavegames.com/blog/2014/02/20/meet-enclave-games-and-play-captain-rogers-at-the-mobile-world-congress-in-barcelona/": {
     "status": "missing",
-    "checked": "2026-12-20"
+    "checked": "2026-12-20",
+    "snapshot": {
+      "url": "https://web.archive.org/web/20140912200618/http://enclavegames.com/blog/2014/02/20/meet-enclave-games-and-play-captain-rogers-at-the-mobile-world-congress-in-barcelona/",
+      "date": "2014-09-12"
+    }
   },
   "http://blog.ozdy.com/post/77361369691/html5-vs-flash-for-game-sponsorships": {
     "status": "missing",
@@ -45,11 +61,19 @@
   },
   "http://dwcares.com/touch-gamepad/": {
     "status": "missing",
-    "checked": "2026-12-20"
+    "checked": "2026-12-20",
+    "snapshot": {
+      "url": "https://web.archive.org/web/20140306083454/http://dwcares.com/touch-gamepad/",
+      "date": "2014-03-06"
+    }
   },
   "http://www.wwe.com/ak/scooby-mystery/": {
     "status": "missing",
-    "checked": "2026-12-20"
+    "checked": "2026-12-20",
+    "snapshot": {
+      "url": "https://web.archive.org/web/20140314190826/http://www.wwe.com/ak/scooby-mystery/",
+      "date": "2014-03-14"
+    }
   },
   "http://www.smashingmagazine.com/2014/04/24/why-we-rebuilt-our-html5-game-in-unity/": {
     "status": "missing",
@@ -73,7 +97,11 @@
   },
   "http://paulbakaus.com/2014/05/13/game-developments-impact-on-technology/": {
     "status": "missing",
-    "checked": "2026-12-20"
+    "checked": "2026-12-20",
+    "snapshot": {
+      "url": "https://web.archive.org/web/20140625074517/http://paulbakaus.com/2014/05/13/game-developments-impact-on-technology/",
+      "date": "2014-06-25"
+    }
   },
   "http://codeliberation.org/2014/05/10/phaser-javascript-game-development-tools/": {
     "status": "missing",
@@ -93,7 +121,11 @@
   },
   "http://www.developereconomics.com/html5-comeback/": {
     "status": "missing",
-    "checked": "2026-12-20"
+    "checked": "2026-12-20",
+    "snapshot": {
+      "url": "https://web.archive.org/web/20140702001854/http://www.developereconomics.com/html5-comeback/",
+      "date": "2014-07-02"
+    }
   },
   "http://qnimate.com/multithreading-in-html5-using-web-workers/": {
     "status": "missing",
@@ -117,11 +149,19 @@
   },
   "https://www.khronos.org/contests/2014-webgl-widget-contest": {
     "status": "missing",
-    "checked": "2026-12-20"
+    "checked": "2026-12-20",
+    "snapshot": {
+      "url": "https://web.archive.org/web/20140704181847/https://www.khronos.org/contests/2014-webgl-widget-contest",
+      "date": "2014-07-04"
+    }
   },
   "http://dgaider.tumblr.com/post/74355324314/on-character-visual-design": {
     "status": "missing",
-    "checked": "2026-12-20"
+    "checked": "2026-12-20",
+    "snapshot": {
+      "url": "https://web.archive.org/web/20140210081058/http://dgaider.tumblr.com/post/74355324314/on-character-visual-design",
+      "date": "2014-02-10"
+    }
   },
   "http://captainopcode.github.io/": {
     "status": "missing",
@@ -133,7 +173,11 @@
   },
   "http://www.developereconomics.com/benefits-challenges-html5-app-game-cross-platform-development/": {
     "status": "missing",
-    "checked": "2026-12-20"
+    "checked": "2026-12-20",
+    "snapshot": {
+      "url": "https://web.archive.org/web/20160310182138/http://www.developereconomics.com/benefits-challenges-html5-app-game-cross-platform-development/",
+      "date": "2016-03-10"
+    }
   },
   "http://unseven.tumblr.com/post/88954744136/runcycletutorial": {
     "status": "missing",
@@ -141,7 +185,11 @@
   },
   "https://blog.mozilla.org/apps/2014/07/31/html5-games-a-chat-with-play-ims-content-chief/": {
     "status": "missing",
-    "checked": "2026-12-20"
+    "checked": "2026-12-20",
+    "snapshot": {
+      "url": "https://web.archive.org/web/20140816065850/http://blog.mozilla.org/apps/2014/07/31/html5-games-a-chat-with-play-ims-content-chief/",
+      "date": "2014-08-16"
+    }
   },
   "http://greweb.me/wavegl/": {
     "status": "missing",
@@ -189,7 +237,11 @@
   },
   "http://luduspactum.tumblr.com/post/97597194867": {
     "status": "missing",
-    "checked": "2026-12-20"
+    "checked": "2026-12-20",
+    "snapshot": {
+      "url": "https://web.archive.org/web/20141214204257/http://luduspactum.tumblr.com/post/97597194867",
+      "date": "2014-12-14"
+    }
   },
   "http://www.loganfranken.com/blog/603/what-i-learned-from-js13k/": {
     "status": "missing",
@@ -245,7 +297,11 @@
   },
   "https://play.google.com/store/apps/details?id=com.imanolperez.spacejourney": {
     "status": "missing",
-    "checked": "2026-12-20"
+    "checked": "2026-12-20",
+    "snapshot": {
+      "url": "https://web.archive.org/web/20150322091407/https://play.google.com/store/apps/details?id=com.imanolperez.spacejourney",
+      "date": "2015-03-22"
+    }
   },
   "https://www.fgl.com/blog/2014/12/fgl-community-spotlight-a-chat-with-matthew-bowden/": {
     "status": "missing",
@@ -381,7 +437,11 @@
   },
   "http://belenalbeza.com/update-of-generator-gamejam/": {
     "status": "missing",
-    "checked": "2026-12-20"
+    "checked": "2026-12-20",
+    "snapshot": {
+      "url": "https://web.archive.org/web/20150811055100/http://belenalbeza.com/update-of-generator-gamejam/",
+      "date": "2015-08-11"
+    }
   },
   "http://playtomax.com/games/Bob-The-Robber/": {
     "status": "missing",
@@ -401,7 +461,11 @@
   },
   "http://robowhale.com/html5/salazar/": {
     "status": "missing",
-    "checked": "2026-12-20"
+    "checked": "2026-12-20",
+    "snapshot": {
+      "url": "https://web.archive.org/web/20160605051503/https://robowhale.com/html5/salazar/",
+      "date": "2016-06-05"
+    }
   },
   "http://www.egmnow.com/articles/news/fallout-shelter-is-making-more-money-than-candy-crush-saga/": {
     "status": "missing",
@@ -469,7 +533,11 @@
   },
   "https://blog.mozilla.org/apps/2015/08/18/games-games-games/": {
     "status": "missing",
-    "checked": "2026-12-20"
+    "checked": "2026-12-20",
+    "snapshot": {
+      "url": "https://web.archive.org/web/20150904030930/https://blog.mozilla.org/apps/2015/08/18/games-games-games/",
+      "date": "2015-09-04"
+    }
   },
   "http://rezoner.net/labs/spiders/": {
     "status": "missing",
@@ -733,7 +801,11 @@
   },
   "https://lumoludo.com/numbertumbler/": {
     "status": "missing",
-    "checked": "2026-12-20"
+    "checked": "2026-12-20",
+    "snapshot": {
+      "url": "https://web.archive.org/web/20190607112139/http://lumoludo.com/numbertumbler/",
+      "date": "2019-06-07"
+    }
   },
   "http://www.jeffreybiles.com/build-pacman": {
     "status": "missing",
@@ -745,11 +817,19 @@
   },
   "https://play.google.com/store/apps/details?id=com.zenva.codemurai": {
     "status": "missing",
-    "checked": "2026-12-20"
+    "checked": "2026-12-20",
+    "snapshot": {
+      "url": "https://web.archive.org/web/20161129014454/https://play.google.com/store/apps/details?id=com.zenva.codemurai",
+      "date": "2016-11-29"
+    }
   },
   "https://itunes.apple.com/us/app/codemurai/id1136578460": {
     "status": "missing",
-    "checked": "2026-12-20"
+    "checked": "2026-12-20",
+    "snapshot": {
+      "url": "https://web.archive.org/web/20180513212554/https://itunes.apple.com/us/app/codemurai/id1136578460",
+      "date": "2018-05-13"
+    }
   },
   "http://nulligma.com/projects/TastyTreatPuzzle/HTML/": {
     "status": "missing",
@@ -761,7 +841,11 @@
   },
   "https://medium.freecodecamp.com/the-code-im-still-ashamed-of-e4c021dff55e": {
     "status": "missing",
-    "checked": "2026-12-20"
+    "checked": "2026-12-20",
+    "snapshot": {
+      "url": "https://web.archive.org/web/20170402000023/https://medium.freecodecamp.com/the-code-im-still-ashamed-of-e4c021dff55e",
+      "date": "2017-04-02"
+    }
   },
   "http://bestof.js.org/tags/game/": {
     "status": "missing",
@@ -785,7 +869,11 @@
   },
   "http://nautil.us/issue/44/luck/how-designers-engineer-luck-into-video-games": {
     "status": "missing",
-    "checked": "2026-12-20"
+    "checked": "2026-12-20",
+    "snapshot": {
+      "url": "https://web.archive.org/web/20170121024738/http://nautil.us/issue/44/luck/how-designers-engineer-luck-into-video-games",
+      "date": "2017-01-21"
+    }
   },
   "http://affinelayer.com/pixsrv/index.html": {
     "status": "missing",
@@ -801,7 +889,11 @@
   },
   "http://www.animstate.com/round-table-mass-effect-andromeda/": {
     "status": "missing",
-    "checked": "2026-12-20"
+    "checked": "2026-12-20",
+    "snapshot": {
+      "url": "https://web.archive.org/web/20170324054248/http://www.animstate.com/round-table-mass-effect-andromeda/",
+      "date": "2017-03-24"
+    }
   },
   "https://www.dailydot.com/parsec/most-anticipated-indie-video-games-2017/": {
     "status": "missing",
@@ -809,7 +901,11 @@
   },
   "https://superyesmore.com/zeroing-the-desk-3a166215eee0758e9e84d1b76eacdf7f": {
     "status": "missing",
-    "checked": "2026-12-20"
+    "checked": "2026-12-20",
+    "snapshot": {
+      "url": "https://web.archive.org/web/20220813215443/https://superyesmore.com/zeroing-the-desk-3a166215eee0758e9e84d1b76eacdf7f",
+      "date": "2022-08-13"
+    }
   },
   "https://pusher.com/sessions/meetup/bristol-js/webgl-and-webvr": {
     "status": "missing",
@@ -829,7 +925,11 @@
   },
   "https://loonride.com/physics": {
     "status": "missing",
-    "checked": "2026-12-20"
+    "checked": "2026-12-20",
+    "snapshot": {
+      "url": "https://web.archive.org/web/20191216020555/https://loonride.com/physics",
+      "date": "2019-12-16"
+    }
   },
   "https://loonride.com/learn/phaser/p2-truck": {
     "status": "missing",
@@ -841,7 +941,11 @@
   },
   "http://www.sizefivegames.com/2017/05/04/how-to-survive-as-a-solo-dev-for-like-a-decade-or-so/": {
     "status": "missing",
-    "checked": "2026-12-20"
+    "checked": "2026-12-20",
+    "snapshot": {
+      "url": "https://web.archive.org/web/20170509003426/http://www.sizefivegames.com/2017/05/04/how-to-survive-as-a-solo-dev-for-like-a-decade-or-so/",
+      "date": "2017-05-09"
+    }
   },
   "http://letsplay.ouigo.com/": {
     "status": "missing",
@@ -857,7 +961,11 @@
   },
   "https://loonride.com/learn/phaser/terrain-for-vehicles": {
     "status": "missing",
-    "checked": "2026-12-20"
+    "checked": "2026-12-20",
+    "snapshot": {
+      "url": "https://web.archive.org/web/20260313081255/https://loonride.com/learn/phaser/terrain-for-vehicles/",
+      "date": "2026-03-13"
+    }
   },
   "https://blog.kongregate.com/exciting-news-kongregate-will-be-joining-the-mtg-family/": {
     "status": "missing",
@@ -869,11 +977,19 @@
   },
   "https://loonride.com/learn/phaser/slither-io-part-1": {
     "status": "missing",
-    "checked": "2026-12-20"
+    "checked": "2026-12-20",
+    "snapshot": {
+      "url": "https://web.archive.org/web/20171123011112/https://loonride.com/learn/phaser/slither-io-part-1",
+      "date": "2017-11-23"
+    }
   },
   "https://loonride.com/learn/phaser/slither-io-part-2": {
     "status": "missing",
-    "checked": "2026-12-20"
+    "checked": "2026-12-20",
+    "snapshot": {
+      "url": "https://web.archive.org/web/20260313073159/https://loonride.com/learn/phaser/slither-io-part-2/",
+      "date": "2026-03-13"
+    }
   },
   "http://www.gamedistribution.com/games/Action/Cave-Golf.html": {
     "status": "missing",
@@ -893,15 +1009,27 @@
   },
   "http://blog.kongregate.com/html5-is-here/": {
     "status": "missing",
-    "checked": "2026-12-20"
+    "checked": "2026-12-20",
+    "snapshot": {
+      "url": "https://web.archive.org/web/20170801085507/http://blog.kongregate.com/html5-is-here/",
+      "date": "2017-08-01"
+    }
   },
   "https://loonride.com/learn/phaser/slither-io-part-4": {
     "status": "missing",
-    "checked": "2026-12-20"
+    "checked": "2026-12-20",
+    "snapshot": {
+      "url": "https://web.archive.org/web/20260313083334/https://loonride.com/learn/phaser/slither-io-part-4/",
+      "date": "2026-03-13"
+    }
   },
   "https://loonride.com/learn/phaser/slither-io-part-5": {
     "status": "missing",
-    "checked": "2026-12-20"
+    "checked": "2026-12-20",
+    "snapshot": {
+      "url": "https://web.archive.org/web/20260313090839/https://loonride.com/learn/phaser/slither-io-part-5/",
+      "date": "2026-03-13"
+    }
   },
   "http://blog.kongregate.com/the-agony-and-ecstasy-of-coming-up-with-achievement-names/": {
     "status": "missing",
@@ -909,11 +1037,19 @@
   },
   "https://loonride.com/learn/phaser/slither-io-part-6": {
     "status": "missing",
-    "checked": "2026-12-20"
+    "checked": "2026-12-20",
+    "snapshot": {
+      "url": "https://web.archive.org/web/20260313073912/https://loonride.com/learn/phaser/slither-io-part-6/",
+      "date": "2026-03-13"
+    }
   },
   "https://loonride.com/learn/phaser/slither-io-part-7": {
     "status": "missing",
-    "checked": "2026-12-20"
+    "checked": "2026-12-20",
+    "snapshot": {
+      "url": "https://web.archive.org/web/20260313081201/https://loonride.com/learn/phaser/slither-io-part-7/",
+      "date": "2026-03-13"
+    }
   },
   "http://www.businesskorea.co.kr/english/news/industry/19275-no-need-downloads-korean-game-companies-expand-user-bases-html5-based-games": {
     "status": "missing",
@@ -925,11 +1061,19 @@
   },
   "https://github.com/udia-software/phaser-cordova-es6": {
     "status": "missing",
-    "checked": "2026-12-20"
+    "checked": "2026-12-20",
+    "snapshot": {
+      "url": "https://web.archive.org/web/20180627074408/https://github.com/udia-software/phaser-cordova-es6",
+      "date": "2018-06-27"
+    }
   },
   "https://basebuilder.boombeach.com/en/builder/": {
     "status": "missing",
-    "checked": "2026-12-20"
+    "checked": "2026-12-20",
+    "snapshot": {
+      "url": "https://web.archive.org/web/20201111221837/https://basebuilder.boombeach.com/en/builder/",
+      "date": "2020-11-11"
+    }
   },
   "http://pixel-lab.herokuapp.com/": {
     "status": "missing",
@@ -957,7 +1101,11 @@
   },
   "https://github.com/GrindheadGames/phaser-ce-angular-cli-boilerplate": {
     "status": "missing",
-    "checked": "2026-12-20"
+    "checked": "2026-12-20",
+    "snapshot": {
+      "url": "https://web.archive.org/web/20180511111138/https://github.com/GrindheadGames/phaser-ce-angular-cli-boilerplate",
+      "date": "2018-05-11"
+    }
   },
   "http://www.iwantanelephant.com/2018/02/05/get-rich-through-app-development-how-we-got-into-the-app-business/": {
     "status": "missing",
@@ -969,11 +1117,19 @@
   },
   "https://github.com/RiCoTeRoX/phaser3-advanced-boilerplate": {
     "status": "missing",
-    "checked": "2026-12-20"
+    "checked": "2026-12-20",
+    "snapshot": {
+      "url": "https://web.archive.org/web/20180627160548/https://github.com/RiCoTeRoX/phaser3-advanced-boilerplate",
+      "date": "2018-06-27"
+    }
   },
   "https://www.rollingstone.com/glixel/news/star-wars-battlefront-ii-loot-box-overhaul-detailed-w517937": {
     "status": "missing",
-    "checked": "2026-12-20"
+    "checked": "2026-12-20",
+    "snapshot": {
+      "url": "https://web.archive.org/web/20180318045730/https://www.rollingstone.com/glixel/news/star-wars-battlefront-ii-loot-box-overhaul-detailed-w517937",
+      "date": "2018-03-18"
+    }
   },
   "https://blairmacintyre.me/2018/03/20/i-love-esports-games-but-i-m-giving-up-on-them/": {
     "status": "missing",
@@ -997,7 +1153,11 @@
   },
   "https://www.dailydot.com/debug/chrome-autoplay-block-games/": {
     "status": "missing",
-    "checked": "2026-12-20"
+    "checked": "2026-12-20",
+    "snapshot": {
+      "url": "https://web.archive.org/web/20180513171945/https://www.dailydot.com/debug/chrome-autoplay-block-games/",
+      "date": "2018-05-13"
+    }
   },
   "https://quick-developers.github.io/quick/": {
     "status": "missing",
@@ -1021,7 +1181,11 @@
   },
   "http://barryhawkins.com/blog/posts/the-story-of-why-i-left-riot-games/": {
     "status": "missing",
-    "checked": "2026-12-20"
+    "checked": "2026-12-20",
+    "snapshot": {
+      "url": "https://web.archive.org/web/20180902095338/http://barryhawkins.com/blog/posts/the-story-of-why-i-left-riot-games/",
+      "date": "2018-09-02"
+    }
   },
   "https://js13kgames.com/jobs#ebay": {
     "status": "missing",
@@ -1045,7 +1209,11 @@
   },
   "http://7tonshark.com/2018-09-16-web-audio-part-1/": {
     "status": "missing",
-    "checked": "2026-12-20"
+    "checked": "2026-12-20",
+    "snapshot": {
+      "url": "https://web.archive.org/web/20200207150744/https://7tonshark.com/2018-09-16-web-audio-part-1/",
+      "date": "2020-02-07"
+    }
   },
   "https://html5.gamedistribution.com/1671c8cac0064c7ba3b18f66ce2e141f/": {
     "status": "missing",
@@ -1085,7 +1253,11 @@
   },
   "https://html5.gamedistribution.com/a12a9eee46e1413f8f7a1a5ee140ab36/": {
     "status": "missing",
-    "checked": "2026-12-20"
+    "checked": "2026-12-20",
+    "snapshot": {
+      "url": "https://web.archive.org/web/20190321180843/https://html5.gamedistribution.com/a12a9eee46e1413f8f7a1a5ee140ab36/",
+      "date": "2019-03-21"
+    }
   },
   "https://jablonskiwebdevelopment.com/rpg/objalinsk": {
     "status": "missing",
@@ -1105,7 +1277,11 @@
   },
   "https://careers.mozilla.org/position/gh/1659108/": {
     "status": "missing",
-    "checked": "2026-12-20"
+    "checked": "2026-12-20",
+    "snapshot": {
+      "url": "https://web.archive.org/web/20190517061347/https://careers.mozilla.org/position/gh/1659108/",
+      "date": "2019-05-17"
+    }
   },
   "https://retrovx.github.io/phaser3Juice/": {
     "status": "missing",
@@ -1141,7 +1317,11 @@
   },
   "https://postmarkapp.com/gamedevwarsaw": {
     "status": "missing",
-    "checked": "2026-12-20"
+    "checked": "2026-12-20",
+    "snapshot": {
+      "url": "https://web.archive.org/web/20221206144811/https://postmarkapp.com/gamedevwarsaw",
+      "date": "2022-12-06"
+    }
   },
   "http://gamedistribution.com/games/defend-home": {
     "status": "missing",
@@ -1153,7 +1333,11 @@
   },
   "https://www.sginnovate.com/events/let%E2%80%99s-play-quantum-games-online-event": {
     "status": "missing",
-    "checked": "2026-12-20"
+    "checked": "2026-12-20",
+    "snapshot": {
+      "url": "https://web.archive.org/web/20200425054223/https://www.sginnovate.com/events/let%E2%80%99s-play-quantum-games-online-event",
+      "date": "2020-04-25"
+    }
   },
   "https://www.mtmckenna.com/posts/2020/04/29/normal-mapping-a-sprite-in-webgl": {
     "status": "missing",
@@ -1169,7 +1353,11 @@
   },
   "https://7tonshark.com/pixel-art-canvas-resize/": {
     "status": "missing",
-    "checked": "2026-12-20"
+    "checked": "2026-12-20",
+    "snapshot": {
+      "url": "https://web.archive.org/web/20201108162136/https://7tonshark.com/pixel-art-canvas-resize/",
+      "date": "2020-11-08"
+    }
   },
   "https://www.notion.so/Gaming-Guild-cd674c92bf9f4bd3ac0a736bae10f256": {
     "status": "missing",
@@ -1205,7 +1393,11 @@
   },
   "https://blackmoondevgames.s3.amazonaws.com/games/wunderplanes/index.html": {
     "status": "missing",
-    "checked": "2026-12-20"
+    "checked": "2026-12-20",
+    "snapshot": {
+      "url": "https://web.archive.org/web/20210417201008/https://blackmoondevgames.s3.amazonaws.com/games/wunderplanes/index.html",
+      "date": "2021-04-17"
+    }
   },
   "https://blackmoondevgames.s3.amazonaws.com/games/testyourmemory/index.html": {
     "status": "missing",
@@ -1213,7 +1405,11 @@
   },
   "https://leanpub.com/moderntypescript": {
     "status": "missing",
-    "checked": "2026-12-20"
+    "checked": "2026-12-20",
+    "snapshot": {
+      "url": "https://web.archive.org/web/20210429230258/https://leanpub.com/moderntypescript",
+      "date": "2021-04-29"
+    }
   },
   "http://blackmoondevgames.s3.amazonaws.com/games/fisherman/index.html": {
     "status": "missing",
@@ -1225,7 +1421,11 @@
   },
   "https://josephprichard.github.io/Pathfinder/": {
     "status": "missing",
-    "checked": "2026-12-20"
+    "checked": "2026-12-20",
+    "snapshot": {
+      "url": "https://web.archive.org/web/20210725035045/https://josephprichard.github.io/Pathfinder/",
+      "date": "2021-07-25"
+    }
   },
   "https://html5.gamedistribution.com/17d66951b54e4979b0f24d14cc7423b6/": {
     "status": "missing",
@@ -1241,11 +1441,19 @@
   },
   "https://github.com/rjewson/glazejs": {
     "status": "missing",
-    "checked": "2026-12-20"
+    "checked": "2026-12-20",
+    "snapshot": {
+      "url": "https://web.archive.org/web/20210827082516/https://github.com/rjewson/glazejs",
+      "date": "2021-08-27"
+    }
   },
   "https://harmony-hunnie.itch.io/tinycrate": {
     "status": "missing",
-    "checked": "2026-12-20"
+    "checked": "2026-12-20",
+    "snapshot": {
+      "url": "https://web.archive.org/web/20210927000620/https://harmony-hunnie.itch.io/tinycrate",
+      "date": "2021-09-27"
+    }
   },
   "https://boards.greenhouse.io/homer/jobs/5679827002": {
     "status": "missing",
@@ -1261,7 +1469,11 @@
   },
   "https://museum.xbox.com/": {
     "status": "missing",
-    "checked": "2026-12-20"
+    "checked": "2026-12-20",
+    "snapshot": {
+      "url": "https://web.archive.org/web/20211127033625/https://museum.xbox.com/",
+      "date": "2021-11-27"
+    }
   },
   "http://blog.doublecoconut.com/insert-quarter-how-the-hell-to-start-playing-blockchain-games/": {
     "status": "missing",
@@ -1273,7 +1485,11 @@
   },
   "https://saricden.hashnode.dev/phaserjs-platformer-aim-and-shoot-mechanics": {
     "status": "missing",
-    "checked": "2026-12-20"
+    "checked": "2026-12-20",
+    "snapshot": {
+      "url": "https://web.archive.org/web/20220122165051/https://saricden.hashnode.dev/phaserjs-platformer-aim-and-shoot-mechanics",
+      "date": "2022-01-22"
+    }
   },
   "https://jobs.opgames.org/Back-End-Web-Developer-049beaa9c197497ab50e0d8d1f91be27": {
     "status": "missing",
@@ -1281,11 +1497,19 @@
   },
   "https://quantumflytrap.com/jobs/js-frontend-developer/": {
     "status": "missing",
-    "checked": "2026-12-20"
+    "checked": "2026-12-20",
+    "snapshot": {
+      "url": "https://web.archive.org/web/20220207025810/https://quantumflytrap.com/jobs/js-frontend-developer/",
+      "date": "2022-02-07"
+    }
   },
   "https://saricden.com/wrapping-promises-in-phaserjs": {
     "status": "missing",
-    "checked": "2026-12-20"
+    "checked": "2026-12-20",
+    "snapshot": {
+      "url": "https://web.archive.org/web/20220130101626/https://saricden.com/wrapping-promises-in-phaserjs",
+      "date": "2022-01-30"
+    }
   },
   "https://jobs.opgames.org/Smart-Contract-Developer-59240170291c4b529596cf54d7f653de": {
     "status": "missing",
@@ -1293,7 +1517,11 @@
   },
   "https://timmykokke.com/blog/2022-02-05-exporting-assets-from-unreal-to-webxr/": {
     "status": "missing",
-    "checked": "2026-12-20"
+    "checked": "2026-12-20",
+    "snapshot": {
+      "url": "https://web.archive.org/web/20220205215317/https://timmykokke.com/blog/2022-02-05-exporting-assets-from-unreal-to-webxr/",
+      "date": "2022-02-05"
+    }
   },
   "https://www.polygon.com/22937519/secret-lair-magic-the-gathering-street-fighter-crossover-cards-reveal": {
     "status": "missing",
@@ -1309,23 +1537,43 @@
   },
   "https://trashmoon.com/blog/2022/automating-steam-releases-for-html-games-with-electron-forge-and-github-actions/": {
     "status": "missing",
-    "checked": "2026-12-20"
+    "checked": "2026-12-20",
+    "snapshot": {
+      "url": "https://web.archive.org/web/20220327110707/https://trashmoon.com/blog/2022/automating-steam-releases-for-html-games-with-electron-forge-and-github-actions/",
+      "date": "2022-03-27"
+    }
   },
   "https://www.valadria.com/the-8-game-dev-resources-that-are-so-good-they-will-change-how-you-speak/": {
     "status": "missing",
-    "checked": "2026-12-20"
+    "checked": "2026-12-20",
+    "snapshot": {
+      "url": "https://web.archive.org/web/20220410135835/https://www.valadria.com/the-8-game-dev-resources-that-are-so-good-they-will-change-how-you-speak/",
+      "date": "2022-04-10"
+    }
   },
   "https://creotip.io/posts/building-game-of-life-with-react-hooks-chakra-ui": {
     "status": "missing",
-    "checked": "2026-12-20"
+    "checked": "2026-12-20",
+    "snapshot": {
+      "url": "https://web.archive.org/web/20220306133227/https://creotip.io/posts/building-game-of-life-with-react-hooks-chakra-ui",
+      "date": "2022-03-06"
+    }
   },
   "https://ggconference.com/en/conference/games-gathering-gamedev-under-bombs/": {
     "status": "missing",
-    "checked": "2026-12-20"
+    "checked": "2026-12-20",
+    "snapshot": {
+      "url": "https://web.archive.org/web/20220422011142/https://ggconference.com/en/conference/games-gathering-gamedev-under-bombs/",
+      "date": "2022-04-22"
+    }
   },
   "https://www.polygon.com/22286070/netflix-interactive-shows-movies-ranked": {
     "status": "missing",
-    "checked": "2026-12-20"
+    "checked": "2026-12-20",
+    "snapshot": {
+      "url": "https://web.archive.org/web/20220430173019/https://www.polygon.com/22286070/netflix-interactive-shows-movies-ranked",
+      "date": "2022-04-30"
+    }
   },
   "https://docs.crazygames.com/other/unity-optimizer/": {
     "status": "missing",
@@ -1333,7 +1581,11 @@
   },
   "https://saricden.com/articles/how-to-setup-phaser-3-arcade-physics-on-a-colyseus-multiplayer-server": {
     "status": "missing",
-    "checked": "2026-12-20"
+    "checked": "2026-12-20",
+    "snapshot": {
+      "url": "https://web.archive.org/web/20220821131637/https://saricden.com/articles/how-to-setup-phaser-3-arcade-physics-on-a-colyseus-multiplayer-server",
+      "date": "2022-08-21"
+    }
   },
   "https://saricden.com/articles/port-phaserjs-games-to-native-android-ios-apps-using-capacitorjs": {
     "status": "missing",
@@ -1349,7 +1601,11 @@
   },
   "https://www.lucascoelho.dev/blog/shorter-games-with-worse-graphics": {
     "status": "missing",
-    "checked": "2026-12-20"
+    "checked": "2026-12-20",
+    "snapshot": {
+      "url": "https://web.archive.org/web/20221103160256/https://www.lucascoelho.dev/blog/shorter-games-with-worse-graphics",
+      "date": "2022-11-03"
+    }
   },
   "https://fornaris.gumroad.com/l/phasereditor/blackfriday2022": {
     "status": "missing",
@@ -1377,7 +1633,11 @@
   },
   "https://www.rensa.games/game7": {
     "status": "missing",
-    "checked": "2026-12-20"
+    "checked": "2026-12-20",
+    "snapshot": {
+      "url": "https://web.archive.org/web/20230320093818/https://www.rensa.games/game7",
+      "date": "2023-03-20"
+    }
   },
   "https://www.bejs.io/conf#scheduleSection": {
     "status": "missing",
@@ -1385,7 +1645,11 @@
   },
   "https://www.deconstructoroffun.com/blog/true-ownership-trilemma-web3": {
     "status": "missing",
-    "checked": "2026-12-20"
+    "checked": "2026-12-20",
+    "snapshot": {
+      "url": "https://web.archive.org/web/20230328172447/https://www.deconstructoroffun.com/blog/true-ownership-trilemma-web3",
+      "date": "2023-03-28"
+    }
   },
   "https://www.engine.study/blog/modding-age-of-empires-ii-with-a-sprite-diffuser/": {
     "status": "missing",
@@ -1405,11 +1669,19 @@
   },
   "https://videogames.si.com/news/humble-games-layoffs-november-2023": {
     "status": "missing",
-    "checked": "2026-12-20"
+    "checked": "2026-12-20",
+    "snapshot": {
+      "url": "https://web.archive.org/web/20231116015919/https://videogames.si.com/news/humble-games-layoffs-november-2023",
+      "date": "2023-11-16"
+    }
   },
   "https://w4games.com/2023/12/11/w4-games-announces-pricing-model-for-console-ports/": {
     "status": "missing",
-    "checked": "2026-12-20"
+    "checked": "2026-12-20",
+    "snapshot": {
+      "url": "https://web.archive.org/web/20231212094101/https://w4games.com/2023/12/11/w4-games-announces-pricing-model-for-console-ports/",
+      "date": "2023-12-12"
+    }
   },
   "https://joachimford.uk/content/ios_mission": {
     "status": "missing",
@@ -1445,7 +1717,11 @@
   },
   "https://www.videogamer.com/news/skyblivion-devs-see-official-oblivion-remaster-as-a-win-win-for-fans/": {
     "status": "missing",
-    "checked": "2026-12-20"
+    "checked": "2026-12-20",
+    "snapshot": {
+      "url": "https://web.archive.org/web/20250417124123/https://www.videogamer.com/news/skyblivion-devs-see-official-oblivion-remaster-as-a-win-win-for-fans/",
+      "date": "2025-04-17"
+    }
   },
   "https://js13kgames.com/blog/online-relay": {
     "status": "missing",
@@ -1453,7 +1729,11 @@
   },
   "https://waffle.ai/docs/pages/getting-started/how-to-prompt": {
     "status": "missing",
-    "checked": "2026-12-20"
+    "checked": "2026-12-20",
+    "snapshot": {
+      "url": "https://web.archive.org/web/20250908093509/https://waffle.ai/docs/pages/getting-started/how-to-prompt",
+      "date": "2025-09-08"
+    }
   },
   "https://js13kgames.com/submit": {
     "status": "missing",
