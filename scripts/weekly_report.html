@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Gamedev.js Weekly | Archive audit</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.5 system-ui,sans-serif;background:#f4f7fb;color:#142841;margin:0 auto;padding:32px 5%;max-width:1450px}
+header{border-top:6px solid #ffc833;padding-top:20px}h1{font-size:clamp(28px,4vw,48px);letter-spacing:-.04em;margin:8px 0}p{margin:5px 0 15px;max-width:85ch}b,a{color:#075ab1}nav,section,footer{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:18px 0}
+input,select,button{display:block;color:inherit;font:inherit;border:1px solid #afbdd0;background:white;border-radius:6px;padding:8px;max-width:100%}button{cursor:pointer}button:disabled{opacity:.5}button:hover,button[aria-pressed=true]{background:#143859;color:white}
+label{font-size:14px;font-weight:600;max-width:100%}label:first-child{flex:1;min-width:200px}input{width:100%}
+article{background:white;border:1px solid #dfe6f1;margin:8px 0;padding:16px 20px;overflow-wrap:anywhere;border-radius:8px}
+article strong{display:block;margin:8px 0;font-size:18px}small{color:#475f7b}mark{background:#ffedb2;padding:3px 8px;border-radius:3px;font-size:14px}
+article a{margin-right:12px}summary{cursor:pointer;color:#285176}footer{align-items:center}
+</style>
+<header><b>Gamedev.js Weekly &nbsp; / &nbsp; Issues 1-676</b><h1>Archive link audit</h1>
+<p>Only repeated 404 or 410 responses count as missing. Check landing pages and access restrictions separately. A successful response may still show unrelated content. Wayback opens a history search.</p></header>
+<nav id="quick"></nav>
+<section>
+<label>Title, domain or URL<input id="q" type="search" placeholder="Search the archive"></label>
+<label>Issue<input id="issue" type="number" min="1" max="676"></label>
+<label>Year<select id="year"><option value="">All years</option></select></label>
+<label>Result<select id="status"><option value="">All results</option></select></label>
+<label>Sites<select id="sites"><option value="">All sites</option><option value="own">Project sites</option></select></label>
+<button id="reset">Reset</button></section>
+<div id="count" aria-live="polite"></div><main></main>
+<footer><button id="prev">Previous</button><span id="current"></span><button id="next">Next</button></footer>
+<script>
+const data=/*DATA*/;
+const $=s=>document.querySelector(s), make=(tag,text)=>{let n=document.createElement(tag);n.textContent=text;return n};
+function link(url,label){let n=make('a',label);n.href=url;n.target='_blank';n.rel='noopener noreferrer';return n}
+let rows=Object.entries(data).map(([url,r])=>({...r,url,domain:new URL(url).hostname})),offset=0;
+const fmt=n=>n.toLocaleString('en-US'), limit=40, statusField=$('#status');
+for(let y=2014;y<=2026;y++)$('#year').add(new Option(y,y));
+for(let st of [...new Set(rows.map(r=>r.category))].sort())statusField.add(new Option(st,st));
+for(let st of ['','Repeated 404/410','Check landing page','Restricted']){
+let b=make('button',(st||'All URLs')+' · '+fmt(rows.filter(r=>!st||r.category===st).length));b.value=st;b.onclick=()=>{statusField.value=st;render()};$('#quick').append(b)}
+function render(pos=0){
+offset=pos;
+const q=$('#q').value.toLowerCase().trim(),y=$('#year').value,i=$('#issue').value,s=statusField.value,own=$('#sites').value;
+document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',String(b.value===s)));
+let hits=[],count=0;
+for(let r of rows){
+if((s&&s!==r.category)||(own&&!/(^|\.)(gamedevjs\.com|gamedevjsweekly\.com|js13kgames\.com|end3r\.com|enclavegames\.com|js13kgames\.github\.io)$/.test(r.domain)))continue;
+let app=r.appearances.filter(a=>(!i||a.issue===Number(i))&&a.date.startsWith(y)&&(!q||r.url.toLowerCase().includes(q)||a.title.toLowerCase().includes(q)));
+if(app.length){hits.push([r,app]);count+=app.length}}
+$('#count').textContent=fmt(hits.length)+' distinct URLs across '+fmt(count)+' appearances';
+let main=$('main');main.replaceChildren();
+for(let [r,app] of hits.slice(pos,pos+limit)){
+let el=make('article','');el.append(make('mark',r.category),make('small','  '+r.domain+'  ·  '+r.checks.map(c=>c.result).join(' → ')),make('strong',app[0].title||r.domain),make('div',r.url));
+const c=r.checks.at(-1);
+if(c&&c.final!==r.url.split('#')[0])el.append(make('div','Last destination · '+c.final));
+let info=make('details','');info.append(make('summary','Issue details and checks'));
+for(let a of app){let line=make('div','');line.append(link('https://gamedevjsweekly.com/'+(a.issue===404?'issue-404':a.issue),'#'+a.issue),document.createTextNode(a.date+' · '+a.section+' · '+a.title));info.append(line)}
+for(let c of r.checks)info.append(make('div',c.at+' · '+c.result+' · '+c.final));
+el.append(link('https://web.archive.org/web/*/'+r.url.split('#')[0],'Wayback history'),info);main.append(el)}
+$('#prev').disabled=!pos;$('#next').disabled=pos+limit>=hits.length;$('#current').textContent=hits.length?(pos+1)+'–'+Math.min(pos+limit,hits.length)+' of '+fmt(hits.length):'No matches'}
+document.querySelectorAll('input,select').forEach(n=>n.oninput=()=>render());
+$('#reset').onclick=()=>{document.querySelectorAll('input,select').forEach(n=>n.value='');render()};
+for(let [id,d] of [['#prev',-1],['#next',1]])$(id).onclick=()=>{render(offset+limit*d);$('#count').scrollIntoView()};
+render()
+</script></html>
