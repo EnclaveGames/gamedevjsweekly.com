@@ -1,0 +1,39 @@
+@use 'config' as *
+@use 'landing' as *
+
+#m-unavailable
+  max-width: 760px
+  padding-top: clamp(24px, 5vw, 48px)
+  header
+    margin-top: 32px
+    p:first-child
+      color: #526a7c
+      font-weight: $t-wgt-semibold
+  h1
+    margin: 8px 0 16px
+    font-size: clamp(30px, 4vw, 44px)
+    letter-spacing: -.025em
+    text-wrap: balance
+  .hint
+    color: #475f73
+    font-size: 15px
+  .panel
+    margin: 32px 0 20px
+    h2
+      font-size: 18px
+    code
+      display: block
+      margin-block: 12px
+      user-select: all
+    button
+      padding: 8px 15px
+      border-radius: 18px
+      color: $blue
+      border: 1px solid $blue
+      background: white
+      font: $t-wgt-semibold 15px/1.5 $t-prose, system-ui, sans-serif
+      cursor: pointer
+      &:hover, &:focus-visible
+        background: $g-color-brand-20
+    [role=status]
+      margin-left: 8px

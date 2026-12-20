@@ -20,7 +20,10 @@ export default defineConfig({
     }
   },
   // Astro excludes /500 as an error route. It is a published issue here.
-  integrations: [sitemap({ customPages: [site + '/500'] }), {
+  integrations: [sitemap({
+    customPages: [site + '/500'],
+    filter: url => !new URL(url).pathname.startsWith('/unavailable/')
+  }), {
     name: 'gdjs:post:minify',
     hooks: {
       'astro:build:done': ({ dir, pages }) => Promise.all(pages.map(v => {
