@@ -1,5 +1,6 @@
 ---
 import archive from '../data/archive'
+import WeeklyIcon from '../components/WeeklyIcon.astro'
 import Layout from '../layouts/Layout.astro'
 import { jam, classifieds } from '../data/projects'
 import '../styles/submit.sass'
@@ -31,33 +32,29 @@ const projects = [
     key: 'weekly', title: latest ? 'Weekly #' + latest.i : 'Gamedev.js Weekly',
     text: latest ? latest.title : 'See which games, tools and tutorials made the latest issue.',
     action: latestAction, url: latestHref,
-    more: 'Subscribe for free', href: '#subscribe',
-    icon: 'M3 5h18v14H3z M3 6l9 7 9-7'
+    more: 'Subscribe for free', href: '#subscribe'
   },
   {
     key: 'jam', title: jam.name,
     text: 'What can you build in 13 days? Make a web game solo or with friends, April 13-26, 2027.',
-    action: 'Join the Jam on itch.io', url: jam.joinUrl, more: 'How the Jam works', href: jam.detailsUrl,
-    icon: 'M6 3h12v5a6 6 0 0 1-12 0z M6 5H2v2q0 5 6 5m10-7h4v2q0 5-6 5m-4 2v6m-5 1h10'
+    action: 'Join the Jam on itch.io', url: jam.joinUrl, more: 'How the Jam works', href: jam.detailsUrl
   },
   {
     key: 'js13k', title: 'js13kGames',
     text: 'An entire game in a 13 kB ZIP file? Try the entries and see what fits.',
     action: 'Play the 2026 entries', url: 'https://js13kgames.com/2026/games',
-    more: 'Explore the competition', href: 'https://js13kgames.com/',
-    icon: 'M6 6h12q2 0 3 5l1 6q0 5-6-1H8q-6 6-6 1l1-6q1-5 3-5z M6 11h4m-2-2v4m7-1h.1m2.9-2h.1'
+    more: 'Explore the competition', href: 'https://js13kgames.com/'
   },
   {
     key: 'survey', title: 'Gamedev.js Survey', text: 'Which engines and tools do web game developers actually use?',
     action: 'Read the 2025 report', url: 'https://gamedevjs.com/survey/2025/',
-    more: 'Enclave Phaser Template', href: template, icon: 'M4 20V10h4v10zm6 0V4h4v16zm6 0v-7h4v7z'
+    more: 'Enclave Phaser Template', href: template
   },
   {
     key: 'stories', title: 'Developer stories', text: 'How did a WebXR game about stealing crowns fit into 13 kB?',
-    action: 'Read the making-of', url: example, more: 'Play The King’s Crowns', href: 'https://js13kgames.com/2024/games/the-kings-crowns',
-    icon: 'M3 6l5 5 4-7 4 7 5-5-2 11H5z M5 20h14'
+    action: 'Read the making-of', url: example, more: 'Play The King’s Crowns', href: 'https://js13kgames.com/2024/games/the-kings-crowns'
   }
-]
+] as const
 ---
 
 <Layout title="Submit a link" desc="Send a browser game, tool, tutorial, demo or event to Gamedev.js Weekly for free editorial consideration.">
@@ -166,9 +163,7 @@ const projects = [
         {projects.map(project => (
           <article data-project={project.key} hidden={['survey', 'stories'].includes(project.key)}>
             <h2>
-              <svg width="38" height="38" viewBox="-7 -7 38 38" aria-hidden="true">
-                <path d={project.icon} stroke="currentColor" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
-              </svg>
+              <WeeklyIcon name={project.key} />
               {project.title}
             </h2>
             {project.key === 'weekly' && latest && <time datetime={latest.dt}>{latest.at}</time>}

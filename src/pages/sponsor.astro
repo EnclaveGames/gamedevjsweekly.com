@@ -1,4 +1,5 @@
 ---
+import WeeklyIcon from '../components/WeeklyIcon.astro'
 import Layout from '../layouts/Layout.astro'
 import { classifieds } from '../data/projects'
 import '../styles/sponsor.sass'
@@ -15,10 +16,10 @@ const sponsors = [
   { name: 'Tripo', logo: 'tripo.svg', number: 629 }
 ]
 const steps = [
-  ['Send me a link', 'Tell me what you’re promoting, which placement you want and the Fridays you have in mind.', 'M2 5h20v14H2z M2 6l10 8L22 6M2 19l7-7m13 7-7-7'],
-  ['Pick a Friday', 'I’ll check the fit and availability. Together we’ll confirm the date, format and payment.', 'M4 5h16v16H4z M8 3v4m8-4v4M4 10h16m-11 5 2 2 4-4'],
-  ['Send your copy', 'Send the final text and link in advance. I’ll review them and include your sponsored entry in the agreed issue.', 'M3 3h15v16a2 2 0 0 0 4 0V8h-4M3 3v16a2 2 0 0 0 2 2h15M7 7h7v4H7zM7 15h7m-7 3h4']
-]
+  ['Send me a link', 'Tell me what you’re promoting, which placement you want and the Fridays you have in mind.', 'weekly'],
+  ['Pick a Friday', 'I’ll check the fit and availability. Together we’ll confirm the date, format and payment.', 'calendar'],
+  ['Send your copy', 'Send the final text and link in advance. I’ll review them and include your sponsored entry in the agreed issue.', 'newsletter']
+] as const
 ---
 
 <Layout title="Sponsor" desc="Reach 8,000+ web game developers in Gamedev.js Weekly. Compare Standard and Featured placements from $300 per Friday issue and see past sponsors.">
@@ -143,7 +144,7 @@ const steps = [
       <ol>
         {steps.map(([title, copy, icon], index) =>
           <li>
-            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d={icon} /></svg>
+            <WeeklyIcon name={icon} />
             <h3>{index + 1}. {title}</h3>
             <p>{copy}</p>
           </li>

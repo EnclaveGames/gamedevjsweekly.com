@@ -1,0 +1,65 @@
+---
+interface Props {
+  name: 'weekly' | 'jam' | 'js13k' | 'survey' | 'stories' | 'calendar' | 'newsletter'
+}
+const { name } = Astro.props
+---
+
+<svg width="48" height="41" viewBox="0 0 52 44" aria-hidden="true">
+  <path fill="#f0f6fa" d="M1 22C2 10 14 7 24 3c13-5 25 3 27 16s-11 20-23 23C14 45 0 36 1 22Z" />
+  <path fill="#fd1" d="M11 2q1 4 5 5-4 1-5 5-1-4-5-5 4-1 5-5Z" />
+  <g fill="#93bcd8" stroke="#3f3d56" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">
+    {name === 'weekly' && (
+      <g transform="rotate(-10 26 23)">
+        <rect x="10" y="13" width="32" height="20" rx="2" />
+        <path fill="white" d="M10 15q0-2 2-2h28q2 0 2 2L27 25q-1 .7-2 0Z" />
+      </g>
+    )}
+    {name === 'calendar' && (
+      <g transform="rotate(-9 26 23)">
+        <rect x="11" y="12" width="30" height="23" rx="3" fill="white" />
+        <path d="M11 19v-4q0-3 3-3h24q3 0 3 3v4Z" />
+        <path d="M19 9v5m14-5v5" stroke-width="2.6" />
+        <path d="m21 27 3 3 7-6" fill="none" stroke="#77a6c5" stroke-width="2.4" />
+      </g>
+    )}
+    {name === 'newsletter' && (
+      <g transform="rotate(-9 26 23)">
+        <rect x="10" y="12" width="32" height="22" rx="3" fill="white" />
+        <path d="M15 17h22" stroke="#93bcd8" stroke-width="2.3" />
+        <rect x="14" y="21" width="9" height="8" rx="1" stroke="none" />
+        <path d="M26 22h11m-11 3h11m-11 3h11" />
+      </g>
+    )}
+    {name === 'jam' && (
+      <g>
+        <path d="M16 13C4 11 6 27 20 26l-1-3c-9 0-11-9-3-7Zm20 0c12-2 10 14-4 13l1-3c9 0 11-9 3-7ZM23 28h6l1 7h-8Z" />
+        <path d="M15 11c2 26 20 26 22 0Z" />
+        <ellipse cx="26" cy="11" rx="11" ry="2" fill="white" />
+        <rect x="19" y="34" width="14" height="3" rx="1" fill="#3f3d56" />
+      </g>
+    )}
+    {name === 'js13k' && (
+      <g transform="rotate(-9 26 23)">
+        <path stroke="none" d="M12 32l7-12h14l7 12-8-3H20Z" />
+        <path fill="white" d="M7 28l4-12q1-5 6-5h18q5 0 6 5l4 12c2 7-5 10-10 5l-4-7H21l-4 7c-5 5-12 2-10-5Z" />
+        <path fill="#3f3d56" stroke="none" d="M16 15h3v3h3v3h-3v3h-3v-3h-3v-3h3Z" />
+        <circle cx="31" cy="21" r="2.2" stroke="none" />
+        <circle cx="36" cy="17" r="2.2" fill="#fd1" stroke-width=".8" />
+      </g>
+    )}
+    {name === 'survey' && (
+      <g transform="rotate(-9 26 23)">
+        <rect x="10" y="11" width="32" height="24" rx="3" fill="white" />
+        <path d="M15 30v-9h5v9ZM24 30V15h5v15ZM33 30v-6h5v6Z" />
+      </g>
+    )}
+    {name === 'stories' && (
+      <g transform="rotate(-9 26 23)">
+        <path d="M12 28 9 13l10 7 7-11 7 11 10-7-3 15Z" />
+        <rect x="12" y="28" width="28" height="5" rx="1.5" fill="white" />
+        <path fill="white" d="m26 17 3 4-3 4-3-4Z" />
+      </g>
+    )}
+  </g>
+</svg>
