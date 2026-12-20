@@ -120,28 +120,6 @@ input
 #logo-text
   width: 0
 
-// Projects
-#g-p
-  display: grid
-  gap: $g-g
-  text-align: center
-
-// Footer
-#g-f
-  background: $g-color-shade-5
-
-  form
-    width: min(100% - $g-grid-gutter, 480px)
-    margin: $g-grid-gutter-single 0 $g-g
-
-  // #g-f-n / Footer / Legal footnote
-  &-n
-    font: #{$u-smaller}/4 $t-prose
-    color: $g-color-shade-50
-    background: $g-color-shade-100
-
-
-
 // ~ -------------------------------------------------------------------------------------------------------------------
 // Page elements
 // ~ -------------------------------------------------------------------------------------------------------------------
@@ -213,14 +191,6 @@ input
 @media (min-width: $g-layout-break-s)
   #logo-text
     width: auto
-
-@media (min-width: $g-layout-break-sm)
-  #g-p
-    h2
-      grid-column: span 3
-
-#subscribe
-  scroll-margin-top: 15px
 
 @media (min-width: $g-layout-break-s)
   #g-n-n

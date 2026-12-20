@@ -75,29 +75,18 @@ const menu = [
   </a>
 </aside>
 
-<section id=subscribe aria-labelledby=subscribe-title tabindex=-1>
-<div id=g-f class='f-c f-col'>
-  <h2 id=subscribe-title>
-    <label for=g-f-e>
-      Join our newsletter
-    </label>
-  </h2>
-
-  <form target=_blank method=post class='f l-gap-2' action='//gamedevjs.us3.list-manage.com/subscribe/post?u=4ad274b490aa6da8c2d29b775&id=bacab0c8ca'>
-    <input id=g-f-e type=email name=EMAIL placeholder='Your email address' autocomplete=email required>
-    <button class=i-b>Subscribe</button>
-  </form>
-</div>
-</section>
-
 <footer id=g-f-n>
-  <div class='l-c f-jsb'>
-    <span class='f l-gap-1'>
-      © 2014 - 2026 Enclave Games
-      <i>|</i>
-      <a href="/privacy">Privacy policy</a>
-    </span>
-    <a href=mailto:contact@gamedevjsweekly.com>Contact</a>
+  <div class="l-c">
+    <span>© 2014 - {new Date().getFullYear()} Enclave Games</span>
+    <a href="/privacy">Privacy policy</a>
+    <a href="mailto:contact@gamedevjsweekly.com">Contact</a>
   </div>
 </footer>
+
+<script is:inline>
+  // Old bookmarks pointed at the signup form in the shared footer.
+  if (location.hash === '#subscribe' && !document.getElementById('subscribe') && location.pathname !== '/') {
+    location.replace('/#subscribe')
+  }
+</script>
 </html>

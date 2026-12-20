@@ -32,7 +32,7 @@ const projects = [
     key: 'weekly', title: latest ? 'Weekly #' + latest.i : 'Gamedev.js Weekly',
     text: latest ? latest.title : 'See which games, tools and tutorials made the latest issue.',
     action: latestAction, url: latestHref,
-    more: 'Subscribe for free', href: '#subscribe'
+    more: 'Subscribe for free', href: '/#subscribe'
   },
   {
     key: 'jam', title: jam.name,
@@ -152,7 +152,7 @@ const projects = [
             <button class="i-b" type="button" id="copy-submission">Copy submission</button>
           </div>
           <p id="email-status" role="status"></p>
-          <p>While you’re here, <a href="#subscribe">subscribe for free</a> or <a href="#projects">explore our projects</a>.</p>
+          <p>While you’re here, <a href="/#subscribe" target="_blank" rel="noopener">subscribe for free</a> or <a href="#projects">explore our projects</a>.</p>
         </section>
         <p class="hint privacy">Prefer to write directly? <a href={'mailto:' + email}>{email}</a><br />
           The form saves nothing. I’ll only use your details to follow up on this submission. <a href="/privacy">Privacy policy</a>
@@ -169,7 +169,7 @@ const projects = [
             {project.key === 'weekly' && latest && <time datetime={latest.dt}>{latest.at}</time>}
             <p>{project.text}</p>
             <a class="project-action" href={project.url}>{project.action} <span aria-hidden="true">→</span></a>
-            <a href={project.href}>{project.more}</a>
+            <a href={project.href} target={project.key === 'weekly' ? '_blank' : undefined} rel={project.key === 'weekly' ? 'noopener' : undefined}>{project.more}</a>
           </article>
         ))}
         <a class="classified-link" href="#classifieds">Explore community classifieds <span aria-hidden="true">↓</span></a>

@@ -1,0 +1,23 @@
+<form class="signup f" aria-label="Subscribe to Gamedev.js Weekly" target="_blank" rel="noopener" method="post" action="https://gamedevjs.us3.list-manage.com/subscribe/post?u=4ad274b490aa6da8c2d29b775&id=bacab0c8ca">
+  <input id="subscribe" type="email" name="EMAIL" aria-label="Your email address" placeholder="Your email address" autocomplete="email" required />
+  <button type="submit" class="i-b primary">Subscribe for free</button>
+</form>
+
+<style lang="sass">
+.signup
+  gap: 10px
+  margin-top: 24px
+  max-width: 535px
+  input
+    min-width: 0
+    padding-inline: 18px
+    border-radius: 24px
+    font-family: inherit
+    &::placeholder
+      color: #567
+  @media (max-width: 560px)
+    flex-direction: column
+    input
+      flex: auto
+      min-height: 46px
+</style>

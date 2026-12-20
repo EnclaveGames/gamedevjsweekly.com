@@ -5,7 +5,7 @@
   max-width: 760px
   .issue-header
     margin-top: clamp(30px, 4vw, 48px)
-  .issue-meta, .contents, .issue-actions, .reader
+  .issue-meta, .contents, .issue-actions
     display: flex
     align-items: center
     flex-wrap: wrap
@@ -95,7 +95,8 @@
       grid-column: 2
       text-align: right
   .reader
-    justify-content: space-between
+    form
+      max-width: none
     margin-top: 24px
     h2
       font-size: 23px
@@ -115,5 +116,3 @@
       #i-n-n
         grid-column: 1
         text-align: left
-    .reader
-      gap: 16px

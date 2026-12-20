@@ -1,5 +1,6 @@
 ---
 import issues from '../data/issue-index'
+import Signup from '../components/Signup.astro'
 import Layout from '../layouts/Layout.astro'
 import '../styles/archive.sass'
 
@@ -26,8 +27,8 @@ const years = [...new Set(issues.map(issue => yearOf(issue.at)))].map(year => {
         <small>Gamedev.js Weekly</small>
         <h1>Explore the archive</h1>
         <p>{latest ? issues.length + ' issues of web game development news, tools, tutorials and games. Every Friday since January 2014.' : 'Browse sample issues or visit the full archive on Gamedev.js Weekly.'}</p>
+        <Signup />
         <div class="actions">
-          <a class="i-b primary" href="#subscribe">Subscribe for free</a>
           {latest ? <a href="/submit">Submit a link</a> : <a href="https://gamedevjsweekly.com/archive">Browse all issues</a>}
           <a href="/sponsor">Sponsor an issue</a>
         </div>

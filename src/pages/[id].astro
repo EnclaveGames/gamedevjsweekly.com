@@ -1,6 +1,7 @@
 ---
 import { parse } from 'node-html-parser'
 import issues from '../data/issue-index'
+import Signup from '../components/Signup.astro'
 import Layout from '../layouts/Layout.astro'
 import '../styles/issue.sass'
 
@@ -64,11 +65,9 @@ const body = issue.content.replace(/<h2\b([^>]*)>([\s\S]*?)<\/h2>/gi, (html: str
     </nav>
 
     <section class="panel reader">
-      <div>
-        <h2>Get the next issue on Friday</h2>
-        <p>Join 8,000+ developers reading Gamedev.js Weekly.</p>
-      </div>
-      <a class="i-b primary" href="#subscribe">Subscribe for free</a>
+      <h2>Get the next issue on Friday</h2>
+      <p>Join 8,000+ developers reading Gamedev.js Weekly.</p>
+      <Signup />
     </section>
   </main>
 </Layout>
