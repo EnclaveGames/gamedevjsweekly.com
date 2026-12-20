@@ -1,0 +1,33 @@
+name: One-time Weekly link audit
+on:
+  push:
+    branches: ['audit/weekly-links-2026-12-20']
+    paths: ['scripts/weekly_link_audit.py']
+permissions:
+  contents: read
+concurrency:
+  group: weekly-link-check
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check published URLs and retry failures
+        run: python3 -u scripts/weekly_link_audit.py
+      - name: Save audit results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: weekly-link-audit
+          path: audit-output/
+          retention-days: 30
+          if-no-files-found: error
+      - name: Summarize coverage
+        if: always()
+        run: |
+          cat audit-output/summary.md
+          cat audit-output/summary.md >> "$GITHUB_STEP_SUMMARY"
