@@ -17,11 +17,11 @@ function extract(root) {
 async function published(path) {
   const response = await fetch(origin + path, { signal: AbortSignal.timeout(12000) })
   if (!response.ok) throw new Error('Public archive returned ' + response.status)
-  return parse(await response.text())
+  return response.text()
 }
 
 async function previewIssues() {
-  const page = await published('/archive')
+  const page = parse(await published('/archive'))
   const rows = page.querySelectorAll('#m-i a').flatMap(link => {
     const match = link.getAttribute('href')?.match(/^\/?(\d+)$/)
     const at = link.querySelector('time')?.getAttribute('datetime')?.slice(0, 10).replaceAll('-', '/') ||
@@ -42,9 +42,12 @@ async function previewIssues() {
     try {
       for (let attempt = 0; attempt < 2; attempt++) {
         try {
-          const root = (await published('/' + row.i)).querySelector('main')
-          if (!root) throw new Error('Missing issue body')
-          const data = extract(root)
+          // Minification omits </p> before the navigation. A full-document
+          // parse can discard <main>, so isolate the issue fragment first.
+          const html = await published('/' + row.i)
+          const fragment = html.match(/<main\b[^>]*>[\s\S]*?<\/header>([\s\S]*?)(?:<nav\b|<\/main>)/i)
+          if (!fragment) throw new Error('Missing issue body')
+          const data = extract(parse(fragment[1]))
           if (data.text) return cache[row.i] = { ...row, ...data }
         } catch (error) {
           if (attempt) console.warn('Preview could not index issue', row.i, error.message)
