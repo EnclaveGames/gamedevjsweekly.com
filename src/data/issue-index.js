@@ -1,9 +1,12 @@
+import sanitizeHtml from 'sanitize-html'
 import { parse } from 'node-html-parser'
 import { setTimeout as pause } from 'node:timers/promises'
 import fs from 'node:fs'
 import archive from './archive'
 
 const origin = 'https://gamedevjsweekly.com'
+// Cloudflare reserves 404.html for errors. The old /404 URL redirects at the edge.
+const issuePath = i => i === 404 ? '/issue-404' : '/' + i
 const clean = text => text.replace(/\s+/g, ' ').trim()
 
 function extract(root) {
@@ -13,7 +16,7 @@ function extract(root) {
 }
 
 // Cloudflare previews without Mailchimp credentials have only two test issues.
-// Read public, published pages only. Keep remote markup out of the generated site.
+// Only reuse the public newsletter body, with a restricted set of elements and attributes.
 async function published(path) {
   const response = await fetch(origin + path, { signal: AbortSignal.timeout(12000) })
   if (!response.ok) {
@@ -28,21 +31,21 @@ async function published(path) {
 async function previewIssues() {
   const page = parse(await published('/archive'))
   const rows = page.querySelectorAll('#m-i a').flatMap(link => {
-    const match = link.getAttribute('href')?.match(/^\/?(\d+)$/)
+    const match = link.getAttribute('href')?.match(/^\/?(?:issue-)?(\d+)$/)
     const at = link.querySelector('time')?.getAttribute('datetime')?.slice(0, 10).replaceAll('-', '/') ||
       clean(link.querySelector('time')?.text || '')
     const title = link.querySelector('[data-title], b')?.text
     if (!match || !title || !/^\d{4}\/\d\d\/\d\d$/.test(at)) return []
     const i = Number(match[1])
-    return [{ i, title: clean(title), at, href: origin + '/' + i }]
+    return [{ i, title: clean(title), at, href: origin + '/' + match[0].replace(/^\//, '') }]
   })
   const unique = [...new Map(rows.map(v => [v.i, v])).values()]
   if (!unique.length) throw new Error('No dated issues found')
   // Once Archive is live, future previews can reuse its public index in one request.
-  if (page.querySelector('[data-issue]')) {
-    const index = JSON.parse(await published('/archive-search.json'))
-    return unique.map(row => ({ ...row, text: index[row.i] || '' }))
-  }
+  const index = page.querySelector('[data-issue]') ? JSON.parse(await published('/archive-search.json')) : null
+  const samples = new Map(archive.map(issue => [issue.i, issue.content]))
+  // With the full index available, fetch just the newest issues for template previews.
+  const needed = index ? unique.slice(0, 10).concat(unique.filter(row => row.i === 404)) : unique
 
   // Bootstrap previews against the legacy site, pacing requests and respecting
   // Retry-After. Only missing issues need to be read again on the next build.
@@ -50,20 +53,25 @@ async function previewIssues() {
   const cache = fs.existsSync(cachePath) ? JSON.parse(fs.readFileSync(cachePath, 'utf8')) : {}
   let interval = 250
   let failures = 0
-  for (const row of unique) {
-    if (cache[row.i]?.title === row.title) continue
+  for (const row of needed) {
+    if (samples.has(row.i) || (cache[row.i]?.title === row.title && cache[row.i]?.content)) continue
     if (failures >= 3) break
     for (let attempt = 0; attempt < 3; attempt++) {
       await pause(interval)
       try {
-        const html = await published('/' + row.i)
+        const html = await published(row.href.slice(origin.length))
         // The minifier omits </p> before navigation, which can discard
         // <main> during parsing. Isolate the newsletter fragment first.
-        const fragment = html.match(/<main\b[^>]*>[\s\S]*?<\/header>([\s\S]*?)(?:<nav\b|<\/main>)/i)
+        const fragment = html.match(/<article\b[^>]*data-issue-body[^>]*>([\s\S]*?)<\/article>/i) || html.match(/<main\b[^>]*>[\s\S]*?<\/header>([\s\S]*?)(?:<nav\b|<\/main>)/i)
         if (!fragment) throw new Error('Missing issue body')
-        const data = extract(parse(fragment[1]))
+        const content = sanitizeHtml(fragment[1], {
+          allowedTags: [...sanitizeHtml.defaults.allowedTags, 'img'].filter(tag => !['article', 'header', 'nav', 'footer', 'aside', 'main'].includes(tag)),
+          allowedAttributes: { a: ['href', 'title'], img: ['src', 'alt', 'width', 'height'], td: ['colspan', 'rowspan'] },
+          allowedSchemes: ['https', 'http', 'mailto']
+        })
+        const data = extract(parse(content))
         if (!data.text) throw new Error('Empty issue body')
-        cache[row.i] = { ...row, ...data }
+        cache[row.i] = { ...row, ...data, content }
         failures = 0
         break
       } catch (error) {
@@ -82,7 +90,14 @@ async function previewIssues() {
     }
   }
   fs.writeFileSync(cachePath, JSON.stringify(cache))
-  return unique.map(row => cache[row.i] || { ...row, text: '' })
+  return unique.map(row => {
+    const sample = samples.get(row.i)
+    const cached = cache[row.i]?.title === row.title ? cache[row.i] : null
+    const content = sample || cached?.content
+    const data = sample ? extract(parse(sample)) : cached
+    return { ...row, content, href: content ? issuePath(row.i) : row.href,
+      text: index?.[row.i] || data?.text || '', lead: data?.lead }
+  })
 }
 
 async function buildIndex() {
@@ -93,8 +108,8 @@ async function buildIndex() {
       console.warn('Using local archive samples:', error.message)
     }
   }
-  return archive.map(({ i, title, at, content }) => ({
-    i, title, at, href: '/' + i, ...extract(parse(content))
+  return archive.map(({ i, title, at, content, image }) => ({
+    i, title, at, content, image, href: issuePath(i), ...extract(parse(content))
   }))
 }
 

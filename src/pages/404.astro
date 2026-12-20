@@ -1,0 +1,22 @@
+---
+import Layout from '../layouts/Layout.astro'
+import '../styles/_landing.sass'
+---
+
+<Layout title="Page not found" desc="Find the latest issue of Gamedev.js Weekly or search the archive." noindex>
+  <main id="m-404" class="l-c">
+    <header id="p-h">
+      <div>
+        <small>Error 404</small>
+        <h1>Page not found</h1>
+        <p>Looking for a game, tool or tutorial? Search the archive by keyword or issue number.</p>
+        <div class="actions">
+          <a class="i-b primary" href="/archive#browse">Search the archive</a>
+          <a href="/latest">Read the latest issue</a>
+          <a href="/">Go home</a>
+        </div>
+      </div>
+      <img src="/weekly-archive.svg" width="320" height="210" alt="" />
+    </header>
+  </main>
+</Layout>

@@ -1,0 +1,53 @@
+---
+import Layout from '../layouts/Layout.astro'
+import SponsorStats from '../components/SponsorStats.astro'
+import { email, inquiry, issue, rates } from '../data/sponsorship'
+import '../styles/media-kit.sass'
+---
+
+<Layout title="Sponsorship media kit" desc="Reader numbers, sponsorship rates, past campaigns and booking details for Gamedev.js Weekly. Download the one-page PDF.">
+  <main id="m-kit" class="l-c">
+    <header id="p-h">
+      <div>
+        <small>Gamedev.js Weekly</small>
+        <h1>Sponsorship media kit</h1>
+        <p>Every Friday, indie developers, small studios and creative coders open Gamedev.js Weekly to find tools, tutorials and games built for the web.</p>
+        <div class="actions">
+          <a class="i-b primary" href="/gamedevjs-weekly-media-kit.pdf" download>Download PDF</a>
+          <a href="/sponsor#examples">See placement examples</a>
+        </div>
+      </div>
+      <img src="/weekly-sponsor.svg" width="320" height="210" alt="" />
+    </header>
+
+    <SponsorStats />
+
+    <section class="rates">
+      <h2>Placements and rates</h2>
+      <div class="options">
+        <article>
+          <h3>Standard</h3>
+          <p><strong>{rates.standard}</strong> per issue</p>
+          <p>Your linked title and description appear in a relevant section, such as Tools or Events, on a light blue background.</p>
+          <a href={issue(670)}>See JetBrains in issue #670</a>
+        </article>
+        <article class="panel">
+          <h3>Featured <span>Exclusive</span></h3>
+          <p><strong>{rates.featured}</strong> per issue</p>
+          <p>You’re the only commercial sponsor. Your linked title, description and optional logo appear near the top of the issue.</p>
+          <a href={issue(675)}>See Meshy in issue #675</a>
+        </article>
+      </div>
+      <p><strong>Standard campaigns</strong> cost {rates.two} for two issues or {rates.four} for four. All prices are in USD. Both placements are marked as sponsored.</p>
+    </section>
+
+    <section class="booking">
+      <h2>Book a Friday</h2>
+      <p>Email me your project link, preferred dates and placement. I’ll check the fit and availability. Once we agree on a date, send a title (around 80 characters), a short description (up to 160 characters) and one link.</p>
+      <div class="details">
+        <div><strong>Andrzej Mazur</strong>, editor<br /><a href={inquiry()}>{email}</a></div>
+        <a href="/sponsor">gamedevjsweekly.com/sponsor</a>
+      </div>
+    </section>
+  </main>
+</Layout>

@@ -6,8 +6,7 @@ $line: #d3e1ec
 $space: clamp(18px, 3vw, 32px)
 $width: 984px
 
-// Keep individual issues on the original grid.
-$landing: ':is(#m-su, #m-s, #m-i, #m-privacy, #m-h, #m-about)'
+$landing: ':is(#m-su, #m-s, #m-i, #m-privacy, #m-h, #m-about, #i, #m-404, #m-kit)'
 
 #g-n:has(+ #{$landing})
   max-width: $width
@@ -20,7 +19,7 @@ $landing: ':is(#m-su, #m-s, #m-i, #m-privacy, #m-h, #m-about)'
       transition-property: color, text-decoration-color
       padding: 10px clamp(5px, 1vw, 14px)
 
-#g-n:has(+ #m-about) #g-n-n a[href=about], #g-n:has(+ #m-su) #g-n-n a[href=submit], #g-n:has(+ #m-s) #g-n-n a[href=sponsor], #g-n:has(+ #m-i) #g-n-n a[href=archive]
+#g-n:has(+ #m-about) #g-n-n a[href="/about"], #g-n:has(+ #m-su) #g-n-n a[href="/submit"], #g-n:has(+ #m-s) #g-n-n a[href="/sponsor"], #g-n:has(+ #m-i) #g-n-n a[href="/archive"]
   color: $blue
   text-decoration: underline 4px $g-color-highlight
   text-underline-offset: 6px

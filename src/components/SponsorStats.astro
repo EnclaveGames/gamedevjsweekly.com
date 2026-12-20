@@ -1,0 +1,22 @@
+---
+import { sponsors, issue } from '../data/sponsorship'
+---
+
+<section class="numbers panel" aria-label="Newsletter at a glance">
+  <dl>
+    <div><dt>Active subscribers</dt><dd>8,000+</dd></div>
+    <div><dt>Open rate</dt><dd>25-35%</dd></div>
+    <div><dt>Click rate</dt><dd>6-12%</dd></div>
+    <div><dt>Every Friday</dt><dd>Since 2014</dd></div>
+  </dl>
+  <p>Opens and clicks are recent averages for whole issues. Results for individual placements vary.</p>
+</section>
+
+<nav class="sponsors" aria-label="Previous sponsors and their issues">
+  <h2>Previous sponsors</h2>
+  {sponsors.map(({ name, logo, number }) =>
+    <a href={issue(number)} aria-label={name + ' in issue #' + number}>
+      <img width="30" height="30" src={'/sponsors/' + logo} alt="" />{name}
+    </a>
+  )}
+</nav>

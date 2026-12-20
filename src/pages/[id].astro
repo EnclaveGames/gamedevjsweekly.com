@@ -1,70 +1,83 @@
 ---
-import archive from '../data/archive'
-import Layout  from '../layouts/Layout.astro'
+import { parse } from 'node-html-parser'
+import issues from '../data/issue-index'
+import Layout from '../layouts/Layout.astro'
+import '../styles/issue.sass'
 
 export function getStaticPaths() {
-  return archive.map(v => ({
-    params: {
-      id: v.i + ''
-    },
-    props: {
-      title:   v.title,
-      image:   v.image,
-      dt:      v.dt,
-      at:      v.at,
-      content: v.content
-    }
-  }))
+  return issues.flatMap((issue, index) => issue.content ? [{
+    params: { id: issue.href.slice(1) },
+    props: { index }
+  }] : [])
 }
 
-const
-  // Note: Order is reversed (newest first), which is why next/prev are inverse, too.
-  idx  = archive.length - Astro.params.id,
-  next = archive[idx - 1],
-  prev = archive[idx + 1]
+const { index } = Astro.props
+const issue = issues[index]
+const older = issues[index + 1]
+const newer = issues[index - 1]
+const date = issue.at?.replaceAll('/', '-')
+const title = issue.title === 'Gamedev.js Weekly #' + issue.i ? 'Gamedev.js Weekly' : issue.title
+const sections: { id: string, label: string }[] = []
+// Keep Mailchimp's body and any existing section links intact.
+const body = issue.content.replace(/<h2\b([^>]*)>([\s\S]*?)<\/h2>/gi, (html: string, attrs: string, inner: string) => {
+  const heading = parse(html).querySelector('h2')
+  const label = heading?.text.trim()
+  if (!label) return html
+  const existing = heading?.getAttribute('id')
+  const id = existing || 'section-' + (sections.length + 1)
+  sections.push({ id, label })
+  return existing ? html : `<h2 id="${id}"${attrs}>${inner}</h2>`
+})
 ---
 
-<Layout
-  title={Astro.props.title}
-  image={Astro.props.image}
-  desc={'Check out issue #' + Astro.params.id + ' of Gamedev.js Weekly — the free, weekly newsletter about web game development.'}
->
-  <main id=i class=l-c>
-    <header id=p-h>
-      <small>
-        <time datetime={Astro.props.dt}>{Astro.props.at}</time>
-        — issue #{Astro.params.id}
-      </small>
-      <h1>{Astro.props.title}</h1>
+<Layout title={issue.title} image={issue.image} desc={'Read Gamedev.js Weekly #' + issue.i + ', a free newsletter about web game development. ' + (issue.lead || '')}>
+  <main id="i" class="l-c">
+    <header class="issue-header" id="top">
+      <div class="issue-meta">
+        <a href="/archive">← Archive</a>
+        <strong>Issue #{issue.i}</strong>
+        {date && <time datetime={date}>{new Date(date).toLocaleDateString('en-GB', { dateStyle: 'long', timeZone: 'UTC' })}</time>}
+      </div>
+      <h1>{title}</h1>
+      {sections.length > 1 && <nav aria-label="In this issue" class="contents">
+        {sections.map(section => <a href={'#' + section.id}>{section.label}</a>)}
+      </nav>}
     </header>
 
-    <Fragment set:html={Astro.props.content} />
+    <article data-issue-body set:html={body} />
 
-    <nav id=i-n class=f-jsb>
-      { prev
-        ? <a id=i-n-p rel=prev href={prev.i} class='f l-gap-2'>
-            <div>
-              <span>Issue {prev.i}</span>
-              {prev.title}
-            </div>
-          </a>
-        : <i />
-      }
-      { next
-        ? <a id=i-n-n rel=next href={next.i} class='f l-gap-2'>
-            <div>
-                <span>Issue {next.i}</span>
-                {next.title}
-            </div>
-          </a>
-        : <i />
-      }
-      <script>
-        onkeyup = e => {
-          e.key === 'ArrowLeft'  && document.getElementById("i-n-p")?.click()
-          e.key === 'ArrowRight' && document.getElementById("i-n-n")?.click()
-        }
-      </script>
+    <div class="issue-actions">
+      <a href="#top">Back to top ↑</a>
+      <a href="/submit">Submit a link</a>
+      <a href="/sponsor">Sponsor an issue</a>
+    </div>
+
+    <nav id="i-n" aria-label="Adjacent issues">
+      {older && <a id="i-n-p" rel="prev" href={older.href}>
+        <span>← Previous issue #{older.i}</span>
+        <strong>{older.title === 'Gamedev.js Weekly #' + older.i && older.lead ? older.lead : older.title}</strong>
+      </a>}
+      {newer && <a id="i-n-n" rel="next" href={newer.href}>
+        <span>Next issue #{newer.i} →</span>
+        <strong>{newer.title === 'Gamedev.js Weekly #' + newer.i && newer.lead ? newer.lead : newer.title}</strong>
+      </a>}
     </nav>
+
+    <section class="panel reader">
+      <div>
+        <h2>Get the next issue on Friday</h2>
+        <p>Join 8,000+ developers reading Gamedev.js Weekly.</p>
+      </div>
+      <a class="i-b primary" href="#subscribe">Subscribe for free</a>
+    </section>
   </main>
 </Layout>
+
+<script>
+  document.addEventListener('keydown', event => {
+    if (event.defaultPrevented || event.repeat || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
+    if (event.target instanceof HTMLElement && (event.target.isContentEditable || event.target.closest('input, textarea, select, button, audio, video'))) return
+    if (event.key === 'ArrowLeft') document.getElementById('i-n-p')?.click()
+    if (event.key === 'ArrowRight') document.getElementById('i-n-n')?.click()
+  })
+</script>

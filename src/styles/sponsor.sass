@@ -1,5 +1,6 @@
 @use 'config' as *
 @use 'landing' as *
+@use 'sponsor-stats'
 
 #m-s
   #p-h
@@ -8,51 +9,6 @@
       text-wrap: balance
   h3
     font-size: 21px
-  .numbers
-    padding: 22px 10px 16px
-    margin-top: 32px
-    text-align: center
-    dl
-      display: grid
-      grid-template-columns: repeat(4, 1fr)
-    dl div
-      display: flex
-      flex-direction: column-reverse
-      gap: 3px
-      &:not(:last-child)
-        border-right: 1px solid #c1d5e5
-    dd
-      font-size: 30px
-      font-weight: $t-wgt-bold
-      line-height: 1.1
-      color: $ink
-    p
-      margin-top: 14px
-      font-size: 14px
-      color: #475f73
-  .sponsors
-    display: flex
-    justify-content: space-evenly
-    align-items: center
-    flex-wrap: wrap
-    gap: 15px 24px
-    margin: 26px 0 0
-    h2
-      font-size: 16px
-      color: #475f73
-      font-weight: $t-wgt-semibold
-    a
-      display: inline-flex
-      align-items: center
-      gap: 9px
-      font-size: 21px
-      color: $ink
-      font-weight: $t-wgt-bold
-      text-decoration: none
-      &:hover
-        text-decoration: underline
-    img
-      object-fit: contain
   .pair, .campaign, .audience
     display: grid
     grid-template-columns: repeat(2, minmax(0, 1fr))
@@ -202,27 +158,6 @@
     #p-h small
       display: block
       max-width: 74%
-    .numbers
-      padding: 18px 12px
-      dl
-        grid-template-columns: 1fr 1fr
-        row-gap: 16px
-        div:nth-child(2)
-          border: none
-      dd
-        font-size: 25px
-      dt
-        font-size: 14px
-    .sponsors
-      justify-content: center
-      column-gap: clamp(8px, 3vw, 22px)
-      h2
-        width: 100%
-        text-align: center
-      a
-        flex-direction: column
-        gap: 4px
-        font-size: clamp(14px, 4vw, 16px)
     .campaign
       padding-inline: 5px
     .pair, .campaign, .audience, #steps ol

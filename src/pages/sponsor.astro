@@ -4,17 +4,9 @@ import Layout from '../layouts/Layout.astro'
 import { classifieds } from '../data/projects'
 import '../styles/sponsor.sass'
 
-const email = 'contact@gamedevjsweekly.com'
-const inquiry = (subject = 'Sponsorship') =>
-  'mailto:' + email + '?subject=' + encodeURIComponent(subject + ' - Gamedev.js Weekly') +
-  '&body=' + encodeURIComponent('Hi Andrzej,\n\nI’d like to check availability for a Friday issue.\n\nProject and URL: \nPreferred dates: \n')
-const issue = (number: number) => 'https://gamedevjsweekly.com/' + number
-const sponsors = [
-  { name: 'JetBrains', logo: 'jetbrains.svg', number: 670 },
-  { name: 'Meshy', logo: 'meshy.svg', number: 675 },
-  { name: 'Playgama', logo: 'playgama.png', number: 647 },
-  { name: 'Tripo', logo: 'tripo.svg', number: 629 }
-]
+import SponsorStats from '../components/SponsorStats.astro'
+import { email, inquiry, issue, rates } from '../data/sponsorship'
+
 const steps = [
   ['Send me a link', 'Tell me what you’re promoting, which placement you want and the Fridays you have in mind.', 'weekly'],
   ['Pick a Friday', 'I’ll check the fit and availability. Together we’ll confirm the date, format and payment.', 'calendar'],
@@ -22,47 +14,30 @@ const steps = [
 ] as const
 ---
 
-<Layout title="Sponsor" desc="Reach 8,000+ web game developers in Gamedev.js Weekly. Compare Standard and Featured placements from $300 per Friday issue and see past sponsors.">
+<Layout title="Sponsor" desc={`Reach 8,000+ web game developers in Gamedev.js Weekly. Compare Standard and Featured placements from ${rates.standard} per Friday issue and see past sponsors.`}>
   <main id="m-s" class="l-c">
     <header id="p-h">
       <div>
         <small>Sponsor Gamedev.js Weekly</small>
         <h1>Reach 8,000+ web&nbsp;game developers</h1>
-        <p>Every Friday I share games, tools and tutorials with developers building for the web. Sponsor an issue from&nbsp;<strong>$300</strong>.</p>
+        <p>Every Friday I share games, tools and tutorials with developers building for the web. Sponsor an issue from&nbsp;<strong>{rates.standard}</strong>.</p>
         <div class="actions">
           <a class="i-b primary" href={inquiry()}>Check availability</a>
           <a href="#packages">See pricing</a>
-          <a href={issue(670)}>Read a sample issue</a>
+          <a href="/media-kit">Media kit</a>
         </div>
       </div>
       <img src="/weekly-sponsor.svg" width="320" height="210" alt="" />
     </header>
 
-    <section class="numbers panel" aria-label="Newsletter at a glance">
-      <dl>
-        <div><dt>Active subscribers</dt><dd>8,000+</dd></div>
-        <div><dt>Open rate</dt><dd>25-35%</dd></div>
-        <div><dt>Click rate</dt><dd>6-12%</dd></div>
-        <div><dt>Every Friday</dt><dd>Since 2014</dd></div>
-      </dl>
-      <p>Opens and clicks are recent averages for whole issues. Results for individual placements vary.</p>
-    </section>
-
-    <nav class="sponsors" aria-label="Previous sponsors and their issues">
-      <h2>Previous sponsors</h2>
-      {sponsors.map(({ name, logo, number }) =>
-        <a href={issue(number)} aria-label={name + ' in issue #' + number}>
-          <img width="30" height="30" src={'/sponsors/' + logo} alt="" />{name}
-        </a>
-      )}
-    </nav>
+    <SponsorStats />
 
     <section id="packages">
       <h2>Sponsorship options</h2>
       <div class="pair">
         <article>
           <h3>Standard</h3>
-          <p class="price"><strong>$300</strong> per issue</p>
+          <p class="price"><strong>{rates.standard}</strong> per issue</p>
           <ul>
             <li>In a relevant section, such as Tools or Events</li>
             <li>Linked title and short description</li>
@@ -72,7 +47,7 @@ const steps = [
         </article>
         <article class="panel featured">
           <h3>Featured <span>Exclusive</span></h3>
-          <p class="price"><strong>$450</strong> per issue</p>
+          <p class="price"><strong>{rates.featured}</strong> per issue</p>
           <ul>
             <li>Near the beginning of the newsletter</li>
             <li>Linked title, description and optional small logo</li>
@@ -90,9 +65,9 @@ const steps = [
         <table aria-label="Standard campaign prices">
           <thead><tr><th scope="col">Issues</th><th scope="col">Total</th><th scope="col">You save</th></tr></thead>
           <tbody>
-            <tr><th scope="row">1 issue</th><td>$300</td><td>$0</td></tr>
-            <tr><th scope="row">2 issues</th><td>$550</td><td>$50</td></tr>
-            <tr><th scope="row">4 issues</th><td>$1,000</td><td>$200</td></tr>
+            <tr><th scope="row">1 issue</th><td>{rates.standard}</td><td>$0</td></tr>
+            <tr><th scope="row">2 issues</th><td>{rates.two}</td><td>$50</td></tr>
+            <tr><th scope="row">4 issues</th><td>{rates.four}</td><td>$200</td></tr>
           </tbody>
         </table>
       </div>
