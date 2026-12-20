@@ -35,23 +35,33 @@
       margin-top: auto
       padding-top: 16px
   .booking
-    border-top: 1px solid $line
-    padding-top: 30px
+    display: grid
+    grid-template-columns: minmax(0, 1fr) max-content
+    align-items: center
+    margin-top: 32px
     p
-      max-width: 74ch
+      text-wrap: pretty
+    gap: $space
   .details
-    margin-top: 24px
-    display: flex
-    align-items: end
-    justify-content: space-between
-    flex-wrap: wrap
-    gap: 16px
+    padding-left: $space
+    border-left: 1px solid #b5cddd
+    display: grid
+    justify-items: start
+    gap: 4px
+    a:last-child
+      margin-top: 10px
+    .print-url
+      display: none
   @media screen and (max-width: 720px)
     #p-h small
       display: block
       max-width: 73%
-    .options
+    .options, .booking
       grid-template-columns: 1fr
+    .details
+      border: 0
+      border-top: 1px solid #b5cddd
+      padding: 18px 0 0
 
 @page
   size: A4
@@ -94,6 +104,12 @@
       article
         padding: 20px
     .booking
-      padding-top: 24px
-      p
-        max-width: none
+      padding: 20px
+      gap: 20px
+      break-inside: avoid
+    .details
+      padding-left: 20px
+      a:last-child span:first-child
+        display: none
+      .print-url
+        display: inline

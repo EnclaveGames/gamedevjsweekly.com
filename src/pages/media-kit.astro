@@ -41,12 +41,16 @@ import '../styles/media-kit.sass'
       <p><strong>Standard campaigns</strong> cost {rates.two} for two issues or {rates.four} for four. All prices are in USD. Both placements are marked as sponsored.</p>
     </section>
 
-    <section class="booking">
-      <h2>Book a Friday</h2>
-      <p>Email me your project link, preferred dates and placement. I’ll check the fit and availability. Once we agree on a date, send a title (around 80 characters), a short description (up to 160 characters) and one link.</p>
+    <section class="booking panel">
+      <div>
+        <h2>Book a Friday</h2>
+        <p>Send me your project link, preferred dates and placement. I’ll check the fit and availability.</p>
+        <p>Once we agree on a date, send a title (around 80 characters), a short description (up to 160 characters) and one link.</p>
+      </div>
       <div class="details">
-        <div><strong>Andrzej Mazur</strong>, editor<br /><a href={inquiry()}>{email}</a></div>
-        <a href="/sponsor">gamedevjsweekly.com/sponsor</a>
+        <div><strong>Andrzej Mazur</strong>, editor</div>
+        <a href={inquiry()}>{email}</a>
+        <a href="/sponsor"><span>View sponsorship options</span><span class="print-url">gamedevjsweekly.com/sponsor</span></a>
       </div>
     </section>
   </main>
