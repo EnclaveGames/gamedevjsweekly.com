@@ -8,7 +8,7 @@ export function GET(ctx) {
     description: 'Weekly newsletter about web game development. Curated by Andrzej Mazur, creator of the js13kGames competition.',
     site: ctx.site,
     trailingSlash: false,
-    items: archive.slice(0, 10).map(v => ({
+    items: archive.filter(v => v.dt).slice(0, 10).map(v => ({
       title:   'Issue #' + v.i + ': ' + v.title,
       link:    '/' + v.i,
       pubDate: (new Date(v.dt)).toUTCString(),

@@ -44,6 +44,7 @@ import Layout  from '../layouts/Layout.astro'
 
     <section class=l-s>
       <h2>Latest issues</h2>
+      <p>Made something for the web? <a href=/submit>Submit a link</a></p>
       <div id=m-i>
         { archive.slice(0, 10).map(v =>
             <a href={v.i}>

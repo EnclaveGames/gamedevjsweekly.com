@@ -62,19 +62,39 @@ fs.cpSync('.archive', buildCacheDir, {recursive: true})
 const
   cache = [],
   sem   = new Sema(5),
-  res   = await fetch('https://us3.api.mailchimp.com/3.0/campaigns?folder_id=73571a9f27&count=1000&sort_field=send_time&fields=campaigns.id,campaigns.send_time,campaigns.settings.subject_line,campaigns.social_card.image_url', {
-    headers: {
-      Authorization: import.meta.env.MAILCHIMP_AUTH
-    }
-  })
+  prm   = []
 
-if (!res.ok) {
-  throw new Error(res.status + ': ' + await res.text())
+let src = []
+let usingCachedArchive = false
+if (import.meta.env.MAILCHIMP_AUTH) {
+  try {
+    const res = await fetch('https://us3.api.mailchimp.com/3.0/campaigns?folder_id=73571a9f27&count=1000&sort_field=send_time&fields=campaigns.id,campaigns.send_time,campaigns.settings.subject_line,campaigns.social_card.image_url', {
+      headers: {
+        Authorization: import.meta.env.MAILCHIMP_AUTH
+      }
+    })
+    if (!res.ok) {
+      throw new Error(res.status + ': ' + await res.text())
+    }
+    src = (await res.json()).campaigns
+  } catch (_) {
+    src = []
+  }
 }
 
-const
-  prm = [],
-  src = (await res.json()).campaigns
+if (!src.length) {
+  usingCachedArchive = true
+  const ids = fs.readdirSync('.archive')
+    .filter(v => /^\d+\.html$/.test(v))
+    .map(v => Number(v.replace('.html', '')))
+    .sort((a, b) => a - b)
+  src = ids.map(i => ({
+    id: 'cached-' + i,
+    send_time: '',
+    settings: { subject_line: 'Gamedev.js Weekly #' + i },
+    social_card: {}
+  }))
+}
 
 for (let i = 0; i < src.length; i++) {
   const
@@ -93,15 +113,18 @@ for (let i = 0; i < src.length; i++) {
   }
 
   // Insert in reverse order (i.e. newest first)
+  const issueId = usingCachedArchive && remote.id.startsWith('cached-')
+    ? Number(remote.id.replace('cached-', ''))
+    : idx
   const
-    path = buildCacheDir + '/' + idx +'.html',
+    path = buildCacheDir + '/' + issueId +'.html',
     data = cache[src.length - idx] = {
-      i:     idx,
+      i:     issueId,
       id:    remote.id,
-      title: title || 'Gamedev.js Weekly #' + idx,
+      title: title || 'Gamedev.js Weekly #' + issueId,
       image: remote.social_card?.image_url,
       dt:    remote.send_time,
-      at:    dtf(new Date(remote.send_time))
+      at:    remote.send_time ? dtf(new Date(remote.send_time)) : ''
     }
 
   try {
