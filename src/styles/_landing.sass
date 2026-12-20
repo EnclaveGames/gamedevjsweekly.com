@@ -63,8 +63,6 @@ $width: 984px
     align-items: center
     justify-content: center
     gap: 12px
-    color: white
-    background: $blue
     font: $t-wgt-bold 16px/1.35 $t-prose, system-ui, sans-serif
     padding: 12px 21px
     min-height: 46px
@@ -73,15 +71,6 @@ $width: 984px
     border-radius: 24px
     text-align: center
     text-decoration: none
-    &:hover, &:focus-visible
-      color: white
-      background: $ink
-    &.primary
-      color: $ink
-      background: $g-color-highlight
-      &:hover, &:focus-visible
-        color: $ink
-        background: #ffcb14
     span
       font: bold 20px/1 system-ui
 
@@ -143,6 +132,37 @@ $width: 984px
       max-width: 68ch
       margin: 0 0 18px
 
+// Switch both colors together so the label stays legible throughout the lift.
+:is(#m-su, #m-s, #m-i) .i-b:not(.primary)
+  color: white
+  background: $blue
+  &:hover, &:focus-visible
+    color: $ink
+    background: $g-color-highlight
+    box-shadow: 0 4px 0 $blue
+
+:is(#m-su, #m-s, #m-i) .i-b.primary, :is(#m-su, #m-s, #m-i) ~ #subscribe .i-b
+  color: $ink
+  background: $g-color-highlight
+  &:hover, &:focus-visible
+    color: $g-color-highlight
+    background: $ink
+    box-shadow: 0 4px 0 $g-color-highlight
+
+:is(#m-su, #m-s, #m-i) .i-b, :is(#m-su, #m-s, #m-i) ~ #subscribe .i-b
+  transition: none
+  &:focus-visible
+    outline: 3px solid $blue
+    outline-offset: 5px
+  &:is(:hover, :focus-visible):active
+    box-shadow: none
+  @media (prefers-reduced-motion: no-preference)
+    transition: transform .15s ease-out, box-shadow .15s ease-out
+    &:hover, &:focus-visible
+      transform: translateY(-2px)
+    &:active
+      transform: translateY(1px)
+
 :is(#m-su, #m-s, #m-i) ~ #g-p
   max-width: $width
   margin-block: 44px
@@ -158,8 +178,6 @@ $width: 984px
 :is(#m-su, #m-s, #m-i) ~ #subscribe
   input
     min-width: 0
-  button
-    color: $ink
   h2
     margin-top: 36px
   form
@@ -225,8 +243,5 @@ $width: 984px
     #g-n-n a
       padding-inline: 4px
       font-size: 13px
-  :is(#m-su, #m-s, #m-i) #p-h
-    img
-      display: none
-    h1
-      max-width: none
+  :is(#m-su, #m-s, #m-i) #p-h h1
+    font-size: 10vw
