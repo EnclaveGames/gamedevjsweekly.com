@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 210">
+  <!-- A flying letter carrying a game controller. -->
+  <g fill="#eaf4fb">
+    <path d="M66 54h20V38h24V24h88v12h31v13h19v18h18v27h14v41h-17v17h-27v14H115v-9H83v-11H64v-16H38V83h28z"/>
+    <path d="M20 70h10v10H20zm260 74h14v14h-14zM72 166h12v10H72z"/>
+    <path d="M119 185h114v4H119zm26 5h60v3h-60z"/>
+  </g>
+  <g fill="none" stroke="#90bad8" stroke-width="4">
+    <path d="M36 103h38m-64 16h48m8 0h19m-35 16h26m-4 17h35M246 61h27m6 0h7"/>
+  </g>
+  <g stroke="#22364c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <g transform="rotate(-9 173 110)">
+      <path fill="#f3b323" d="M102 91l70-51 70 51v75H102z"/>
+      <path fill="#d78a1c" d="M102 91h140l-70 46z"/>
+      <path fill="#91bde1" d="M114 105l14-42q4-13 18-13h52q14 0 18 13l14 42q5 24-15 24-7 0-13-7l-14-16h-32l-14 16q-6 7-13 7-20 0-15-24z"/>
+      <path fill="#fff" d="M114 97l14-42q4-13 18-13h52q14 0 18 13l14 42q5 24-15 24-7 0-13-7l-14-16h-32l-14 16q-6 7-13 7-20 0-15-24z"/>
+      <path fill="#46698f" stroke-width="3" d="M140 59h9v9h9v9h-9v9h-9v-9h-9v-9h9z"/>
+      <circle cx="192" cy="77" r="6" fill="#88bee6" stroke-width="3"/>
+      <circle cx="207" cy="65" r="6" fill="#ffda20" stroke-width="3"/>
+      <path d="M168 86h8" stroke-width="3"/>
+      <path fill="#ffdf29" d="M102 91l70 44 70-44v75H102z"/>
+      <path fill="#ffed86" stroke="none" d="M105 99l53 33-5 3-48-29zm134 0l-53 33 5 3 48-29z"/>
+      <path fill="#ffe253" d="M102 166l63-43q7-5 14 0l63 43z"/>
+      <path fill="none" stroke="#fff5aa" d="M115 162l52-35q5-4 10 0l52 35" stroke-width="3"/>
+      <path fill="#fff" d="M113 111L50 83q-5 17 18 28l-8-2q0 17 27 22l-5 1q8 17 34 8"/>
+      <path fill="#fff" d="M231 111l63-28q5 17-18 28l8-2q0 17-27 22l5 1q-8 17-34 8"/>
+      <path stroke="#9abedc" stroke-width="3" d="M71 108l26 11m-7 8 12 3m171-22-26 11m7 8-12 3"/>
+    </g>
+    <path fill="#ffdc20" stroke-width="3" d="M89 17l5 14 13 5-13 5-5 14-5-14-13-5 13-5zm196 91l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/>
+    <path stroke="#4680aa" stroke-width="3" d="M228 16v14m-7-7h14M49 51v10m-5-5h10m202 110v12m-6-6h12"/>
+  </g>
+</svg>

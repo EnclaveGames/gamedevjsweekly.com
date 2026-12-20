@@ -6,6 +6,7 @@ const { title, desc, image } = Astro.props
 <!doctype html>
 <html lang=en>
 <head>
+  <meta charset="utf-8">
   <title>{(title ? title + ' | ' : '') + 'Gamedev.js Weekly'}</title>
   <meta name=description content={desc || 'Subscribe to the free, weekly newsletter about web game development. Curated by Andrzej Mazur, creator of the js13kGames competition.'}>
   <meta name=viewport content='width=device-width'>
@@ -65,9 +66,9 @@ const { title, desc, image } = Astro.props
   </a>
 </aside>
 
-<section id=subscribe>
-<footer id=g-f class='f-c f-col'>
-  <h2>
+<section id=subscribe aria-labelledby=subscribe-title tabindex=-1>
+<div id=g-f class='f-c f-col'>
+  <h2 id=subscribe-title>
     <label for=g-f-e>
       Join our newsletter
     </label>
@@ -77,10 +78,10 @@ const { title, desc, image } = Astro.props
     <input id=g-f-e type=email name=EMAIL placeholder='Your email address' autocomplete=email required>
     <button class=i-b>Subscribe</button>
   </form>
-</footer>
+</div>
 </section>
 
-<div id=g-f-n>
+<footer id=g-f-n>
   <div class='l-c f-jsb'>
     <span class='f l-gap-1'>
       © 2014 - 2026 Enclave Games
@@ -89,5 +90,5 @@ const { title, desc, image } = Astro.props
     </span>
     <a href=mailto:contact@gamedevjsweekly.com>Contact</a>
   </div>
-</div>
+</footer>
 </html>

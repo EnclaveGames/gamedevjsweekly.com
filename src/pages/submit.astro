@@ -2,409 +2,356 @@
 import archive from '../data/archive'
 import Layout from '../layouts/Layout.astro'
 import { jam, classifieds } from '../data/projects'
+import '../styles/submit.sass'
 
 const latest = archive[0]
 const latestHref = latest ? '/' + latest.i : '/archive'
-const latestTitle = latest?.title || 'Gamedev.js Weekly'
-const latestDate = latest?.at || ''
-const latestNumber = latest?.i
+const email = 'contact@gamedevjsweekly.com'
+const example = 'https://gamedevjs.com/tutorials/the-kings-crowns-making-of-a-webxr-game-in-13-kilobytes/'
+const template = 'https://github.com/EnclaveGames/Enclave-Phaser-Template'
+const canBook = classifieds.state === 'open' && !!classifieds.bookingUrl
+const interest = 'mailto:' + email + '?subject=Community%20classifieds%20interest&body=Project%20name%3A%20%0AProject%20URL%3A%20'
+const categories = [
+  ['Game', 'What does the player do? For example, “A two-player puzzle where each move rewinds your opponent’s last turn.”'],
+  ['Demo', 'What should I try first? Mention any controls or hardware I’ll need.'],
+  ['Tool or release', 'What does the tool help developers do? Give me one example.'],
+  ['Resource', 'How could someone use this in a web game?'],
+  ['Article', 'What did you discover that other developers could learn from?'],
+  ['Tutorial', 'What will someone be able to build by the end?'],
+  ['Video', 'What will I see or learn? A timestamp helps for longer videos.'],
+  ['Event', 'Who is it for, where is it happening and how can people attend?'],
+  ['Competition', 'What’s the challenge and who can enter?'],
+  ['Other', 'How does it help people making games for the web?']
+]
+const projects = [
+  {
+    key: 'weekly', title: latest?.dt ? 'Weekly #' + latest.i : 'Gamedev.js Weekly',
+    text: latest?.dt ? latest.title : 'See which games, tools and tutorials made the latest issue.',
+    action: latest ? 'Read the latest issue' : 'Browse the archive', url: latestHref,
+    more: 'Subscribe for free', href: '#subscribe',
+    icon: 'M3 5h18v14H3z M3 6l9 7 9-7'
+  },
+  {
+    key: 'jam', title: jam.name,
+    text: 'What can you build in 13 days? Make a web game solo or with friends, April 13-26, 2027.',
+    action: 'Join the Jam on itch.io', url: jam.joinUrl, more: 'How the Jam works', href: jam.detailsUrl,
+    icon: 'M6 3h12v5a6 6 0 0 1-12 0z M6 5H2v2q0 5 6 5m10-7h4v2q0 5-6 5m-4 2v6m-5 1h10'
+  },
+  {
+    key: 'js13k', title: 'js13kGames',
+    text: 'An entire game in a 13 kB ZIP file? Try the entries and see what fits.',
+    action: 'Play the 2026 entries', url: 'https://js13kgames.com/2026/games',
+    more: 'Explore the competition', href: 'https://js13kgames.com/',
+    icon: 'M6 6h12q2 0 3 5l1 6q0 5-6-1H8q-6 6-6 1l1-6q1-5 3-5z M6 11h4m-2-2v4m7-1h.1m2.9-2h.1'
+  },
+  {
+    key: 'survey', title: 'Gamedev.js Survey', text: 'Which engines and tools do web game developers actually use?',
+    action: 'Read the 2025 report', url: 'https://gamedevjs.com/survey/2025/',
+    more: 'Enclave Phaser Template', href: template, icon: 'M4 20V10h4v10zm6 0V4h4v16zm6 0v-7h4v7z'
+  },
+  {
+    key: 'stories', title: 'Developer stories', text: 'How did a WebXR game about stealing crowns fit into 13 kB?',
+    action: 'Read the making-of', url: example, more: 'Play The King’s Crowns', href: 'https://js13kgames.com/2024/games/the-kings-crowns',
+    icon: 'M3 6l5 5 4-7 4 7 5-5-2 11H5z M5 20h14'
+  }
+]
 ---
 
-<Layout
-  title={'Submit a link'}
-  desc={'Share a browser game, tool, tutorial, demo or event with Gamedev.js Weekly. Free editorial submissions for the web game development community.'}
->
-  <main id=m-su class=l-c>
-    <header id=p-h>
-      <small>Gamedev.js Weekly</small>
-      <h1>Submit a link</h1>
-      <p>Made a browser game, released a tool or written about how something works? Send it my way. Every Friday I share games, demos, articles and tools with 8,000+ web game developers.</p>
-      <p>Submitting is free. I choose links for each issue based on how useful, original and relevant they are to people making games for the web.</p>
-      <div class=m-su-actions>
-        <a class=i-b href=#submit>Submit a link</a>
-        <a class=i-b m-su-secondary href={latestHref}>Read the latest issue</a>
-        <a href=#classifieds>Looking for a paid placement?</a>
+<Layout title="Submit a link" desc="Send a browser game, tool, tutorial, demo or event to Gamedev.js Weekly for free editorial consideration.">
+  <main id="m-su" class="l-c">
+    <header id="p-h">
+      <div>
+        <small>Gamedev.js Weekly</small>
+        <h1>Submit a link</h1>
+        <p>Built a browser game, released a tool or figured out a neat trick? Send it my way. Every Friday I share my picks with 8,000+ web game developers.</p>
+        <div class="actions">
+          <a class="i-b primary" href="#submit">Submit a link <span aria-hidden="true">↓</span></a>
+          <a href={latestHref}>Read the latest issue</a>
+          <a href="#classifieds">Paid placements</a>
+        </div>
       </div>
-      <p><a href='#subscribe'>Get the newsletter every Friday</a></p>
+      <img src="/weekly-mail.svg" width="320" height="210" alt="" />
     </header>
 
-    <div class=m-su-grid>
-      <section id=submit aria-labelledby=submission-heading>
-        <h2 id=submission-heading>Free submission</h2>
-        <p>One project per email. No files or accounts needed.</p>
+    <div class="submission-grid">
+      <section id="submit" aria-labelledby="submission-heading">
+        <div class="panel">
+          <h2 id="submission-heading">Free submission</h2>
+          <p>One project per email. Review your message, then send it from your mail app.</p>
+          <noscript>
+            <p><a href={'mailto:' + email}>Email me directly</a> with the category, title, public link and a short description. For events and competitions, include dates, a deadline and the time zone.</p>
+          </noscript>
 
-        <noscript>
-          <p><strong>Without JavaScript:</strong> <a href='mailto:contact@gamedevjsweekly.com?subject=%5BWeekly%20submission%5D%20Game%20-%20Project%20title'>Email a submission</a>. Send the category, title, direct URL and a short description to <a href='mailto:contact@gamedevjsweekly.com'>contact@gamedevjsweekly.com</a>.</p>
-          <p>For event submissions, include relevant dates, a deadline and time zone where known.</p>
-        </noscript>
-
-        <form id=submission-form novalidate>
-          <div class=m-su-field>
-            <label for=category>What are you sharing? <span aria-hidden=true>*</span></label>
-            <select id=category name=category required>
-              <option value='' selected>Select a category</option>
-              <option>Game</option>
-              <option>Demo</option>
-              <option>Tool or release</option>
-              <option>Resource</option>
-              <option>Article</option>
-              <option>Tutorial</option>
-              <option>Video</option>
-              <option>Event</option>
-              <option>Competition</option>
-              <option>Other</option>
-            </select>
-            <p class=m-su-hint id=category-guidance>Choose a category for useful advice.</p>
-          </div>
-
-          <div class=m-su-field>
-            <label for=title>Title or project name <span aria-hidden=true>*</span></label>
-            <input id=title name=title maxlength=80 required autocomplete=off>
-          </div>
-
-          <div class=m-su-field>
-            <label for=url>Direct link <span aria-hidden=true>*</span></label>
-            <input id=url name=url type=url required inputmode=url autocomplete=off placeholder='https://'>
-            <p class=m-su-hint>Give us the playable game, live demo, original article, project page or event page. Public links only, with tracking removed.</p>
-          </div>
-
-          <div class=m-su-field>
-            <label for=description>What makes it interesting? <span aria-hidden=true>*</span></label>
-            <textarea id=description name=description maxlength=300 rows=4 required aria-describedby='description-help description-count'></textarea>
-            <p class=m-su-hint id=description-help>One or two factual sentences. Example for Game: “A browser puzzle where every move rewinds the other player. Built with Canvas and playable on a phone.” This is an example, not submitted text.</p>
-            <p class=m-su-counter><span id=description-count>0</span>/300</p>
-          </div>
-
-          <div class=m-su-field>
-            <label for=name>Name or studio</label>
-            <input id=name name=name maxlength=100 autocomplete=organization>
-          </div>
-
-          <div class=m-su-field>
-            <label for=contact-email>Contact email</label>
-            <input id=contact-email name=contactEmail type=email autocomplete=email>
-            <p class=m-su-hint>Your sender address is used by email composition. Add another address here only if you want a different contact.</p>
-          </div>
-
-          <fieldset id=event-fields class=m-su-field hidden>
-            <legend>Event details</legend>
-            <label for=event-dates>Relevant dates, deadline and time zone</label>
-            <textarea id=event-dates name=eventDates maxlength=200 rows=3></textarea>
-          </fieldset>
-
-          <div id=release-fields class=m-su-field hidden>
-            <label for=whats-new>What's new?</label>
-            <textarea id=whats-new name=whatsNew maxlength=200 rows=3></textarea>
-          </div>
-
-          <fieldset class=m-su-field>
-            <legend>Did you use AI tools?</legend>
-            <p class=m-su-hint>We judge each project on its merits. AI use is optional to mention.</p>
-            <label class=m-su-check><input id=ai-used name=aiUsed type=checkbox> I used AI tools</label>
-            <label for=ai-detail>Short detail</label>
-            <input id=ai-detail name=aiDetail maxlength=160>
-          </fieldset>
-
-          <div class=m-su-field>
-            <label class=m-su-check><input id=followup name=followup type=checkbox> I'd be happy to talk about how I built this</label>
-            <p class=m-su-hint>The editor may get in touch about a making-of or developer spotlight. This permission applies to this submission only.</p>
-          </div>
-
-          <p class=m-su-error id=form-errors role=alert aria-live=polite></p>
-          <button class=i-b type=submit>Prepare submission email</button>
-        </form>
-
-        <section id=email-preview hidden aria-labelledby=email-preview-heading>
-          <h2 id=email-preview-heading>Prepare to send</h2>
-          <p id=email-status role=status aria-live=polite>One more step - send the email from your mail app. If it didn't open, copy the text below and email it to contact@gamedevjsweekly.com.</p>
-          <label for=submission-preview>Submission preview</label>
-          <textarea id=submission-preview readonly rows=12></textarea>
-          <div class=m-su-actions>
-            <a class=i-b id=open-email href='mailto:contact@gamedevjsweekly.com'>Open in email app</a>
-            <button class=i-b m-su-secondary type=button id=copy-submission>Copy submission</button>
-          </div>
-          <p>Destination: <a id=destination href='mailto:contact@gamedevjsweekly.com'>contact@gamedevjsweekly.com</a></p>
-        </section>
-
-        <p class=m-su-privacy>Contact details are used only to respond to this submission or follow up on the optional making-of permission. <a href=/privacy>Privacy policy</a>. Form contents stay in this page and are not stored or published.</p>
-
-        <div id=while-here hidden>
-          <h2>While you're here</h2>
-          <p>Want to see what makes the cut each Friday? Join 8,000+ web game developers reading Gamedev.js Weekly.</p>
-          <p><a class=i-b href='#subscribe'>Subscribe for free</a> <a href={latestHref}>Preview the latest issue</a></p>
-          <div id=post-category></div>
-          <p>Looking for feedback or a jam teammate? <a href='https://gamedevjs.com/discord'>Join our Discord</a>.</p>
+          <form id="submission-form" hidden>
+            <div class="pair">
+              <div class="field">
+                <label for="category">What are you sharing? <span aria-hidden="true">*</span></label>
+                <select id="category" name="category" required>
+                  <option value="">Select a category</option>
+                  {categories.map(([name, hint]) => <option data-hint={hint}>{name}</option>)}
+                </select>
+              </div>
+              <div class="field">
+                <label for="title">Title or project name <span aria-hidden="true">*</span></label>
+                <input id="title" name="title" maxlength="80" required autocomplete="off" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="url">Direct link <span aria-hidden="true">*</span></label>
+              <input id="url" name="url" type="url" required autocomplete="off" placeholder="https://" aria-describedby="link-tip" />
+              <p class="hint" id="link-tip">Link straight to the game, demo or original page. Remove any tracking tags.</p>
+            </div>
+            <div class="field" id="event-fields" hidden>
+              <label for="event-dates">Event dates, deadline and time zone</label>
+              <input id="event-dates" name="eventDates" maxlength="200" disabled />
+            </div>
+            <div class="field">
+              <div class="description-label">
+                <label for="description">What makes it interesting? <span aria-hidden="true">*</span></label>
+                <span class="hint" id="description-count">0/300</span>
+              </div>
+              <textarea id="description" name="description" rows="3" maxlength="300" required aria-describedby="category-guidance description-count"></textarea>
+              <p class="hint" id="category-guidance" aria-live="polite">Tell me in one or two sentences what’s worth trying or learning.</p>
+            </div>
+            <div class="pair">
+              <div class="field">
+                <label for="name">Name or studio <small>(optional)</small></label>
+                <input id="name" name="name" maxlength="100" autocomplete="organization" />
+              </div>
+              <div class="field">
+                <label for="contact-email">Reply email <small>(optional)</small></label>
+                <input id="contact-email" name="contactEmail" type="email" autocomplete="email" aria-describedby="contact-tip" />
+                <p class="hint" id="contact-tip">Only if different from your sender address.</p>
+              </div>
+            </div>
+            <div class="options">
+              <label><input id="is-update" type="checkbox" aria-controls="release-fields" /> This is an update to an existing project</label>
+              <div class="field" id="release-fields" hidden>
+                <label for="whats-new">What’s new? <small>(optional)</small></label>
+                <textarea id="whats-new" name="whatsNew" maxlength="200" rows="2" disabled></textarea>
+              </div>
+              <label><input id="ai-used" name="aiUsed" type="checkbox" aria-controls="ai-fields" /> I used AI tools <small>(optional)</small></label>
+              <div class="field" id="ai-fields" hidden>
+                <label for="ai-detail">How did you use them? <small>(optional)</small></label>
+                <input id="ai-detail" name="aiDetail" maxlength="160" disabled />
+                <p class="hint">I judge each project on its merits, whether or not you used AI.</p>
+              </div>
+              <label><input id="followup" name="followup" type="checkbox" /> I’m happy to discuss a making-of or developer spotlight for this project</label>
+            </div>
+            <button type="submit" class="i-b primary">Prepare submission email <span aria-hidden="true">→</span></button>
+          </form>
         </div>
+
+        <section id="email-preview" hidden aria-labelledby="email-preview-heading" class="panel">
+          <h2 id="email-preview-heading" tabindex="-1">One more step</h2>
+          <p>Send this from your mail app or copy the text into a new message to <a href={'mailto:' + email}>{email}</a>.</p>
+          <label for="submission-preview">Submission preview</label>
+          <textarea id="submission-preview" readonly rows="9"></textarea>
+          <div class="actions">
+            <a class="i-b primary" id="open-email" href={'mailto:' + email}>Open in email app</a>
+            <button class="i-b" type="button" id="copy-submission">Copy submission</button>
+          </div>
+          <p id="email-status" role="status"></p>
+          <p>While you’re here, <a href="#subscribe">subscribe for free</a> or <a href="#projects">explore our projects</a>.</p>
+        </section>
+        <p class="hint privacy">Prefer to write directly? <a href={'mailto:' + email}>{email}</a><br />
+          The form saves nothing. I’ll only use your details to follow up on this submission. <a href="/privacy">Privacy policy</a>
+        </p>
       </section>
 
-      <aside class=m-su-aside aria-labelledby=recommendation-heading>
-        <h2 id=recommendation-heading>What are you building next?</h2>
-        <article id=category-recommendation>
-          <h3>Read the latest Gamedev.js Weekly</h3>
-          <p>{latestTitle}{latestNumber ? ` - #${latestNumber}` : ''}{latestDate ? `, ${latestDate}` : ''}</p>
-          <a class=i-b href={latestHref}>Read the latest issue</a>
-          <p>Join Gamedev.js Jam</p>
-        </article>
-        <p><a href='/archive'>Browse the archive</a></p>
+      <aside id="projects" aria-label="More ways to get involved">
+        {projects.map(project => (
+          <article data-project={project.key} hidden={['survey', 'stories'].includes(project.key)}>
+            <h2>
+              <svg width="38" height="38" viewBox="-7 -7 38 38" aria-hidden="true">
+                <path d={project.icon} stroke="currentColor" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+              </svg>
+              {project.title}
+            </h2>
+            {project.key === 'weekly' && latest?.dt && <time datetime={latest.dt}>{latest.at}</time>}
+            <p>{project.text}</p>
+            <a class="project-action" href={project.url}>{project.action} <span aria-hidden="true">→</span></a>
+            <a href={project.href}>{project.more}</a>
+          </article>
+        ))}
+        <a class="classified-link" href="#classifieds">Explore community classifieds <span aria-hidden="true">↓</span></a>
       </aside>
     </div>
 
-    <section class=l-s>
+    <section class="community">
       <h2>More ways to get involved</h2>
-      <div class=m-su-project-grid>
-        <article class=m-su-feature>
-          <small>Gamedev.js Weekly</small>
-          <h3>See what lands in your inbox on Friday.</h3>
-          {latest && <p><strong>{latestTitle}</strong>{latestNumber ? ` - #${latestNumber}` : ''}{latestDate ? `, ${latestDate}` : ''}</p>}
-          <div class=m-su-actions><a class=i-b href={latestHref}>Read the latest issue</a><a href='/archive'>Archive</a><a href='#subscribe'>Subscribe for free</a></div>
+      <p>Need a teammate or feedback on a build? <a href="https://gamedevjs.com/discord">Join us on Discord</a> or <a href="https://gamedevjs.com/community/">meet the community</a>.</p>
+      <nav aria-label="Developer resources">
+        <a href="/archive">Weekly archive</a>
+        <a href="https://gamedevjs.com/category/tutorials/">Tutorials</a>
+        <a href="https://gamedevjs.com/survey/2025/">2025 Survey results</a>
+        <a href="https://enclavegames.com/games/">Enclave Games</a>
+        <a href={template}>Enclave Phaser Template</a>
+      </nav>
+    </section>
+
+    <section id="classifieds" aria-labelledby="paid-heading">
+      <h2 id="paid-heading">Paid placements</h2>
+      <p>Paid links are clearly labelled. I choose editorial picks independently.</p>
+      <div class="offers">
+        <article>
+          <h3>Community classifieds</h3>
+          <p class="price"><strong>{classifieds.price}</strong> per listing</p>
+          <p>Promote your own game or tool with one link and a short line at the end of the newsletter. Up to {classifieds.capacity} listings per issue, subject to approval and availability.</p>
+          <details>
+            <summary>See an example</summary>
+            <p><a href={template}>Enclave Phaser Template</a> - Start a Phaser game with a ready-to-use project.</p>
+          </details>
+          <p class="hint">
+            {canBook ? 'Bookings are open.' : classifieds.state === 'paused' ? 'Bookings are paused. Register your interest below.' :
+              <><span id="launch">Planned for {classifieds.launch}. </span>Interest only. Bookings aren’t open yet.</>}
+          </p>
+          <a class="i-b" href={canBook ? classifieds.bookingUrl : interest}>{canBook ? 'Book a classified' : 'Notify me when bookings open'}</a>
         </article>
-        <article class=m-su-feature>
-          <small>{jam.name}</small>
-          <h3>What could you build in 13 days?</h3>
-          <p>Make a new web game solo or with friends, April 13-26, 2027.</p>
-          <div class=m-su-actions><a class=i-b href={jam.joinUrl}>Join the Jam on itch.io</a><a href={jam.detailsUrl}>See how the Jam works</a></div>
-          <p class=m-su-fine>Submitting a finished game to Weekly does not enter it into the Jam.</p>
-        </article>
-        <article class=m-su-feature>
-          <small>js13kGames</small>
-          <h3>Could your next game fit in a 13 kB ZIP?</h3>
-          <p>Play past entries and see what developers squeezed in.</p>
-          <div class=m-su-actions><a class=i-b href='https://js13kgames.com/2026/games'>Play the 2026 entries</a><a href='https://js13kgames.com/'>Explore the competition</a></div>
+        <article id="paid-sponsorship">
+          <h3>Commercial sponsorships</h3>
+          <p class="price">From <strong>$300</strong> per issue</p>
+          <p>Launching a product or hiring? A Standard sponsorship puts your message in the section most relevant to your audience.</p>
+          <p>For <strong>$450</strong>, Featured puts you near the top as the only commercial sponsor of that issue.</p>
+          <a class="i-b" href="/sponsor">See sponsorship options</a>
         </article>
       </div>
-
-      <div class=m-su-editorial-rows>
-        <div><h3>Read and learn</h3><p><a href='https://gamedevjs.com/'>Gamedev.js</a> - Go behind the scenes with people building games for the web.</p><p><a href='https://gamedevjs.com/category/tutorials/'>Tutorials</a> - <a href='https://gamedevjs.com/tutorials/the-kings-crowns-making-of-a-webxr-game-in-13-kilobytes/'>Read how The King's Crowns was made</a> and <a href='https://js13kgames.com/2024/games/the-kings-crowns'>play the game</a>.</p></div>
-        <div><h3>Build and play</h3><p><a href='https://gamedevjs.com/survey/2025/'>Read the 2025 Survey report</a> - Which engines and tools do web game developers use?</p><p><a href='https://enclavegames.com/games/'>Play Enclave Games</a> - <a href='https://github.com/EnclaveGames/Enclave-Phaser-Template'>Get the Enclave Phaser Template</a>.</p></div>
-        <div><h3>Meet the community</h3><p>Looking for feedback or a jam teammate? <a href='https://gamedevjs.com/discord'>Join our Discord</a> or <a href='https://gamedevjs.com/community/'>find us elsewhere</a>.</p></div>
-      </div>
     </section>
 
-    <section id=why>
-      <h2>Where could your project appear?</h2>
-      <p>An interesting link can become a Weekly pick. Selected projects may lead to a Gamedev.js community showcase, a searchable directory entry, a developer spotlight or a making-of article.</p>
-      <p>Potential formats are conditional. A real example is <a href='https://gamedevjs.com/tutorials/the-kings-crowns-making-of-a-webxr-game-in-13-kilobytes/'>The King's Crowns making-of</a>, paired with <a href='https://js13kgames.com/2024/games/the-kings-crowns'>the playable game</a>. If a submission is especially interesting, I may write back to ask about a guest article - no full article is needed with the first submission.</p>
+    <section id="faq">
+      <h2>Frequently asked questions</h2>
+      <details><summary>Is it free to submit a link?</summary><p>Yes. You don’t need an account, a subscription or a paid placement. Send one project per email.</p></details>
+      <details><summary>What kinds of games can I send?</summary><p>Send a link I can play in a browser. If the game needs a keyboard, a second player or a particular device, tell me. To enter <a href={jam.detailsUrl}>Gamedev.js Jam</a>, submit your game separately on itch.io.</p></details>
+      <details><summary>Can I share work made with AI tools?</summary><p>Yes. Mentioning AI is optional. I look for originality, usefulness and relevance to people making web games.</p></details>
+      <details><summary>When will I hear back?</summary><p>I get more links than I can fit in each issue, so I can’t promise a reply, a spot or a publication date. Please send time-sensitive events as early as you can.</p></details>
+      <details><summary>Can I send an update?</summary><p>Yes, if something substantial has changed. Check <a href="/archive">past issues</a>, tick the update box and tell me what’s new.</p></details>
+      <details id="why"><summary>Where could my project appear?</summary><p>Besides a Weekly mention, I might ask about a <a href="https://gamedevjs.com/">Gamedev.js</a> showcase, directory entry, developer spotlight or guest article. For example, you can <a href={example}>read how The King’s Crowns was made</a> and <a href="https://js13kgames.com/2024/games/the-kings-crowns">play the game</a>. A link is enough to start.</p></details>
+      <details><summary>Can I choose the destination link?</summary><p>Send your preferred public URL. I can’t guarantee a permanent archive listing, particular link attributes or search rankings.</p></details>
+      <details><summary>How do classifieds differ from sponsorships?</summary><p><a href="#classifieds">Classifieds</a> are text-only listings for independent creators, with no logos or banners. <a href="/sponsor">Sponsorships</a> give companies a longer description and a more prominent position.</p></details>
+      <details><summary>Can I email you directly?</summary><p>Yes. Send the category, title, direct link and a short description to <a href={'mailto:' + email}>{email}</a>.</p></details>
     </section>
 
-    <section id=classifieds>
-      <h2>Community classifieds</h2>
-      <p id=classified-copy>
-        Want to share your own game or tool with fellow developers? We're planning a Community classifieds section for January 2027. Each $13 introductory listing will include a short line of text and one link at the bottom of the newsletter. We'll have room for up to four per issue, subject to approval and availability.
-      </p>
-      <p>These are clearly labelled paid listings, separate from free editorial picks. No logo, banner, permanent backlink, SEO promise or guaranteed placement.</p>
-      <div class=m-su-classified-example><small>Example paid listing - not an endorsement</small><p><a href='https://github.com/EnclaveGames/Enclave-Phaser-Template'>Enclave Phaser Template</a> - Start a new Phaser game with a clean, ready-to-adapt project.</p></div>
-      <p id=classified-status>Bookings are not open. This is interest only.</p>
-      <p id=classified-action><a class=i-b href='mailto:contact@gamedevjsweekly.com?subject=Community%20classifieds%20interest&body=Project%20name%3A%20%0AProject%20URL%3A%20'>Let me know when bookings open</a></p>
-    </section>
-
-    <section id=paid-sponsorship>
-      <h2>Commercial sponsorships</h2>
-      <p>Promoting a product, hiring or planning a launch? <a class=i-b href=/sponsor>See sponsorship options</a></p>
-      <p>Standard is $300 per issue in a relevant section. Featured is $450 near the beginning and is the exclusive commercial sponsorship. <a href=/sponsor>Sponsor terms and packages</a> are on the Sponsor page.</p>
-    </section>
-
-    <section id=faq>
-      <h2>FAQ</h2>
-      <details><summary>Is it free?</summary><p>Yes. Payment and newsletter subscription are optional.</p></details>
-      <details><summary>Can I send a game?</summary><p>Yes. Link to something playable in the browser.</p></details>
-      <details><summary>Can I share work made with AI tools?</summary><p>Yes. Originality, usefulness and relevance guide selection.</p></details>
-      <details><summary>When will I hear back?</summary><p>Submission volume is high. A reply, placement and publication date cannot be guaranteed.</p></details>
-      <details><summary>Can I send an update?</summary><p>Check <a href=/archive>the archive</a> first and tell us what changed in a substantial update.</p></details>
-      <details><summary>Can I choose my link?</summary><p>Send the direct destination you prefer. We cannot promise a permanent archive listing, link attributes or search ranking.</p></details>
-      <details><summary>How are classifieds different from sponsorships?</summary><p>Classifieds are small text-only paid listings from creators. Commercial sponsorships are larger packages with distinct relevance and exclusivity. See <a href=#classifieds>Community classifieds</a> or <a href=/sponsor>sponsorship options</a>.</p></details>
-      <details><summary>Can I still email you?</summary><p>Yes. Send the category, project title, direct link and short description to <a href='mailto:contact@gamedevjsweekly.com'>contact@gamedevjsweekly.com</a>.</p></details>
-    </section>
-
-    <aside class=m-su-support>
-      <p>Support our work: <a href='https://gamedevjs.com/shop/'>Gamedev.js Shop</a>, <a href='/about#donate'>donate</a> or <a href='/sponsor'>sponsor a newsletter issue</a>.</p>
-    </aside>
+    <p class="support">Support the newsletter through the <a href="https://gamedevjs.com/shop/">Gamedev.js Shop</a>, <a href="/about#donate">a donation</a> or <a href="/sponsor">a sponsorship</a>.</p>
   </main>
 
-  <script is:inline define:vars={{ classifieds, latestHref }}>
-    const form = document.getElementById('submission-form')
-    const category = document.getElementById('category')
-    const guidance = document.getElementById('category-guidance')
-    const eventFields = document.getElementById('event-fields')
-    const releaseFields = document.getElementById('release-fields')
-    const aiDetail = document.getElementById('ai-detail')
-    const aiUsed = document.getElementById('ai-used')
-    const description = document.getElementById('description')
-    const counter = document.getElementById('description-count')
-    const preview = document.getElementById('email-preview')
-    const previewText = document.getElementById('submission-preview')
-    const openEmail = document.getElementById('open-email')
-    const copyButton = document.getElementById('copy-submission')
-    const errors = document.getElementById('form-errors')
-    const recommendation = document.getElementById('category-recommendation')
-    const postCategory = document.getElementById('post-category')
+  <script>
+    const form = document.querySelector<HTMLFormElement>('#submission-form')!
+    const category = form.querySelector('select')!
+    const guidance = document.getElementById('category-guidance')!
+    const defaultHint = guidance.textContent
+    const sidebar = document.getElementById('projects')!
+    const projects = Array.from(sidebar.querySelectorAll<HTMLElement>('[data-project]'))
+    const description = form.querySelector<HTMLTextAreaElement>('#description')!
+    const counter = document.getElementById('description-count')!
+    const preview = document.getElementById('email-preview')!
+    const previewText = document.querySelector<HTMLTextAreaElement>('#submission-preview')!
+    const openEmail = document.querySelector<HTMLAnchorElement>('#open-email')!
+    const destination = openEmail.href
+    const address = destination.replace('mailto:', '')
+    const copyStatus = document.getElementById('email-status')!
+    const input = (id: string) => form.querySelector<HTMLInputElement>('#' + id)!
+    const isUpdate = input('is-update')
+    const aiUsed = input('ai-used')
 
-    const advice = {
-      '': 'Choose a category for useful advice.',
-      Game: 'For games, link to something playable directly in a browser.',
-      Demo: 'Tell us what we should try in the demo.',
-      'Tool or release': 'Explain what problem it solves for developers.',
-      Resource: 'Explain why this resource will help web game developers.',
-      Article: 'Tell us what the reader will learn.',
-      Tutorial: 'Tell us what the reader will learn and be able to build.',
-      Video: 'Tell us what the viewer will learn or see.',
-      Event: 'Submit events early. Include relevant dates, deadline and time zone.',
-      Competition: 'Submit competitions early. Include relevant dates, deadline and time zone.',
-      Other: 'Explain how this fits web game development.'
-    }
-
-    const recommendations = {
-      '': ['Read the latest Gamedev.js Weekly', 'See what lands in your inbox on Friday.', 'Read the latest issue', 'Join Gamedev.js Jam'],
-      Game: ['Make a new game for Gamedev.js Jam', 'What could you build in 13 days? April 13-26, 2027.', 'Join the Jam on itch.io', 'Try js13kGames and meet developers on Discord'],
-      Demo: ['Explore what fits in 13 kB', 'See the 2026 js13kGames entries, or try the Jam.', 'Explore js13kGames', 'Try the Jam'],
-      'Tool or release': ['See what web game developers use', 'Read the 2025 Gamedev.js Survey report.', 'Read the Survey report', 'Explore the Enclave Phaser Template'],
-      Resource: ['See what web game developers use', 'Read the 2025 Gamedev.js Survey report.', 'Read the Survey report', 'Explore the Enclave Phaser Template'],
-      Article: ['Read developer stories on Gamedev.js', 'Go behind the scenes with The King’s Crowns.', 'Read Gamedev.js tutorials', 'Read the latest Weekly'],
-      Tutorial: ['Read developer stories on Gamedev.js', 'Go behind the scenes with The King’s Crowns.', 'Read Gamedev.js tutorials', 'Read the latest Weekly'],
-      Video: ['Read developer stories on Gamedev.js', 'Go behind the scenes with The King’s Crowns.', 'Read Gamedev.js tutorials', 'Read the latest Weekly'],
-      Event: ['Explore our Jam and js13kGames', 'Meet the community or find a sponsored option.', 'Explore the Jam', 'See sponsorship options'],
-      Competition: ['Explore our Jam and js13kGames', 'Meet the community or find a sponsored option.', 'Explore js13kGames', 'Join our community'],
-      Other: ['Browse recent newsletter issues', 'Explore Gamedev.js and the work of its community.', 'Browse the archive', 'Visit Gamedev.js']
+    function toggleField(id: string, show: boolean) {
+      const field = document.getElementById(id)!
+      field.hidden = !show
+      field.querySelector('input, textarea')!.toggleAttribute('disabled', !show)
     }
 
     function updateCategory() {
       const value = category.value
-      guidance.textContent = advice[value]
-      const isEvent = value === 'Event' || value === 'Competition'
-      eventFields.hidden = !isEvent
-      document.getElementById('event-dates').disabled = !isEvent
-      const isRelease = value === 'Tool or release' || value === 'Resource'
-      releaseFields.hidden = !isRelease
-      document.getElementById('whats-new').disabled = !isRelease
-      aiDetail.disabled = !aiUsed.checked
+      guidance.textContent = category.selectedOptions[0]?.dataset.hint || defaultHint
+      toggleField('event-fields', value === 'Event' || value === 'Competition')
 
-      const r = recommendations[value] || recommendations['']
-      recommendation.innerHTML = '<h3>' + r[0] + '</h3><p>' + r[1] + '</p>'
-      if (value === 'Game') {
-        recommendation.insertAdjacentHTML('beforeend', '<a class="i-b" href="https://itch.io/jam/gamedevjs-2027">Join the Jam on itch.io</a><p><a href="https://js13kgames.com/2026/games">Try js13kGames entries</a></p>')
-        postCategory.innerHTML = '<h3>Make a new game for Gamedev.js Jam</h3><p>April 13-26, 2027. <a href="https://itch.io/jam/gamedevjs-2027">Join the Jam on itch.io</a> or <a href="https://js13kgames.com/2026/games">try js13kGames</a>.</p>'
-      } else if (value === 'Tool or release' || value === 'Resource') {
-        recommendation.insertAdjacentHTML('beforeend', '<a class="i-b" href="https://gamedevjs.com/survey/2025/">Read the 2025 Survey report</a><p><a href="https://github.com/EnclaveGames/Enclave-Phaser-Template">Explore the Enclave Phaser Template</a></p>')
-        postCategory.innerHTML = '<h3>See what web game developers use</h3><p><a href="https://gamedevjs.com/survey/2025/">Read the 2025 Survey report</a>.</p>'
-      } else if (value === 'Article' || value === 'Tutorial' || value === 'Video') {
-        recommendation.insertAdjacentHTML('beforeend', '<a class="i-b" href="https://gamedevjs.com/tutorials/the-kings-crowns-making-of-a-webxr-game-in-13-kilobytes/">Read how The King’s Crowns was made</a><p><a href="https://js13kgames.com/2024/games/the-kings-crowns">Play the game</a></p>')
-        postCategory.innerHTML = '<h3>Read the making-of and play the game</h3><p><a href="https://gamedevjs.com/tutorials/the-kings-crowns-making-of-a-webxr-game-in-13-kilobytes/">Read the story</a>, then <a href="https://js13kgames.com/2024/games/the-kings-crowns">play The King’s Crowns</a>.</p>'
-      } else if (value === 'Event' || value === 'Competition') {
-        recommendation.insertAdjacentHTML('beforeend', '<a class="i-b" href="https://gamedevjs.com/jam/2027/">Explore the Jam</a><p><a href="https://js13kgames.com/">Explore js13kGames</a></p>')
-      } else if (value === 'Demo') {
-        recommendation.insertAdjacentHTML('beforeend', '<a class="i-b" href="https://js13kgames.com/2026/games">Explore 13 kB games</a><p><a href="https://itch.io/jam/gamedevjs-2027">Try the Jam</a></p>')
-      } else if (value === 'Other') {
-        recommendation.insertAdjacentHTML('beforeend', '<a class="i-b" href="/archive">Browse recent issues</a><p><a href="https://gamedevjs.com/">Explore Gamedev.js</a></p>')
-      } else {
-        recommendation.insertAdjacentHTML('beforeend', '<a class="i-b" href="' + latestHref + '">Read the latest issue</a><p><a href="https://itch.io/jam/gamedevjs-2027">Join Gamedev.js Jam</a></p>')
+      const recommendations: Record<string, string> = {
+        Game: 'jam', Demo: 'js13k', Event: 'jam', Competition: 'js13k',
+        'Tool or release': 'survey', Resource: 'survey',
+        Article: 'stories', Tutorial: 'stories', Video: 'stories'
       }
+      const lead = recommendations[value] || 'weekly'
+      // Keep reading and keyboard order aligned with the highlighted project.
+      for (const project of projects) {
+        const key = project.dataset.project
+        project.hidden = key !== lead && (key === 'stories' || key === 'survey')
+      }
+      const first = projects.find(project => project.dataset.project === lead)!
+      sidebar.prepend(first, ...projects.filter(project => project !== first))
     }
 
+    function validate() {
+      const title = input('title')
+      const url = input('url')
+      title.setCustomValidity(title.value.trim() ? '' : 'Enter a title or project name.')
+      description.setCustomValidity(description.value.trim() ? '' : 'Describe your submission.')
+      url.setCustomValidity(/^https?:\/\/[^/\s]/i.test(url.value) && !/\s/.test(url.value)
+        ? '' : 'Enter one public link starting with https:// or http://.')
+    }
+
+    function updateForm() {
+      preview.hidden = true
+      copyStatus.textContent = ''
+      toggleField('release-fields', isUpdate.checked)
+      toggleField('ai-fields', aiUsed.checked)
+      counter.textContent = description.value.length + '/' + description.maxLength
+      validate()
+    }
+
+    form.addEventListener('input', updateForm)
     category.addEventListener('change', updateCategory)
-    aiUsed.addEventListener('change', updateCategory)
-    description.addEventListener('input', () => { counter.textContent = description.value.length })
-    updateCategory()
+    function restoreForm() {
+      updateCategory()
+      updateForm()
+    }
+    window.addEventListener('pageshow', restoreForm)
+    restoreForm()
+    form.hidden = false
 
-    function cleanLine(value) {
-      return String(value || '').replace(/[\r\n]+/g, ' ').trim()
-    }
-    function validUrl(value) {
-      try {
-        const u = new URL(value)
-        return (u.protocol === 'http:' || u.protocol === 'https:' ) && u.hostname
-      } catch (_) {
-        return false
-      }
-    }
-    function buildSubmission() {
-      const categoryValue = cleanLine(category.value)
-      const titleValue = cleanLine(document.getElementById('title').value)
-      const urlValue = document.getElementById('url').value.trim()
-      const descriptionValue = cleanLine(document.getElementById('description').value)
-      const nameValue = cleanLine(document.getElementById('name').value)
-      const contactValue = cleanLine(document.getElementById('contact-email').value)
+    form.addEventListener('submit', event => {
+      event.preventDefault()
+      validate()
+      if (!form.reportValidity()) return
+
+      // Disabled conditional inputs are omitted, even when they still hold previous edits.
+      const fields = new FormData(form)
+      const line = (name: string) => String(fields.get(name) || '').replace(/[\r\n]+/g, ' ').trim()
+      const subject = '[Weekly submission] ' + line('category') + ' - ' + line('title')
       const lines = [
-        'Category: ' + categoryValue,
-        'Title: ' + titleValue,
-        'Direct link: ' + urlValue,
+        'Category: ' + line('category'),
+        'Title: ' + line('title'),
+        'Direct link: ' + line('url'),
         '',
         'What makes it interesting:',
-        descriptionValue
+        line('description')
       ]
-      if (nameValue) lines.push('', 'Name or studio: ' + nameValue)
-      if (contactValue) lines.push('Contact email: ' + contactValue)
-      if (!eventFields.hidden) lines.push('', 'Event details: ' + cleanLine(document.getElementById('event-dates').value))
-      if (!releaseFields.hidden) {
-        const whatsNew = cleanLine(document.getElementById('whats-new').value)
-        if (whatsNew) lines.push('', "What's new: " + whatsNew)
-      }
-      if (aiUsed.checked) {
-        const detail = cleanLine(aiDetail.value)
-        lines.push('', 'AI tools used: yes' + (detail ? ' - ' + detail : ''))
-      } else {
-        lines.push('', 'AI tools used: not specified')
-      }
-      if (document.getElementById('followup').checked) lines.push('', 'Permission: The editor may get in touch about a making-of or developer spotlight for this submission.')
+      if (line('name')) lines.push('Name or studio: ' + line('name'))
+      if (line('contactEmail')) lines.push('Contact email: ' + line('contactEmail'))
+      if (line('eventDates')) lines.push('Event details: ' + line('eventDates'))
+      if (isUpdate.checked) lines.push("What's new: " + (line('whatsNew') || 'Project update'))
+      if (aiUsed.checked) lines.push('AI tools used: yes' + (line('aiDetail') ? ' - ' + line('aiDetail') : ''))
+      if (fields.has('followup')) lines.push('Permission: The editor may get in touch about a making-of or developer spotlight for this submission.')
       lines.push('', 'Sent through Gamedev.js Weekly /submit')
-      return {
-        subject: '[Weekly submission] ' + categoryValue + ' - ' + titleValue,
-        body: lines.join('\n')
-      }
-    }
 
-    form.addEventListener('submit', (event) => {
-      event.preventDefault()
-      errors.textContent = ''
-      if (!category.value || !document.getElementById('title').value.trim() || !description.value.trim()) {
-        errors.textContent = 'Choose a category and complete the title and description fields.'
-        form.reportValidity()
-        return
-      }
-      const urlValue = document.getElementById('url').value.trim()
-      if (!validUrl(urlValue)) {
-        errors.textContent = 'Enter one public HTTP or HTTPS URL.'
-        document.getElementById('url').focus()
-        return
-      }
-      if (!form.checkValidity()) {
-        form.reportValidity()
-        return
-      }
-      const submission = buildSubmission()
-      const safeSubject = cleanLine(submission.subject)
-      const mailto = 'mailto:contact@gamedevjsweekly.com?subject=' + encodeURIComponent(safeSubject) + '&body=' + encodeURIComponent(submission.body)
-      previewText.value = 'To: contact@gamedevjsweekly.com\nSubject: ' + safeSubject + '\n\n' + submission.body
-      openEmail.href = mailto
+      const body = lines.join('\n')
+      openEmail.href = destination + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body)
+      previewText.value = 'To: ' + address + '\nSubject: ' + subject + '\n\n' + body
       preview.hidden = false
-      document.getElementById('while-here').hidden = false
-      preview.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
-      previewText.focus()
+      document.getElementById('email-preview-heading')!.focus({ preventScroll: true })
+      preview.scrollIntoView({ block: 'start' })
     })
 
-    copyButton.addEventListener('click', async () => {
-      previewText.select()
-      let copied = false
+    document.getElementById('copy-submission')!.addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(previewText.value)
-        copied = true
-      } catch (_) {
-        copied = document.execCommand && document.execCommand('copy')
+        copyStatus.textContent = 'Copied. Paste the submission into a new email.'
+      } catch {
+        previewText.focus()
+        previewText.select()
+        copyStatus.textContent = 'The text is selected. Use your device’s Copy command, then paste it into a new email.'
       }
-      const status = document.getElementById('email-status')
-      status.textContent = copied ? 'Copied. Paste it into a new email to contact@gamedevjsweekly.com.' : 'Copy was unavailable. Select the preview text, copy it manually and email it to contact@gamedevjsweekly.com.'
     })
 
-    const now = new Date()
-    const launch = new Date('2027-01-01T00:00:00')
-    const stale = now >= launch
-    const classifiedCopy = document.getElementById('classified-copy')
-    if (stale) {
-      classifiedCopy.textContent = 'Want to share your own game or tool with fellow developers? Community classifieds are small, clearly labelled paid listings. Listings include a short line of text and one link at the bottom of the newsletter, subject to approval and availability.'
-    }
-    if (classifieds.state === 'open' && classifieds.bookingUrl) {
-      document.getElementById('classified-status').textContent = 'Bookings are open.'
-      document.getElementById('classified-action').innerHTML = '<a class="i-b" href="' + classifieds.bookingUrl.replace(/"/g, '&quot;') + '">Book a classified</a>'
-    } else if (classifieds.state === 'paused') {
-      document.getElementById('classified-status').textContent = 'Bookings are paused. Share your interest below.'
-    }
+    const launch = document.getElementById('launch')
+    if (launch && new Date() >= new Date('2027-01-01T00:00:00')) launch.hidden = true
   </script>
 </Layout>
