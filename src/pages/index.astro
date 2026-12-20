@@ -1,27 +1,28 @@
 ---
-import archive from '../data/archive'
-import Layout  from '../layouts/Layout.astro'
+import issues from '../data/issue-index'
+import Layout from '../layouts/Layout.astro'
+import '../styles/home.sass'
+
+const latest = issues.find(issue => issue.at)
+const recent = issues.slice(0, 10).filter(issue => issue !== latest)
+const date = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeZone: 'UTC' })
+const issueDate = (at: string) => date.format(new Date(at.replaceAll('/', '-')))
 ---
 
 <Layout>
-  <main id=m-h class=l-c>
-    <header id=p-h>
+  <main id="m-h" class="l-c">
+    <header id="p-h">
       <div>
-        <h1>
-          <label for=p-h-e>
-            Weekly newsletter about Web Game Development
-          </label>
-        </h1>
-        <p>
-          Join 8000 game developers already subscribed to this weekly, free newsletter. No spam. Open for related
-          <a href=about#sponsor>sponsorship opportunities and job listings</a>.
-        </p>
-        <form target=_blank method=post class='f l-gap-2' action='//gamedevjs.us3.list-manage.com/subscribe/post?u=4ad274b490aa6da8c2d29b775&id=bacab0c8ca'>
-          <input id=p-h-e type=email name=EMAIL placeholder='Your email address' autocomplete=email required>
-          <button class=i-b>Subscribe</button>
+        <small>Gamedev.js Weekly</small>
+        <h1>Web game development, every Friday</h1>
+        <p>Join <strong>8,000+ developers</strong> who read Gamedev.js Weekly for new browser games, practical tutorials, tools and game jams.</p>
+        <form target="_blank" method="post" class="f" action="https://gamedevjs.us3.list-manage.com/subscribe/post?u=4ad274b490aa6da8c2d29b775&id=bacab0c8ca">
+          <input id="p-h-e" type="email" name="EMAIL" aria-label="Your email address" placeholder="Your email address" autocomplete="email" required />
+          <button type="submit" class="i-b primary">Subscribe for free</button>
         </form>
+        <p class="byline">Curated by <a href="/about">Andrzej Mazur</a> since 2014. <span>Unsubscribe anytime.</span></p>
       </div>
-      <svg viewBox='0 0 891 683.9'>
+      <svg aria-hidden="true" viewBox='0 0 891 683.9'>
         <path fill=#f0f6fa d='M16.4 375.1c13.9 110.5 318.3 59.4 450.8 238.6C599.7 792.8 1130.8 307 764 144.3 397.4-18.4-9.9 165.2 16.4 375.1Z'/>
         <path fill=#93bcd8 d='M0 144h244v127H0z'/>
         <path fill=#fbb d='m476.4 286 14.6 52s-3 46 11 37c14.3-9.2 9-48 9-48l-8.4-46.6-26.2 5.7Z'/>
@@ -42,20 +43,46 @@ import Layout  from '../layouts/Layout.astro'
       </svg>
     </header>
 
-    <section class=l-s>
-      <h2>Latest issues</h2>
-      <p>Made something for the web? <a href=/submit>Submit a link</a></p>
-      <div id=m-i>
-        { archive.slice(0, 10).map(v =>
-            <a href={v.i}>
-              <time datetime={v.dt}>{v.at}</time>
-              <i>{v.i}</i>
-              <b>{v.title}</b>
-            </a>
-        ) }
+    {latest && <section class="panel latest" aria-label="Latest issue">
+      <div>
+        <p>Latest issue #{latest.i} <time datetime={latest.at.replaceAll('/', '-')}>{issueDate(latest.at)}</time></p>
+        <h2>{latest.title}</h2>
       </div>
-      <a href=archive class=i-b>View all issues</a>
+      <a class="i-b" href={latest.href}>Read the latest issue <span aria-hidden="true">→</span></a>
+    </section>}
+
+    <section id="recent">
+      <header>
+        <h2>{latest ? 'Recent issues' : 'Sample issues'}</h2>
+        <a href="/archive">{latest ? 'Browse all ' + issues.length + ' issues' : 'Browse the archive'} <span aria-hidden="true">→</span></a>
+      </header>
+      {recent.map(({ i, at, title, lead, href }) =>
+        <a class="issue" href={href}>
+          <span class="number">#{i}</span>
+          <b>{title === 'Gamedev.js Weekly #' + i && lead ? 'Includes “' + lead + '”' : title}</b>
+          {at && <time datetime={at.replaceAll('/', '-')}>{issueDate(at)}</time>}
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+      )}
     </section>
 
+    <section class="contribute" aria-label="Get involved">
+      <article>
+        <img src="/weekly-mail.svg" width="100" height="66" loading="lazy" alt="" />
+        <div>
+          <h2>Made something?</h2>
+          <p>Send me a game, tool or tutorial for a future issue.</p>
+          <a href="/submit">Submit a link <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+      <article>
+        <img src="/weekly-sponsor.svg" width="100" height="66" loading="lazy" alt="" />
+        <div>
+          <h2>Reach web game developers</h2>
+          <p>Promote your product, event or job opening in the newsletter.</p>
+          <a href="/sponsor">Sponsor an issue <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+    </section>
   </main>
 </Layout>

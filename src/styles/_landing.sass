@@ -6,8 +6,10 @@ $line: #d3e1ec
 $space: clamp(18px, 3vw, 32px)
 $width: 984px
 
-// Shared layout for Submit, Sponsor and Archive. Keep other pages on the original grid.
-#g-n:has(+ :is(#m-su, #m-s, #m-i))
+// Keep About and individual issues on the original grid.
+$landing: ':is(#m-su, #m-s, #m-i, #m-privacy, #m-h)'
+
+#g-n:has(+ #{$landing})
   max-width: $width
   padding-block: 22px
   border-bottom: 1px solid $line
@@ -15,6 +17,7 @@ $width: 984px
     flex-wrap: wrap
     justify-content: flex-end
     a
+      transition-property: color, text-decoration-color
       padding: 10px clamp(5px, 1vw, 14px)
 
 #g-n:has(+ #m-su) #g-n-n a[href=submit], #g-n:has(+ #m-s) #g-n-n a[href=sponsor], #g-n:has(+ #m-i) #g-n-n a[href=archive]
@@ -22,7 +25,7 @@ $width: 984px
   text-decoration: underline 4px $g-color-highlight
   text-underline-offset: 6px
 
-:is(#m-su, #m-s, #m-i)
+#{$landing}
   max-width: $width
   overflow-wrap: anywhere
   font-family: $t-prose, system-ui, sans-serif
@@ -133,7 +136,7 @@ $width: 984px
       margin: 0 0 18px
 
 // Switch both colors together so the label stays legible throughout the lift.
-:is(#m-su, #m-s, #m-i) .i-b:not(.primary)
+#{$landing} .i-b:not(.primary)
   color: white
   background: $blue
   &:hover, &:focus-visible
@@ -141,14 +144,14 @@ $width: 984px
     background: $g-color-highlight
     box-shadow: 0 4px 0 $blue
 
-:is(#m-su, #m-s, #m-i) .i-b.primary, :is(#m-su, #m-s, #m-i) ~ #subscribe .i-b
+#{$landing} .i-b.primary, #{$landing} ~ #subscribe .i-b
   color: $ink
   background: $g-color-highlight
   &:hover, &:focus-visible
     background: #ffc629
     box-shadow: inset 0 0 0 2px $ink, 0 3px 0 $ink
 
-:is(#m-su, #m-s, #m-i) .i-b, :is(#m-su, #m-s, #m-i) ~ #subscribe .i-b
+#{$landing} .i-b, #{$landing} ~ #subscribe .i-b
   transition: none
   &:focus-visible
     outline: 3px solid $blue
@@ -162,7 +165,7 @@ $width: 984px
     &:active
       transform: translateY(1px)
 
-:is(#m-su, #m-s, #m-i) ~ #g-p
+#{$landing} ~ #g-p
   max-width: $width
   margin-block: 44px
   gap: 26px
@@ -171,10 +174,10 @@ $width: 984px
   h3
     margin: 8px 0 0
 
-:is(#m-su, #m-s, #m-i) ~ #g-f-n
+#{$landing} ~ #g-f-n
   color: $g-color-brand-20
 
-:is(#m-su, #m-s, #m-i) ~ #subscribe
+#{$landing} ~ #subscribe
   input
     min-width: 0
   h2
@@ -183,7 +186,7 @@ $width: 984px
     margin-bottom: 36px
 
 @media (max-width: 767px)
-  :is(#m-su, #m-s, #m-i) ~ #g-p
+  #{$landing} ~ #g-p
     grid-template-columns: repeat(3, minmax(0, 1fr))
     gap: 14px
     h2
@@ -196,7 +199,7 @@ $width: 984px
       font-size: 16px
 
 @media (max-width: 720px)
-  :is(#m-su, #m-s, #m-i)
+  #{$landing}
     #p-h
       grid-template-columns: 1fr
       position: relative
@@ -210,13 +213,13 @@ $width: 984px
       p
         font-size: 17px
 @media (max-width: 560px)
-  #g-n:has(+ :is(#m-su, #m-s, #m-i))
+  #g-n:has(+ #{$landing})
     padding-block: 12px
     #logo-text
       display: none
     #g-n-n a
       font-size: 14px
-  :is(#m-su, #m-s, #m-i)
+  #{$landing}
     .actions
       gap: 16px
       font-size: 15px
@@ -226,21 +229,21 @@ $width: 984px
       justify-content: space-between
     h2
       font-size: 23px
-  :is(#m-su, #m-s, #m-i) ~ #g-f-n .l-c
+  #{$landing} ~ #g-f-n .l-c
     flex-wrap: wrap
     gap: 0 8px
-  :is(#m-su, #m-s, #m-i) ~ #subscribe form
+  #{$landing} ~ #subscribe form
     gap: 6px
-  :is(#m-su, #m-s, #m-i) ~ #g-p h3
+  #{$landing} ~ #g-p h3
     font-size: 14px
 
 @media (max-width: 380px)
-  #g-n:has(+ :is(#m-su, #m-s, #m-i))
+  #g-n:has(+ #{$landing})
     > a
       gap: 0
     padding-inline: 8px
     #g-n-n a
       padding-inline: 4px
       font-size: 13px
-  :is(#m-su, #m-s, #m-i) #p-h h1
+  #{$landing} #p-h h1
     font-size: 10vw

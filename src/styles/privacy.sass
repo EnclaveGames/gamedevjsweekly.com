@@ -1,0 +1,22 @@
+@use 'landing' as *
+
+#m-privacy
+  max-width: 680px
+  margin-block: clamp(32px, 5vw, 56px)
+  font-size: 17px
+  line-height: 1.65
+  h1
+    font-size: clamp(36px, 5vw, 48px)
+    letter-spacing: -.025em
+  h2
+    margin-top: 32px
+    font-size: 23px
+  ul
+    margin-top: 14px
+    padding-left: 1.2em
+  li
+    padding-left: 4px
+    &::marker
+      color: $blue
+    + li
+      margin-top: 12px
