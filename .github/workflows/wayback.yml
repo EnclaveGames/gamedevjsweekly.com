@@ -4,6 +4,7 @@ on:
     branches: ['audit/weekly-wayback-2026-12-20']
 permissions:
   contents: read
+concurrency: weekly-wayback-review
 jobs:
   snapshots:
     runs-on: ubuntu-latest
@@ -12,7 +13,8 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - run: python3 -u scripts/check_captures.py
+      - name: Check captures near publication dates
+        run: python3 -u scripts/check_captures.py
       - uses: actions/upload-artifact@v4
         with:
           name: wayback-review
