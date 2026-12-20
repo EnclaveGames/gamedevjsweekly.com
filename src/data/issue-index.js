@@ -1,5 +1,5 @@
 import { parse } from 'node-html-parser'
-import { Sema } from 'async-sema'
+import { setTimeout as pause } from 'node:timers/promises'
 import fs from 'node:fs'
 import archive from './archive'
 
@@ -16,7 +16,12 @@ function extract(root) {
 // Read public, published pages only. Keep remote markup out of the generated site.
 async function published(path) {
   const response = await fetch(origin + path, { signal: AbortSignal.timeout(12000) })
-  if (!response.ok) throw new Error('Public archive returned ' + response.status)
+  if (!response.ok) {
+    const error = new Error('Public archive returned ' + response.status)
+    error.status = response.status
+    error.retryAfter = Number(response.headers.get('retry-after')) || 0
+    throw error
+  }
   return response.text()
 }
 
@@ -33,33 +38,51 @@ async function previewIssues() {
   })
   const unique = [...new Map(rows.map(v => [v.i, v])).values()]
   if (!unique.length) throw new Error('No dated issues found')
+  // Once Archive is live, future previews can reuse its public index in one request.
+  if (page.querySelector('[data-issue]')) {
+    const index = JSON.parse(await published('/archive-search.json'))
+    return unique.map(row => ({ ...row, text: index[row.i] || '' }))
+  }
+
+  // Bootstrap previews against the legacy site, pacing requests and respecting
+  // Retry-After. Only missing issues need to be read again on the next build.
   const cachePath = 'node_modules/.astro/weekly-preview.json'
   const cache = fs.existsSync(cachePath) ? JSON.parse(fs.readFileSync(cachePath, 'utf8')) : {}
-  const slots = new Sema(4)
-  const issues = await Promise.all(unique.map(async row => {
-    if (cache[row.i]?.title === row.title) return cache[row.i]
-    await slots.acquire()
-    try {
-      for (let attempt = 0; attempt < 2; attempt++) {
-        try {
-          // Minification omits </p> before the navigation. A full-document
-          // parse can discard <main>, so isolate the issue fragment first.
-          const html = await published('/' + row.i)
-          const fragment = html.match(/<main\b[^>]*>[\s\S]*?<\/header>([\s\S]*?)(?:<nav\b|<\/main>)/i)
-          if (!fragment) throw new Error('Missing issue body')
-          const data = extract(parse(fragment[1]))
-          if (data.text) return cache[row.i] = { ...row, ...data }
-        } catch (error) {
-          if (attempt) console.warn('Preview could not index issue', row.i, error.message)
+  let interval = 250
+  let failures = 0
+  for (const row of unique) {
+    if (cache[row.i]?.title === row.title) continue
+    if (failures >= 3) break
+    for (let attempt = 0; attempt < 3; attempt++) {
+      await pause(interval)
+      try {
+        const html = await published('/' + row.i)
+        // The minifier omits </p> before navigation, which can discard
+        // <main> during parsing. Isolate the newsletter fragment first.
+        const fragment = html.match(/<main\b[^>]*>[\s\S]*?<\/header>([\s\S]*?)(?:<nav\b|<\/main>)/i)
+        if (!fragment) throw new Error('Missing issue body')
+        const data = extract(parse(fragment[1]))
+        if (!data.text) throw new Error('Empty issue body')
+        cache[row.i] = { ...row, ...data }
+        failures = 0
+        break
+      } catch (error) {
+        console.warn('Preview could not index issue', row.i, error.message)
+        if (error.status === 403 || error.status === 401) {
+          failures = 3
+          break
         }
+        if (attempt === 2 || error.status === 404) {
+          failures++
+          break
+        }
+        if (error.status === 429) interval = Math.min(1150, interval * 2)
+        await pause(1000 * Math.max(error.retryAfter || 0, error.status === 429 ? 60 : 2))
       }
-      return { ...row, text: '' }
-    } finally {
-      slots.release()
     }
-  }))
+  }
   fs.writeFileSync(cachePath, JSON.stringify(cache))
-  return issues
+  return unique.map(row => cache[row.i] || { ...row, text: '' })
 }
 
 async function buildIndex() {
