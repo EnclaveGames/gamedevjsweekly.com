@@ -194,7 +194,7 @@ const projects = [
         <article>
           <h3>Community classifieds</h3>
           <p class="price"><strong>{classifieds.price}</strong> per listing</p>
-          <p>Each issue has room for {classifieds.slots}, subject to approval and availability. Each listing includes one link and up to {classifieds.copyLimit} characters at the end of the newsletter.</p>
+          <p>Each email has room for up to {classifieds.capacity} classifieds at the bottom, in any mix of categories. Each listing includes one link and up to {classifieds.copyLimit} characters, subject to approval and availability.</p>
           <details>
             <summary>See an example</summary>
             <p><a href={template}>Enclave Phaser Template</a> - Start a Phaser game with a ready-to-use project.</p>
@@ -224,7 +224,7 @@ const projects = [
       <details><summary>Can I send an update?</summary><p>Yes, if something substantial has changed. Check <a href={archiveHref}>past issues</a>, tick the update box and tell me what’s new.</p></details>
       <details id="why"><summary>Where could my project appear?</summary><p>Besides a Weekly mention, I might ask about a <a href="https://gamedevjs.com/">Gamedev.js</a> showcase, directory entry, developer spotlight or guest article. For example, you can <a href={example}>read how The King’s Crowns was made</a> and <a href="https://js13kgames.com/2024/games/the-kings-crowns">play the game</a>. A link is enough to start.</p></details>
       <details><summary>Can I choose the destination link?</summary><p>Send your preferred public URL. I can’t guarantee a permanent archive listing, particular link attributes or search rankings.</p></details>
-      <details><summary>How do classifieds differ from sponsorships?</summary><p><a href="#classifieds">Classifieds</a> are text-only listings for independent creators, with no logos or banners. <a href="/sponsor">Sponsorships</a> give companies a longer description and a more prominent position.</p></details>
+      <details><summary>How do classifieds differ from sponsorships?</summary><p><a href="#classifieds">Classifieds</a> are short text listings at the bottom of the email, with no logos or banners. <a href="/sponsor">Sponsorships</a> give companies a longer description and a more prominent position.</p></details>
       <details><summary>Can I email you directly?</summary><p>Yes. Send the category, title, direct link and a short description to <a href={'mailto:' + email}>{email}</a>.</p></details>
     </section>
 

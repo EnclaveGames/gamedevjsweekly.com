@@ -25,7 +25,7 @@ export const savings = { two: usd(2 * standard - two), four: usd(4 * standard - 
 export const classifieds = {
   state: 'interest',
   price: usd(13),
-  slots: 'one game and one tool',
+  capacity: 4,
   copyLimit: 150,
   launch: 'January 2027',
   bookingUrl: ''
