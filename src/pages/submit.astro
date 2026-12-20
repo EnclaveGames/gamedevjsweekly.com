@@ -4,8 +4,11 @@ import Layout from '../layouts/Layout.astro'
 import { jam, classifieds } from '../data/projects'
 import '../styles/submit.sass'
 
-const latest = archive[0]
-const latestHref = latest ? '/' + latest.i : '/archive'
+// Preview builds can contain only the undated sample issues in .archive.
+const latest = archive[0]?.dt ? archive[0] : null
+const archiveHref = latest ? '/archive' : 'https://gamedevjsweekly.com/archive'
+const latestHref = latest ? '/' + latest.i : archiveHref
+const latestAction = latest ? 'Read the latest issue' : 'Browse recent issues'
 const email = 'contact@gamedevjsweekly.com'
 const example = 'https://gamedevjs.com/tutorials/the-kings-crowns-making-of-a-webxr-game-in-13-kilobytes/'
 const template = 'https://github.com/EnclaveGames/Enclave-Phaser-Template'
@@ -25,9 +28,9 @@ const categories = [
 ]
 const projects = [
   {
-    key: 'weekly', title: latest?.dt ? 'Weekly #' + latest.i : 'Gamedev.js Weekly',
-    text: latest?.dt ? latest.title : 'See which games, tools and tutorials made the latest issue.',
-    action: latest ? 'Read the latest issue' : 'Browse the archive', url: latestHref,
+    key: 'weekly', title: latest ? 'Weekly #' + latest.i : 'Gamedev.js Weekly',
+    text: latest ? latest.title : 'See which games, tools and tutorials made the latest issue.',
+    action: latestAction, url: latestHref,
     more: 'Subscribe for free', href: '#subscribe',
     icon: 'M3 5h18v14H3z M3 6l9 7 9-7'
   },
@@ -66,7 +69,7 @@ const projects = [
         <p>Built a browser game, released a tool or figured out a neat trick? Send it my way. Every Friday I share my picks with 8,000+ web game developers.</p>
         <div class="actions">
           <a class="i-b primary" href="#submit">Submit a link <span aria-hidden="true">↓</span></a>
-          <a href={latestHref}>Read the latest issue</a>
+          <a href={latestHref}>{latestAction}</a>
           <a href="#classifieds">Paid placements</a>
         </div>
       </div>
@@ -168,7 +171,7 @@ const projects = [
               </svg>
               {project.title}
             </h2>
-            {project.key === 'weekly' && latest?.dt && <time datetime={latest.dt}>{latest.at}</time>}
+            {project.key === 'weekly' && latest && <time datetime={latest.dt}>{latest.at}</time>}
             <p>{project.text}</p>
             <a class="project-action" href={project.url}>{project.action} <span aria-hidden="true">→</span></a>
             <a href={project.href}>{project.more}</a>
@@ -182,7 +185,7 @@ const projects = [
       <h2>More ways to get involved</h2>
       <p>Need a teammate or feedback on a build? <a href="https://gamedevjs.com/discord">Join us on Discord</a> or <a href="https://gamedevjs.com/community/">meet the community</a>.</p>
       <nav aria-label="Developer resources">
-        <a href="/archive">Weekly archive</a>
+        <a href={archiveHref}>Weekly archive</a>
         <a href="https://gamedevjs.com/category/tutorials/">Tutorials</a>
         <a href="https://gamedevjs.com/survey/2025/">2025 Survey results</a>
         <a href="https://enclavegames.com/games/">Enclave Games</a>
@@ -224,7 +227,7 @@ const projects = [
       <details><summary>What kinds of games can I send?</summary><p>Send a link I can play in a browser. If the game needs a keyboard, a second player or a particular device, tell me. To enter <a href={jam.detailsUrl}>Gamedev.js Jam</a>, submit your game separately on itch.io.</p></details>
       <details><summary>Can I share work made with AI tools?</summary><p>Yes. Mentioning AI is optional. I look for originality, usefulness and relevance to people making web games.</p></details>
       <details><summary>When will I hear back?</summary><p>I get more links than I can fit in each issue, so I can’t promise a reply, a spot or a publication date. Please send time-sensitive events as early as you can.</p></details>
-      <details><summary>Can I send an update?</summary><p>Yes, if something substantial has changed. Check <a href="/archive">past issues</a>, tick the update box and tell me what’s new.</p></details>
+      <details><summary>Can I send an update?</summary><p>Yes, if something substantial has changed. Check <a href={archiveHref}>past issues</a>, tick the update box and tell me what’s new.</p></details>
       <details id="why"><summary>Where could my project appear?</summary><p>Besides a Weekly mention, I might ask about a <a href="https://gamedevjs.com/">Gamedev.js</a> showcase, directory entry, developer spotlight or guest article. For example, you can <a href={example}>read how The King’s Crowns was made</a> and <a href="https://js13kgames.com/2024/games/the-kings-crowns">play the game</a>. A link is enough to start.</p></details>
       <details><summary>Can I choose the destination link?</summary><p>Send your preferred public URL. I can’t guarantee a permanent archive listing, particular link attributes or search rankings.</p></details>
       <details><summary>How do classifieds differ from sponsorships?</summary><p><a href="#classifieds">Classifieds</a> are text-only listings for independent creators, with no logos or banners. <a href="/sponsor">Sponsorships</a> give companies a longer description and a more prominent position.</p></details>
