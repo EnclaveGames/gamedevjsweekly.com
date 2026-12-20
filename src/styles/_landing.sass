@@ -6,8 +6,8 @@ $line: #d3e1ec
 $space: clamp(18px, 3vw, 32px)
 $width: 984px
 
-// Shared layout for Submit and Sponsor. Keep other pages on the original grid.
-#g-n:has(+ :is(#m-su, #m-s))
+// Shared layout for Submit, Sponsor and Archive. Keep other pages on the original grid.
+#g-n:has(+ :is(#m-su, #m-s, #m-i))
   max-width: $width
   padding-block: 22px
   border-bottom: 1px solid $line
@@ -17,12 +17,12 @@ $width: 984px
     a
       padding: 10px clamp(5px, 1vw, 14px)
 
-#g-n:has(+ #m-su) #g-n-n a[href=submit], #g-n:has(+ #m-s) #g-n-n a[href=sponsor]
+#g-n:has(+ #m-su) #g-n-n a[href=submit], #g-n:has(+ #m-s) #g-n-n a[href=sponsor], #g-n:has(+ #m-i) #g-n-n a[href=archive]
   color: $blue
   text-decoration: underline 4px $g-color-highlight
   text-underline-offset: 6px
 
-:is(#m-su, #m-s)
+:is(#m-su, #m-s, #m-i)
   max-width: $width
   overflow-wrap: anywhere
   font-family: $t-prose, system-ui, sans-serif
@@ -143,7 +143,7 @@ $width: 984px
       max-width: 68ch
       margin: 0 0 18px
 
-:is(#m-su, #m-s) ~ #g-p
+:is(#m-su, #m-s, #m-i) ~ #g-p
   max-width: $width
   margin-block: 44px
   gap: 26px
@@ -152,10 +152,10 @@ $width: 984px
   h3
     margin: 8px 0 0
 
-:is(#m-su, #m-s) ~ #g-f-n
+:is(#m-su, #m-s, #m-i) ~ #g-f-n
   color: $g-color-brand-20
 
-:is(#m-su, #m-s) ~ #subscribe
+:is(#m-su, #m-s, #m-i) ~ #subscribe
   input
     min-width: 0
   button
@@ -166,7 +166,7 @@ $width: 984px
     margin-bottom: 36px
 
 @media (max-width: 767px)
-  :is(#m-su, #m-s) ~ #g-p
+  :is(#m-su, #m-s, #m-i) ~ #g-p
     grid-template-columns: repeat(3, minmax(0, 1fr))
     gap: 14px
     h2
@@ -179,7 +179,7 @@ $width: 984px
       font-size: 16px
 
 @media (max-width: 720px)
-  :is(#m-su, #m-s)
+  :is(#m-su, #m-s, #m-i)
     #p-h
       grid-template-columns: 1fr
       position: relative
@@ -193,13 +193,13 @@ $width: 984px
       p
         font-size: 17px
 @media (max-width: 560px)
-  #g-n:has(+ :is(#m-su, #m-s))
+  #g-n:has(+ :is(#m-su, #m-s, #m-i))
     padding-block: 12px
     #logo-text
       display: none
     #g-n-n a
       font-size: 14px
-  :is(#m-su, #m-s)
+  :is(#m-su, #m-s, #m-i)
     .actions
       gap: 16px
       font-size: 15px
@@ -209,23 +209,23 @@ $width: 984px
       justify-content: space-between
     h2
       font-size: 23px
-  :is(#m-su, #m-s) ~ #g-f-n .l-c
+  :is(#m-su, #m-s, #m-i) ~ #g-f-n .l-c
     flex-wrap: wrap
     gap: 0 8px
-  :is(#m-su, #m-s) ~ #subscribe form
+  :is(#m-su, #m-s, #m-i) ~ #subscribe form
     gap: 6px
-  :is(#m-su, #m-s) ~ #g-p h3
+  :is(#m-su, #m-s, #m-i) ~ #g-p h3
     font-size: 14px
 
 @media (max-width: 380px)
-  #g-n:has(+ :is(#m-su, #m-s))
+  #g-n:has(+ :is(#m-su, #m-s, #m-i))
     > a
       gap: 0
     padding-inline: 8px
     #g-n-n a
       padding-inline: 4px
       font-size: 13px
-  :is(#m-su, #m-s) #p-h
+  :is(#m-su, #m-s, #m-i) #p-h
     img
       display: none
     h1

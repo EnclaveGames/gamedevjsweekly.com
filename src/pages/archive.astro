@@ -1,22 +1,100 @@
 ---
-import archive from '../data/archive'
-import Layout  from '../layouts/Layout.astro'
+import issues from '../data/issue-index'
+import Layout from '../layouts/Layout.astro'
+import '../styles/archive.sass'
+
+const latest = issues.find(issue => issue.at)
+const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+const dateLabel = (at: string) => at ? Number(at.slice(8)) + ' ' + months[Number(at.slice(5, 7)) - 1].slice(0, 3) : ''
+const yearOf = (at: string) => at.slice(0, 4) || 'samples'
+const years = [...new Set(issues.map(issue => yearOf(issue.at)))].map(year => {
+  const entries = issues.filter(issue => yearOf(issue.at) === year)
+  const groups = new Map<string, typeof entries>()
+  for (const entry of entries) {
+    const month = entry.at ? months[Number(entry.at.slice(5, 7)) - 1] + ' ' + year : 'Sample issues'
+    if (!groups.has(month)) groups.set(month, [])
+    groups.get(month)!.push(entry)
+  }
+  return { year, count: entries.length, groups: [...groups] }
+})
 ---
 
-<Layout title={'Archive'}>
-  <main id=m-i class=l-c>
-    <header id=p-h>
-      <small>
-        Weekly issues
-      </small>
-      <h1>Archive</h1>
+<Layout title="Archive" desc="Search Gamedev.js Weekly by keyword, project or issue number. Browse web game development news, tools, tutorials and games since January 2014.">
+  <main id="m-i" class="l-c">
+    <header id="p-h">
+      <div>
+        <small>Gamedev.js Weekly</small>
+        <h1>Explore the archive</h1>
+        <p>{latest ? issues.length + ' issues of web game development news, tools, tutorials and games. Every Friday since January 2014.' : 'Browse sample issues or visit the full archive on Gamedev.js Weekly.'}</p>
+        <div class="actions">
+          <a class="i-b primary" href="#subscribe">Subscribe for free</a>
+          {latest ? <a href="/submit">Submit a link</a> : <a href="https://gamedevjsweekly.com/archive">Browse all issues</a>}
+          <a href="/sponsor">Sponsor an issue</a>
+        </div>
+      </div>
+      <img src="/weekly-archive.svg" width="320" height="210" alt="" />
     </header>
-    { archive.map(v =>
-      <a href={v.i}>
-        <time datetime={v.dt}>{v.at}</time>
-        <i>{v.i}</i>
-        <b>{v.title}</b>
-      </a>
-    ) }
+
+    {latest && <section class="panel latest" aria-label="Latest issue">
+      <div>
+        <p>Latest issue <span>#{latest.i}</span> <time datetime={latest.at.replaceAll('/', '-')}>{dateLabel(latest.at)} {yearOf(latest.at)}</time></p>
+        <h2>{latest.title}</h2>
+      </div>
+      <a class="i-b primary" href={latest.href}>Read the latest issue <span aria-hidden="true">→</span></a>
+    </section>}
+
+    <section id="browse" aria-label="Browse issues">
+      <div class="search" role="search" hidden>
+        <label for="query">Search the archive</label>
+        <div class="search-box">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+          <input type="search" id="query" placeholder="Keyword, project or issue number" maxlength="120" autocomplete="off" aria-controls="issues" />
+          <button type="button" id="clear" hidden>Clear</button>
+        </div>
+      </div>
+      {latest && <nav class="years" aria-label="Browse by year">
+        <a href="#all" data-filter="all" aria-label={'All years, ' + issues.length + ' issues'}>All years <span>{issues.length}</span></a>
+        {years.map(({year, count}) =>
+          <a href={'#year-' + year} data-filter={year} aria-label={year + ', ' + count + ' issues'}>{year} <span>{count}</span></a>
+        )}
+      </nav>}
+      <div id="all">
+        <p id="results" role="status" aria-live="polite" aria-atomic="true"></p>
+        <button type="button" id="retry" hidden>Retry full search</button>
+        <div id="empty" hidden>
+          <h2>No matching issues</h2>
+          <p>Try a shorter search, choose all years or <button type="button" id="reset">reset the filters</button>.</p>
+        </div>
+        <div id="issues">
+          {years.map(({year, groups}) =>
+            <div data-year={year} id={'year-' + year}>
+              {groups.map(([month, entries]) =>
+                <section class="month">
+                  <h2>{month}</h2>
+                  {entries.map(({i, title, lead, at, href}) =>
+                    <a href={href} data-issue={i}>
+                      <span class="meta">
+                        {at && <time datetime={at.replaceAll('/', '-')}>{dateLabel(at)}</time>}
+                        <span class="number">#{i}</span>
+                      </span>
+                      <span class="copy">
+                        <b data-title>{title === 'Gamedev.js Weekly #' + i && lead ? 'Includes “' + lead + '”' : title}</b>
+                        <span class="snippet" hidden></span>
+                      </span>
+                      <span aria-hidden="true" class="arrow">→</span>
+                    </a>
+                  )}
+                </section>
+              )}
+            </div>
+          )}
+        </div>
+      </div>
+      <a class="back" href="#browse">Back to archive filters ↑</a>
+    </section>
   </main>
 </Layout>
+
+<script>
+  import '../scripts/archive'
+</script>
