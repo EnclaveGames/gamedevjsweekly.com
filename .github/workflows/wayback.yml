@@ -1,0 +1,19 @@
+name: Check Wayback copies for missing Weekly links
+on:
+  push:
+    branches: ['audit/weekly-wayback-2026-12-20']
+permissions:
+  contents: read
+jobs:
+  snapshots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -u scripts/check_captures.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wayback-review
+          path: captures.json
