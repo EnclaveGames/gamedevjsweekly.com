@@ -1,0 +1,38 @@
+@use 'landing' as *
+
+#m-about
+  .story, .participate
+    display: grid
+    gap: $space
+  .story
+    grid-template-columns: minmax(0, 1.55fr) minmax(310px, 1fr)
+    align-items: center
+    font-size: 17px
+    p
+      margin-top: 14px
+  #contact
+    font-size: 16px
+  .participate
+    grid-template-columns: repeat(2, minmax(0, 1fr))
+    article
+      display: flex
+      flex-direction: column
+      align-items: start
+      gap: 12px
+    p
+      margin: 0
+    article > a
+      margin-top: auto
+  #donate
+    border-block: 1px solid $line
+    padding-block: 28px
+    p
+      max-width: 76ch
+  @media (max-width: 720px)
+    #p-h small
+      display: block
+      max-width: 74%
+    .story, .participate
+      grid-template-columns: 1fr
+    .story
+      gap: 26px

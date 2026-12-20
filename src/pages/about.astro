@@ -1,87 +1,63 @@
 ---
 import Layout from '../layouts/Layout.astro'
+import { jam } from '../data/projects'
+import '../styles/about.sass'
+
+const email = 'contact@gamedevjsweekly.com'
 ---
 
-<Layout title={'About'}>
-  <main class=l-c>
-    <header id=p-h>
-      <small>
-        The newsletter
-      </small>
-      <h1>About</h1>
+<Layout title="About" desc="Meet Andrzej Mazur, the editor of Gamedev.js Weekly. Find out how he picks links for Friday’s newsletter, read the first issue or get in touch.">
+  <main id="m-about" class="l-c">
+    <header id="p-h">
+      <div>
+        <small>About Gamedev.js Weekly</small>
+        <h1>Hi, I’m Andrzej Mazur</h1>
+        <p>I make browser games at <a href="https://enclavegames.com/">Enclave Games</a> and run <a href="https://js13kgames.com/">js13kGames</a> and <a href={jam.detailsUrl}>Gamedev.js Jam</a>.</p>
+        <p>Every Friday I send <strong>8,000+ developers</strong> a free newsletter with games to play, tools to try and tutorials to learn from.</p>
+        <div class="actions">
+          <a class="i-b primary" href="#subscribe">Subscribe for free</a>
+          <a href="/archive">Browse the archive</a>
+          <a href="#contact">Contact me</a>
+        </div>
+      </div>
+      <img src="/weekly-about.svg" width="320" height="210" alt="" />
     </header>
-    <section>
-      <p>
-        <strong>Gamedev.js Weekly</strong> is a weekly newsletter about Web Game Development, sent every Friday. It was created by
-        <a href=//end3r.com>Andrzej Mazur</a> from <a href=//enclavegames.com>Enclave Games</a> at the beginning of
-        2014. The <a href=1>first issue</a> was sent out on Friday, January 10th 2014, and the newsletter gets emailed to subscribers
-        every single week since then.
-      </p>
-      <p>
-        The list currently holds about 8000 active subscribers via Mailchimp. It is built and managed organically — only
-        those who really want to subscribe are doing so, and inactive or spam accounts are regularly removed. Open rates
-        are around 25-35% a week after publication, with 6-12% click rates.
-      </p>
+
+    <div class="story">
+      <section>
+        <h2>It started in 2014</h2>
+        <p>I sent <a href="/1">the first issue</a> on Friday, 10 January 2014. It featured a tutorial on organising code in Phaser, the GitHub Game Off winners and an article about HTML5 coming of age.</p>
+        <p>When I pick links for the next issue, I look for something you can use in your own game. That might be a tool for sketching levels or a clever way to make a game load faster.</p>
+        <p>I also like seeing how other developers solve problems. How do you <a href="https://gamedevjs.com/tutorials/the-kings-crowns-making-of-a-webxr-game-in-13-kilobytes/">fit a WebXR game into 13 kB</a>, for instance?</p>
+      </section>
+
+      <section id="contact" class="panel">
+        <h2>Contact me</h2>
+        <p>Found a broken link, spotted a mistake or missed an issue? Email me and include the issue number if you know it.</p>
+        <p><a href={'mailto:' + email}>{email}</a></p>
+        <p>For more about my work, visit <a href="https://end3r.com/">end3r.com</a>.</p>
+      </section>
+    </div>
+
+    <section class="participate" aria-label="Get involved">
+      <article id="submit">
+        <h2>Share your work</h2>
+        <p>Made a game, written a tutorial or built a tool? Send me the link and a sentence about what makes it interesting.</p>
+        <p>Submitting is free. I choose the editorial links myself and can’t include every submission.</p>
+        <a href="/submit">Submit a link <span aria-hidden="true">→</span></a>
+      </article>
+      <article id="sponsor">
+        <h2>Sponsor an issue</h2>
+        <p>Reach web game developers with a product launch, an event or a job opening. Paid placements are clearly labelled.</p>
+        <p>For a short listing for your own game or tool, see <a href="/submit#classifieds">community classifieds</a>.</p>
+        <a href="/sponsor">See options and pricing <span aria-hidden="true">→</span></a>
+      </article>
     </section>
-    <section id=submit>
-      <h2>Submit</h2>
-      <p>
-        Have a web game, tool, tutorial, or interesting resource you'd like to share with the community? We'd love to hear about it!
-      </p>
-      <p><a class=i-b href=/submit>Submit a link</a></p>
-      <p>
-        Due to a significant increase in submissions, our editorial schedule is currently full for the next couple of weeks. We still welcome new submissions, but publication is not guaranteed, and it may take a while to receive a response.
-      </p>
-      <p>
-        We prioritize interesting, original, and useful content related to web game development. Every submission is considered on its own merits, regardless of whether AI tools were involved in its creation.
-      </p>
-      <p>
-        <strong>Want to get featured sooner?</strong> We also offer a limited number of community-sponsored spots for independent creators. These are clearly marked as sponsored content and subject to editorial approval and availability.
-      </p>
-      <p>
-        For regular commercial advertising, please see the Sponsor section below. To submit something or ask about a sponsored spot, get in touch via email!
-      </p>
-    </section>
-    <section id=sponsor>
-      <h2>Sponsor</h2>
-      <p>
-        Are you interested in sponsoring the Gamedev.js Weekly newsletter? That's great, thank you! Check the details below, or see the <a href=sponsor>sponsorship options and pricing</a>:
-      </p>
-      <h3>Advertisements</h3>
-      <p>
-        We are open to include paid advert items in the newsletter. They have to be related to game development, front-end / JavaScript, or programming in general, and are placed in a related section, usually Tools or Resources.
-      </p>
-      <p>
-        An advert item is text based, and consists of a title (recommended 80 characters), destination url, and description (up to 160 characters, but can be longer when needed). It is always marked with light blue background to stand out from the regular newsletter items.
-      </p>
-      <h3>Job openings</h3>
-      <p>
-        They look and work the same as regular advertisements, but don't have a light blue background, and are always placed in the Jobs section of a given newsletter issue.
-      </p>
-      <p>
-        Available options for both types listed above include one-time spot, a month-long campaign, and longer placements as well - for detailed pricing please get in touch.
-      </p>
-    </section>
-    <section id=donate>
-      <h2>Donate</h2>
-      <p>
-        If you're interested in supporting the newsletter with a donation, then feel free to use PayPal: either through
-        sending funds to the PayPal ID <a href=mailto:contact@gamedevjsweekly.com>contact@gamedevjsweekly.com</a> or by
-        using <a href=//paypal.me/end3r>PayPal Me</a> service directly. For other donation options please reach out via email to talk about the details.
-      </p>
-    </section>
-    <section id=shop>
-      <h2>Shop</h2>
-      <p>
-        You can also show appreciation by visiting <a href=//gamedevjs.com/shop>Gamedev.js Shop</a> and buying a unique <a href=//gamedevjs.myspreadshop.com/gamedevjs+weekly-A65bbc1295e1af93b7370e4fb>Gamedev.js Weekly t-shirt</a>.
-      </p>
-    </section>
-    <section id=contact>
-      <h2>Contact</h2>
-      <p>
-        To get in touch, please send an email to <a href=mailto:contact@gamedevjsweekly.com>contact@gamedevjsweekly.com</a>.
-      </p>
-      <a href=mailto:contact@gamedevjsweekly.com class=i-b>Contact us</a>
+
+    <section id="donate">
+      <h2>Support the newsletter</h2>
+      <p>If you enjoyed an issue, forward it to a friend who makes games. You can also <a href="https://paypal.me/end3r">donate via PayPal.Me</a> or use the PayPal ID <strong>{email}</strong>.</p>
+      <p id="shop">Visit the <a href="https://gamedevjs.com/shop/">Gamedev.js Shop</a> or pick up a <a href="https://gamedevjs.myspreadshop.com/gamedevjs+weekly-A65bbc1295e1af93b7370e4fb">Gamedev.js Weekly T-shirt</a>.</p>
     </section>
   </main>
 </Layout>
