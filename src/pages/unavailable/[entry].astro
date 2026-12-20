@@ -1,0 +1,67 @@
+---
+import issues from '../../data/issue-index'
+import { renderLinks } from '../../data/unavailable.js'
+import { email } from '../../data/sponsorship'
+import Layout from '../../layouts/Layout.astro'
+import '../../styles/unavailable.sass'
+
+export function getStaticPaths() {
+  return issues.flatMap(issue => renderLinks(issue).links.map(link => ({
+    params: { entry: link.entry }, props: link
+  })))
+}
+
+const { number, date, title, back, url, history, snapshot, replacement } = Astro.props
+const format = (value: string) => new Date(value).toLocaleDateString('en-GB', {
+  dateStyle: 'long', timeZone: 'UTC'
+})
+const report = 'mailto:' + email + '?subject=' + encodeURIComponent('Replacement link for Weekly #' + number) +
+  '&body=' + encodeURIComponent('Hi Andrzej,\n\nI found a working link for “' + title + '” in issue #' +
+    number + '.\n\nOriginal URL: ' + url + '\nReplacement URL: ')
+---
+
+<Layout title={'Link unavailable - Issue #' + number} desc={title} noindex>
+  <main id="m-unavailable" class="l-c">
+    <a href={back}>← Back to issue #{number}</a>
+    <header>
+      <p>Link unavailable · <time datetime={date}>{format(date)}</time></p>
+      <h1>{title}</h1>
+      <p>The original page was missing when we checked. Its address may now lead somewhere else.</p>
+    </header>
+    <div class="actions">
+      {replacement && <a class="i-b primary" href={replacement}>Open the replacement</a>}
+      {snapshot && <a class="i-b primary" href={snapshot.url}>View the copy from {format(snapshot.date)}</a>}
+      <a class:list={['i-b', { primary: !snapshot && !replacement }]} href={history}>
+        {snapshot ? 'See all captures' : 'Search the Wayback Machine'} <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+    {!snapshot && <p class="hint">The Internet Archive may have saved a copy around the time we shared it.</p>}
+    <section class="panel" aria-labelledby="original-heading">
+      <h2 id="original-heading">Original URL</h2>
+      <code id="original-url">{url}</code>
+      <button type="button" id="copy-url" hidden>Copy URL</button>
+      <span role="status"></span>
+    </section>
+    <p><a href={report}>Report a working replacement</a></p>
+  </main>
+</Layout>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>('#copy-url')!
+  const original = document.querySelector('#original-url')!
+  const status = document.querySelector('#m-unavailable [role="status"]')!
+  button.hidden = false
+  button.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(original.textContent!)
+      status.textContent = 'Copied'
+    } catch {
+      const range = document.createRange()
+      range.selectNodeContents(original)
+      const selection = window.getSelection()
+      selection?.removeAllRanges()
+      selection?.addRange(range)
+      status.textContent = 'Use your device’s Copy command.'
+    }
+  })
+</script>
