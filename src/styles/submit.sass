@@ -1,110 +1,10 @@
 @use 'config' as *
-
-$ink: $g-color-shade-100
-$blue: #205e8b
-$line: #d3e1ec
-$space: clamp(18px, 3vw, 32px)
-$width: 984px
-
-// Keep the wider layout local to the submission page.
-#g-n:has(+ #m-su)
-  max-width: $width
-  padding-block: 22px
-  border-bottom: 1px solid $line
-  #g-n-n
-    flex-wrap: wrap
-    justify-content: flex-end
-    a
-      padding: 10px clamp(5px, 1vw, 14px)
-    a[href=submit]
-      color: $blue
-      text-decoration: underline 4px $g-color-highlight
-      text-underline-offset: 6px
+@use 'landing' as *
 
 #m-su
-  max-width: $width
-  overflow-wrap: anywhere
-  font-family: $t-prose, system-ui, sans-serif
-
-  *, *::before, *::after
-    box-sizing: border-box
   // Grid and flex rules must never reveal conditional fields or the no-JS form.
   [hidden]
     display: none !important
-  :focus-visible
-    outline: 3px solid $blue
-    outline-offset: 3px
-  [id]
-    scroll-margin-top: 20px
-  h1, h2, h3
-    color: $ink
-    margin: 0
-    line-height: 1.15
-    font-family: inherit
-    font-weight: $t-wgt-bold
-  h2
-    font-size: 26px
-  p
-    margin: 8px 0 0
-  a
-    color: $blue
-    text-decoration: underline #a7c7dc
-    text-underline-offset: 3px
-    font-weight: $t-wgt-semibold
-    &:hover
-      color: $ink
-      text-decoration-color: $blue
-  .actions
-    display: flex
-    align-items: center
-    flex-wrap: wrap
-    gap: 14px 24px
-    margin-top: 22px
-  .i-b
-    display: inline-flex
-    align-items: center
-    justify-content: center
-    gap: 12px
-    color: white
-    background: $blue
-    font: $t-wgt-bold 16px/1.35 $t-prose, system-ui, sans-serif
-    padding: 12px 21px
-    min-height: 46px
-    width: fit-content
-    margin: 0
-    border-radius: 24px
-    text-align: center
-    text-decoration: none
-    &:hover
-      background: $ink
-    &.primary
-      color: $ink
-      background: $g-color-highlight
-      &:hover
-        background: #ffcb14
-    span
-      font: bold 20px/1 system-ui
-
-  #p-h
-    display: grid
-    align-items: center
-    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr)
-    gap: 28px
-    margin: clamp(30px, 4vw, 52px) 0
-    small
-      color: $blue
-      font-family: inherit
-    h1
-      margin: 6px 0 12px
-      font-size: clamp(40px, 5vw, 56px)
-      letter-spacing: -.025em
-    p
-      max-width: 59ch
-      font-size: 18px
-    img
-      width: 100%
-      height: auto
-
   .submission-grid, .pair, .offers, #projects, form, .options, .field
     display: grid
     gap: 18px
@@ -113,12 +13,6 @@ $width: 984px
     grid-template-columns: minmax(0, 2.2fr) minmax(260px, 1fr)
     align-items: start
     gap: $space
-  .panel, article
-    border-radius: 18px
-    border: 1px solid $line
-    padding: $space
-  .panel
-    background: $g-color-shade-5
   form
     margin-top: 22px
     .i-b
@@ -226,8 +120,6 @@ $width: 984px
       background: $g-color-shade-5
       text-align: center
       font-size: 15px
-  > section
-    margin-top: clamp(36px, 5vw, 54px)
   .community
     padding-block: 24px
     border-block: 1px solid $line
@@ -260,60 +152,9 @@ $width: 984px
       color: $blue
     #paid-sponsorship
       background: $g-color-shade-5
-  summary
-    cursor: pointer
-    font-weight: $t-wgt-bold
-    &:hover
-      color: $blue
-  #faq
-    h2
-      margin-bottom: 16px
-    details
-      border-bottom: 1px solid $line
-    summary
-      display: flex
-      justify-content: space-between
-      align-items: center
-      gap: 14px
-      font-size: 18px
-      padding: 14px 0
-      list-style: none
-      &::-webkit-details-marker
-        display: none
-      &::after
-        content: '+'
-        font: 22px/1 system-ui
-        color: $blue
-    details[open] summary::after
-      content: '−'
-    p
-      max-width: 68ch
-      margin: 0 0 18px
   .support
     margin: 28px 0
     text-align: center
-
-#m-su ~ #g-p
-  max-width: $width
-  margin-block: 44px
-  gap: 26px
-  h2
-    margin: 0
-  h3
-    margin: 8px 0 0
-
-#m-su ~ #g-f-n
-  color: $g-color-brand-20
-
-#m-su ~ #subscribe
-  input
-    min-width: 0
-  button
-    color: $ink
-  h2
-    margin-top: 36px
-  form
-    margin-bottom: 36px
 
 @media (max-width: 840px)
   #m-su
@@ -330,33 +171,8 @@ $width: 984px
       .classified-link
         grid-column: 1 / -1
 
-@media (max-width: 767px)
-  #m-su ~ #g-p
-    grid-template-columns: repeat(3, minmax(0, 1fr))
-    gap: 14px
-    h2
-      grid-column: 1 / -1
-    img
-      width: 100%
-      height: auto
-      max-width: 132px
-    h3
-      font-size: 16px
-
 @media (max-width: 720px)
   #m-su
-    #p-h
-      grid-template-columns: 1fr
-      position: relative
-      img
-        position: absolute
-        top: 0
-        right: 0
-        width: min(24%, 118px)
-      h1
-        max-width: 76%
-      p
-        font-size: 17px
     #projects, .offers
       grid-template-columns: minmax(0, 1fr)
     #projects
@@ -373,44 +189,8 @@ $width: 984px
           padding-block: 4px
 
 @media (max-width: 560px)
-  #g-n:has(+ #m-su)
-    padding-block: 12px
-    #logo-text
-      display: none
-    #g-n-n a
-      font-size: 14px
   #m-su
-    .actions
-      gap: 16px
-      font-size: 15px
     .pair
       grid-template-columns: minmax(0, 1fr)
-    .i-b
-      width: 100%
     form .i-b
       padding-inline: 10px
-    #p-h .actions
-      justify-content: space-between
-    h2
-      font-size: 23px
-  #m-su ~ #g-f-n .l-c
-    flex-wrap: wrap
-    gap: 0 8px
-  #m-su ~ #subscribe form
-    gap: 6px
-  #m-su ~ #g-p h3
-    font-size: 14px
-
-@media (max-width: 380px)
-  #g-n:has(+ #m-su)
-    > a
-      gap: 0
-    padding-inline: 8px
-    #g-n-n a
-      padding-inline: 4px
-      font-size: 13px
-  #m-su #p-h
-    img
-      display: none
-    h1
-      max-width: none
