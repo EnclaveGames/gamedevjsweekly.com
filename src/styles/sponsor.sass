@@ -224,14 +224,14 @@
         font-size: 14px
     .sponsors
       justify-content: center
-      column-gap: 5vw
+      column-gap: clamp(8px, 3vw, 22px)
       h2
         width: 100%
         text-align: center
       a
         flex-direction: column
         gap: 4px
-        font-size: 16px
+        font-size: clamp(14px, 4vw, 16px)
     .campaign
       padding-inline: 5px
     .pair, .campaign, .audience, #steps ol

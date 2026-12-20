@@ -10,6 +10,7 @@ const inquiry = (subject = 'Sponsorship') =>
 const issue = (number: number) => 'https://gamedevjsweekly.com/' + number
 const sponsors = [
   { name: 'JetBrains', logo: 'jetbrains.svg', number: 670 },
+  { name: 'Meshy', logo: 'meshy.svg', number: 675 },
   { name: 'Playgama', logo: 'playgama.png', number: 647 },
   { name: 'Tripo', logo: 'tripo.svg', number: 629 }
 ]
@@ -113,16 +114,16 @@ const steps = [
           </div>
         </figure>
         <figure>
-          <figcaption>Featured <span>Illustrative example</span></figcaption>
+          <figcaption>Featured <span>Adapted from <a href={issue(675)}>issue #675</a></span></figcaption>
           <div class="issue">
-            <strong>Gamedev.js Weekly</strong>
+            <strong>Featured</strong>
             <div class="ad">
               <small>Sponsored</small>
-              <img src="/sponsors/ept.png" alt="" width="34" height="34" />
-              <a href="https://github.com/EnclaveGames/Enclave-Phaser-Template">Enclave Phaser Template</a>
-              <p>Start your next browser game with a ready-to-adapt Phaser project.</p>
+              <img src="/sponsors/meshy.svg" alt="" width="34" height="34" />
+              <a href={issue(675)}>Meshy’s Z-Axis Awards for 3D games</a>
+              <p>Meshy offered $300K in prizes for projects using AI-made 3D assets, including browser games and demos.</p>
             </div>
-            <strong>Articles</strong>
+            <strong>Tutorials</strong>
           </div>
         </figure>
       </div>
