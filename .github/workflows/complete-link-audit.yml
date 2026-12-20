@@ -35,20 +35,26 @@ jobs:
               logs[u].append(r)
           assert set(logs)==set(pages)
           deferred = [u for u in pages if logs[u][-1]["result"] in ("rate-limited","429")]
-          print("Deferred hosts",collections.Counter(w.host(u) for u in deferred))
-          assert 490<=len(deferred)<=550
+          print("Deferred hosts",collections.Counter(w.host(u) for u in deferred).most_common(10))
+          assert sum(logs[u][-1]["result"]=="rate-limited" for u in deferred)==490
           original = w.check
           deadline = time.monotonic()+1200
           next_allowed = collections.defaultdict(float)
           def slow(u):
               h = w.host(u)
+              if h.endswith('.itch.io'): h='itch.io'
               with w.guard:
                   t = max(next_allowed[h], time.monotonic())
                   next_allowed[h] = t+2
               if t >= deadline or h in w.paused:
                   return dict(at=w.now(),result="rate-limited",final=u,hops=0)
               time.sleep(max(0,t-time.monotonic()))
-              return original(u)
+              if h in w.paused:
+                  return dict(at=w.now(),result="rate-limited",final=u,hops=0)
+              r = original(u)
+              if r["result"]=="429":
+                  with w.guard: w.paused.add(h)
+              return r
           w.check = slow
           w.run_batch(deferred,logs,"Delayed checks")
           again = [u for u in deferred if logs[u][-1]["result"] in w.GONE]
@@ -67,7 +73,7 @@ jobs:
           print("TOP MISSING",collections.Counter(w.host(u) for u,r in saved.items() if r["category"]=="Repeated 404/410").most_common(15))
           print("TOP RESTRICTED",collections.Counter(w.host(u) for u,r in saved.items() if r["category"]=="Restricted").most_common(10))
           print("TOP TIMEOUT",collections.Counter(w.host(u) for u,r in saved.items() if r["category"]=="Timeout").most_common(10))
-          print("DEFERRED",collections.Counter(w.host(u) for u in deferred if logs[u][-1]["result"]=="rate-limited"))
+          print("DEFERRED",collections.Counter(w.host(u) for u in deferred if logs[u][-1]["result"]=="rate-limited").most_common(8))
           print("SKIPPED",collections.Counter(w.host(u) for u,r in saved.items() if r["category"]=="Skipped"))
           own=re.compile(r"(^|\.)(gamedevjs\.com|gamedevjsweekly\.com|js13kgames\.com|end3r\.com|enclavegames\.com|js13kgames\.github\.io)$")
           print("PROJECTS",collections.Counter(r["category"] for u,r in saved.items() if own.search(w.host(u))))
