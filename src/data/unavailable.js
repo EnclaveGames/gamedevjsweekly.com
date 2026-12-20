@@ -11,6 +11,20 @@ export function renderLinks(issue, records = statuses) {
   for (const anchor of parse(issue.content).querySelectorAll('a[href]')) {
     const url = anchor.getAttribute('href')
     const record = records[url]
+    // The same competition homepage can refer to a different edition in each issue.
+    if (record?.status === 'moved') {
+      const target = record.byIssue[issue.i]
+      if (!target) continue
+      const destination = new URL(target)
+      if (destination.protocol !== 'https:' || destination.username || destination.password) {
+        throw new Error('Invalid replacement in issue #' + issue.i)
+      }
+      const [start, end] = anchor.range
+      anchor.setAttribute('href', destination.href.replaceAll('&', '&amp;'))
+      content += issue.content.slice(cursor, start) + anchor.toString()
+      cursor = end
+      continue
+    }
     if (record?.status !== 'missing') continue
 
     // Stable across edits to other entries, even if a URL appears in several issues.

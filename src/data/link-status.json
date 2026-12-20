@@ -28,8 +28,11 @@
     "checked": "2026-12-20"
   },
   "http://enclavegames.com/blog/2014/02/02/host-your-html5-games-on-github-pages/": {
-    "status": "missing",
-    "checked": "2026-12-20"
+    "status": "moved",
+    "checked": "2026-12-20",
+    "byIssue": {
+      "5": "https://end3r.com/blog/host-your-html5-games-on-github-pages"
+    }
   },
   "http://www.inolen.com/articles/compiling-quake-3-virtual-machines-to-javascript/": {
     "status": "missing",
@@ -40,11 +43,14 @@
     }
   },
   "http://enclavegames.com/blog/2014/02/20/meet-enclave-games-and-play-captain-rogers-at-the-mobile-world-congress-in-barcelona/": {
-    "status": "missing",
+    "status": "moved",
     "checked": "2026-12-20",
     "snapshot": {
       "url": "https://web.archive.org/web/20140912200618/http://enclavegames.com/blog/2014/02/20/meet-enclave-games-and-play-captain-rogers-at-the-mobile-world-congress-in-barcelona/",
       "date": "2014-09-12"
+    },
+    "byIssue": {
+      "7": "https://end3r.com/blog/meet-enclave-games-and-play-captain-rogers-at-the-mobile-world-congress-in-barcelona"
     }
   },
   "http://blog.ozdy.com/post/77361369691/html5-vs-flash-for-game-sponsorships": {
@@ -208,8 +214,11 @@
     "checked": "2026-12-20"
   },
   "http://enclavegames.com/blog/2014/08/15/triskaidekaphobia-the-making-of/": {
-    "status": "missing",
-    "checked": "2026-12-20"
+    "status": "moved",
+    "checked": "2026-12-20",
+    "byIssue": {
+      "32": "https://end3r.com/blog/triskaidekaphobia-the-making-of"
+    }
   },
   "http://code.zynga.com/2014/08/zyngas-first-foray-into-webgl-and-how-it-runs-on-ie10/": {
     "status": "missing",
@@ -356,8 +365,11 @@
     "checked": "2026-12-20"
   },
   "http://enclavegames.com/blog/2015/01/21/redesigning-hungry-fridge/": {
-    "status": "missing",
-    "checked": "2026-12-20"
+    "status": "moved",
+    "checked": "2026-12-20",
+    "byIssue": {
+      "55": "https://end3r.com/blog/redesigning-hungry-fridge"
+    }
   },
   "http://ansimuz.com/site/archives/401": {
     "status": "missing",
@@ -852,8 +864,11 @@
     "checked": "2026-12-20"
   },
   "http://gamedevjs.com/warsztat-2.html": {
-    "status": "missing",
-    "checked": "2026-12-20"
+    "status": "moved",
+    "checked": "2026-12-20",
+    "byIssue": {
+      "153": "https://gamedevjs.pl/wydarzenia/warszawa-warsztat-02"
+    }
   },
   "https://pusher.com/sessions/meetup/ember-london/making-a-modern-version-of-space-invaders-using-typescript": {
     "status": "missing",
@@ -1704,8 +1719,11 @@
     "checked": "2026-12-20"
   },
   "https://gamedevjs.com/competitions/op-guild-arcadia-winners-announced/": {
-    "status": "missing",
-    "checked": "2026-12-20"
+    "status": "moved",
+    "checked": "2026-12-20",
+    "byIssue": {
+      "550": "https://gamedevjs.com/competitions/op-guild-x-arcadia-winners-announced/"
+    }
   },
   "https://charliegerard.dev/blog/replay-attacks-javascript-hackrf/": {
     "status": "missing",
@@ -1724,8 +1742,11 @@
     }
   },
   "https://js13kgames.com/blog/online-relay": {
-    "status": "missing",
-    "checked": "2026-12-20"
+    "status": "moved",
+    "checked": "2026-12-20",
+    "byIssue": {
+      "607": "https://js13kgames.com/2025/blog/online-relay"
+    }
   },
   "https://waffle.ai/docs/pages/getting-started/how-to-prompt": {
     "status": "missing",
@@ -1746,5 +1767,221 @@
   "https://ryanmalm.neocities.org/retroraid/": {
     "status": "missing",
     "checked": "2026-12-20"
+  },
+  "http://dev.end3r.com/2014/05/html5-game-development-insights-my-first-printed-book/": {
+    "status": "moved",
+    "checked": "2026-12-20",
+    "byIssue": {
+      "18": "https://end3r.com/blog/html5-game-development-insights-my-first-printed-book"
+    }
+  },
+  "http://dev.end3r.com/2015/08/the-js13kgames-2015-competition-has-started/": {
+    "status": "moved",
+    "checked": "2026-12-20",
+    "byIssue": {
+      "84": "https://end3r.com/blog/the-js13kgames-2015-competition-has-started"
+    }
+  },
+  "http://dev.end3r.com/2016/03/airconsole-contest-deadline-extended-to-march-20th/": {
+    "status": "moved",
+    "checked": "2026-12-20",
+    "byIssue": {
+      "113": "https://end3r.com/blog/airconsole-contest-deadline-extended-to-march-20th"
+    }
+  },
+  "http://dev.end3r.com/2016/04/ludum-dare-35-with-a-twist-the-making-of-shape-attack/": {
+    "status": "moved",
+    "checked": "2026-12-20",
+    "byIssue": {
+      "120": "https://end3r.com/blog/ludum-dare-35-with-a-twist-the-making-of-shape-attack"
+    }
+  },
+  "http://dev.end3r.com/2016/06/i-hate-wizard-quest/": {
+    "status": "moved",
+    "checked": "2026-12-20",
+    "byIssue": {
+      "130": "https://end3r.com/blog/i-hate-wizard-quest"
+    }
+  },
+  "http://dev.end3r.com/2016/10/fifth-year-of-js13kgames-the-2016-edition/": {
+    "status": "moved",
+    "checked": "2026-12-20",
+    "byIssue": {
+      "144": "https://end3r.com/blog/fifth-year-of-js13kgames-the-2016-edition"
+    }
+  },
+  "http://dev.end3r.com/2016/10/upcoming-phaser-workshop-at-the-js-kongress-conference/": {
+    "status": "moved",
+    "checked": "2026-12-20",
+    "byIssue": {
+      "145": "https://end3r.com/blog/upcoming-phaser-workshop-at-the-js-kongress-conference"
+    }
+  },
+  "http://dev.end3r.com/2017/01/wizard-quest-updated-and-secured/": {
+    "status": "moved",
+    "checked": "2026-12-20",
+    "byIssue": {
+      "157": "https://end3r.com/blog/wizard-quest-updated-and-secured"
+    }
+  },
+  "http://dev.end3r.com/2017/02/blur-launch-jam-has-started/": {
+    "status": "moved",
+    "checked": "2026-12-20",
+    "byIssue": {
+      "161": "https://end3r.com/blog/blur-launch-jam-has-started"
+    }
+  },
+  "http://dev.end3r.com/2017/05/sick-game-jam-the-making-of-flood-escape/": {
+    "status": "moved",
+    "checked": "2026-12-20",
+    "byIssue": {
+      "174": "https://end3r.com/blog/sick-game-jam-the-making-of-flood-escape"
+    }
+  },
+  "http://dev.end3r.com/2017/11/gamedev-js-by-the-numbers/": {
+    "status": "moved",
+    "checked": "2026-12-20",
+    "byIssue": {
+      "201": "https://end3r.com/blog/gamedev-js-by-the-numbers"
+    }
+  },
+  "http://dev.end3r.com/2018/02/organizing-a-successful-competition-that-doesnt-scale/": {
+    "status": "moved",
+    "checked": "2026-12-20",
+    "byIssue": {
+      "214": "https://end3r.com/blog/organizing-a-successful-competition-that-doesnt-scale"
+    }
+  },
+  "https://dev.end3r.com/2019/04/countdown-to-js13kgames-2019/": {
+    "status": "moved",
+    "checked": "2026-12-20",
+    "byIssue": {
+      "279": "https://end3r.com/blog/countdown-to-js13kgames-2019"
+    }
+  },
+  "https://dev.end3r.com/2019/06/indie-perspective-on-web-games-at-the-w3c-workshop-take-the-survey/": {
+    "status": "moved",
+    "checked": "2026-12-20",
+    "byIssue": {
+      "284": "https://end3r.com/blog/indie-perspective-on-web-games-at-the-w3c-workshop-take-the-survey"
+    }
+  },
+  "https://dev.end3r.com/2019/07/w3c-games-workshop-trip-report/": {
+    "status": "moved",
+    "checked": "2026-12-20",
+    "byIssue": {
+      "287": "https://end3r.com/blog/w3c-games-workshop-trip-report"
+    }
+  },
+  "https://dev.end3r.com/2019/07/enclave-phaser-template-updated-to-phaser-3/": {
+    "status": "moved",
+    "checked": "2026-12-20",
+    "byIssue": {
+      "290": "https://end3r.com/blog/enclave-phaser-template-updated-to-phaser-3"
+    }
+  },
+  "https://dev.end3r.com/2019/10/300-issues-of-the-gamedev-js-weekly-newsletter/": {
+    "status": "moved",
+    "checked": "2026-12-20",
+    "byIssue": {
+      "300": "https://end3r.com/blog/300-issues-of-the-gamedev-js-weekly-newsletter"
+    }
+  },
+  "https://dev.end3r.com/2020/01/enclave-games-in-2019-and-plans-for-2020/": {
+    "status": "moved",
+    "checked": "2026-12-20",
+    "byIssue": {
+      "316": "https://end3r.com/blog/enclave-games-in-2019-and-plans-for-2020"
+    }
+  },
+  "http://js13kgames.com/#prizes": {
+    "status": "moved",
+    "checked": "2026-12-20",
+    "byIssue": {
+      "28": "https://js13kgames.com/2014/prizes",
+      "32": "https://js13kgames.com/2014/prizes"
+    }
+  },
+  "http://js13kgames.com/": {
+    "status": "moved",
+    "checked": "2026-12-20",
+    "byIssue": {
+      "31": "https://js13kgames.com/2014/",
+      "32": "https://js13kgames.com/2014/"
+    }
+  },
+  "http://js13kgames.com/#judges": {
+    "status": "moved",
+    "checked": "2026-12-20",
+    "byIssue": {
+      "32": "https://js13kgames.com/2014/experts"
+    }
+  },
+  "http://js13kgames.com/#rules": {
+    "status": "moved",
+    "checked": "2026-12-20",
+    "byIssue": {
+      "32": "https://js13kgames.com/2014/rules"
+    }
+  },
+  "http://js13kgames.com/#winners": {
+    "status": "moved",
+    "checked": "2026-12-20",
+    "byIssue": {
+      "38": "https://js13kgames.com/2014/#winners-overall"
+    }
+  },
+  "http://2015.js13kgames.com/#prizes": {
+    "status": "moved",
+    "checked": "2026-12-20",
+    "byIssue": {
+      "78": "https://js13kgames.com/2015/prizes"
+    }
+  },
+  "https://js13kgames.com/entries/2018": {
+    "status": "moved",
+    "checked": "2026-12-20",
+    "byIssue": {
+      "245": "https://js13kgames.com/2018/games"
+    }
+  },
+  "https://js13kgames.com/": {
+    "status": "moved",
+    "checked": "2026-12-20",
+    "byIssue": {
+      "344": "https://js13kgames.com/2020/",
+      "504": "https://js13kgames.com/2023/",
+      "553": "https://js13kgames.com/2024/",
+      "604": "https://js13kgames.com/2025/",
+      "605": "https://js13kgames.com/2025/"
+    }
+  },
+  "https://js13kgames.com/#winners": {
+    "status": "moved",
+    "checked": "2026-12-20",
+    "byIssue": {
+      "457": "https://js13kgames.com/2022/#winners"
+    }
+  },
+  "https://js13kgames.com/games/squad-13": {
+    "status": "moved",
+    "checked": "2026-12-20",
+    "byIssue": {
+      "565": "https://js13kgames.com/2024/games/squad-13"
+    }
+  },
+  "https://js13kgames.com/games/six-and-seven": {
+    "status": "moved",
+    "checked": "2026-12-20",
+    "byIssue": {
+      "566": "https://js13kgames.com/2024/games/six-and-seven"
+    }
+  },
+  "https://js13kgames.com/games/sub13": {
+    "status": "moved",
+    "checked": "2026-12-20",
+    "byIssue": {
+      "566": "https://js13kgames.com/2024/games/sub13"
+    }
   }
 }

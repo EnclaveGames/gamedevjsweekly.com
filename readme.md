@@ -30,4 +30,6 @@ The [December 2026 audit](https://github.com/EnclaveGames/gamedevjsweekly.com/bl
 
 For each confirmed failure set `status` to `missing` and `checked` to the last check date in YYYY-MM-DD format. Remove the entry when the page recovers. To offer a checked replacement, add its HTTPS URL as `replacement`. For a verified Wayback copy, add a `snapshot` object with the replay URL in `url` and the capture day in `date` (YYYY-MM-DD). Prefer captures close to publication. Check the content against the issue before adding a copy. Without one, readers can search the capture history.
 
-The issue renderer adds a badge and an unlisted, noindex page under `/unavailable/` for each affected issue and URL. The original issue files, search text and RSS content stay intact. The website build makes no requests to the Internet Archive.
+The issue renderer adds a badge and an unlisted, noindex page under `/unavailable/` for each missing issue link. The original issue files, search text and RSS content stay intact. The website build makes no requests to the Internet Archive.
+
+When the same content is available at a verified new address, use `"status": "moved"` and map issue numbers to HTTPS destinations in `byIssue`. The issue page links directly to the new address without a warning. Only the listed issues change, so a competition homepage can point to the right edition in each newsletter. Keep existing snapshot details for reference.
