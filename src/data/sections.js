@@ -25,7 +25,8 @@ export function sectionsOf(content) {
     if (!Object.hasOwn(categories, category)) continue
     const text = parse(match[1]).structuredText.replace(/\s+/g, ' ').trim()
     if (!text) continue
-    ;(groups[category] ??= []).push({ id, text })
+    groups[category] ??= []
+    groups[category].push({ id, text })
   }
   return groups
 }

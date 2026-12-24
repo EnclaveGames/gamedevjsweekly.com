@@ -47,7 +47,7 @@ export default defineConfig({
             collapseWhitespace:            true,
             minifyURLs:                    true,
             quoteCharacter:                "'",
-            removeOptionalTags:            true,
+            removeOptionalTags:            false, // Keep paragraph boundaries around section targets.
             removeAttributeQuotes:         true,
             removeEmptyAttributes:         true,
             removeRedundantAttributes:     true,

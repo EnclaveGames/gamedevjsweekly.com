@@ -16,7 +16,8 @@ export async function checkSite(root, site, issues) {
   for (const file of files) {
     if (!file.endsWith('.html')) continue
     const path = file === '/index.html' ? '/' : file.slice(0, -5)
-    const doc = parse(await readFile(join(root, file), 'utf8'))
+    const html = await readFile(join(root, file), 'utf8')
+    const doc = parse(html)
     const fail = reason => errors.push(path + ' - ' + reason)
     const title = doc.querySelector('title')?.text.trim()
     const skip = /\bnoindex\b/i.test(doc.querySelector('meta[name=robots]')?.getAttribute('content') || '')
@@ -33,7 +34,13 @@ export async function checkSite(root, site, issues) {
       const json = JSON.parse(doc.querySelector('script[type="application/ld+json"]')?.innerHTML || '{}')
       if (json.url !== new URL(path, site).href || json['@type'] !== 'Article') fail('invalid Article metadata')
     }
-    pages.set(path, new Set(doc.querySelectorAll('[id]').map(node => node.getAttribute('id'))))
+    const ids = new Set(doc.querySelectorAll('[id]').map(node => node.getAttribute('id')))
+    // Check opening section tags independently of the parser's handling of nested paragraphs.
+    for (const [tag] of html.matchAll(/<section\b[^>]*>/gi)) {
+      const id = parse(tag + '</section>').querySelector('section')?.getAttribute('id')
+      if (id) ids.add(id)
+    }
+    pages.set(path, ids)
     for (const [selector, attr, image] of [
       ['a[href]', 'href', false], ['link[rel=stylesheet]', 'href', false], ['script[src]', 'src', false],
       ['img', 'src', true], ['meta[property="og:image"]', 'content', true], ['meta[name="twitter:image"]', 'content', true]
