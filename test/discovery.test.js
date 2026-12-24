@@ -33,7 +33,10 @@ test('three distinct recommendations, canonical URLs and consistent dates for ev
 })
 
 test('topic pages contain matching issues, three picks and reciprocal links', () => {
-  assert.equal(collections.length, 7)
+  assert.equal(collections.length, 16)
+  assert.ok(dates.has('/topics'))
+  const destinations = new Set([...related.values()].flat())
+  assert.ok(destinations.size >= issues.length * 0.9)
   for (const topic of collections) {
     assert.equal(topic.featured.length, 3)
     assert.ok(dates.has(topic.href))
@@ -43,4 +46,27 @@ test('topic pages contain matching issues, three picks and reciprocal links', ()
       assert.ok(tags.get(issue).some(tag => tag.href === topic.href))
     }
   }
+})
+
+test('three-part display titles except for the two original anniversary issues', () => {
+  for (const { i, title } of issues) {
+    if (i === 300) assert.equal(title, 'Celebrating three hundred')
+    else if (i === 500) assert.equal(title, 'Half a thousand weeks of web gamedev')
+    else if (i <= 676) assert.match(title, /^[^,]+, [^,]+, and [^,]+$/, 'Check title #' + i)
+  }
+})
+
+test('old social cards have stable paths, later issues retain the original PNGs', () => {
+  for (const issue of issues) {
+    if (issue.i < 500) assert.equal(issue.image, '/social/' + issue.i + '.png')
+  }
+  assert.equal(issues.find(issue => issue.i === 500).image, '/issues/500.png')
+})
+
+test('category search separates articles and games, preserving anchor targets', () => {
+  const groups = issues.find(issue => issue.i === 676).groups
+  assert.ok(groups.articles.length && groups.games.length)
+  assert.ok(groups.tools.length >= 2)
+  assert.notEqual(groups.games[0].id, groups.articles[0].id)
+  assert.ok(groups.tools.every(section => section.text))
 })

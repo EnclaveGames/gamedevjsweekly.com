@@ -41,3 +41,11 @@ The website uses three case-sensitive excerpts from three separate link labels i
 The rules and three reading suggestions for each topic live in `src/data/discovery.js`. New issues join matching topics automatically. Related issues share keywords or topics with the current email and exclude the adjacent issues already linked below it.
 
 The sitemap and Article data use the same dates. The December 2026 archive update is a fixed baseline. New publication dates flow through to affected pages. Record a significant correction in `corrections` with its issue number and ISO date, and update the baseline only for a material archive-wide change. Omit unknown modification dates instead of using build timestamps.
+
+## Reader tools and deployment checks
+
+Use `/topics` for the topic directory and `/archive?category=games` for a category. Search within a category jumps to the matching section. Random issue uses the entire archive initially and respects explicit filters. Share links use the production canonical. In a publication confirmation, link to `/featured?issue=676` with the published number substituted. The embed contains only a link and an SVG image.
+
+The first 499 issues get individual 1200 by 630 PNG social cards at build time. Issue #500 onward keeps the original art. Display-only title corrections are in `specialTitles`. Neither the archive sources nor the RSS content are rewritten.
+
+Every Astro production build checks the final HTML for broken internal pages and fragments, missing image files, duplicate or missing titles, incorrect canonicals, absent issue pages and invalid issue metadata. An error stops the build before deployment. External destinations still need a separate link audit.

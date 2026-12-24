@@ -45,7 +45,7 @@
       font-size: 24px
       font-weight: $t-wgt-bold
     .search-box
-      margin-top: 10px
+      margin-top: 0
       display: flex
       gap: 12px
       align-items: center
@@ -194,3 +194,35 @@
         font-size: 16px
       svg
         display: none
+
+  .search-head, .search-controls
+    display: flex
+    gap: 12px
+    align-items: center
+    justify-content: space-between
+  .search-head
+    margin-bottom: 10px
+    label
+      margin: 0
+  #browse #random
+    font-size: 15px
+    &:disabled
+      opacity: .6
+      cursor: default
+  .search-controls
+    .search-box
+      flex: 1
+      min-width: 0
+    select
+      height: 52px
+      padding: 0 15px
+      color: $ink
+      border: 1px solid #89a9c1
+      border-radius: 12px
+      font: inherit
+      background: white
+    @media (max-width: 640px)
+      align-items: stretch
+      flex-direction: column
+  .topic-links .all-topics
+    background: $g-color-brand-20

@@ -1,7 +1,19 @@
 import headlines from './issue-headlines.json' with { type: 'json' }
 
+// Display-only corrections. #300 and #500 are anniversary editions.
+// The narrow space in #409 groups the digits without an extra list comma.
+const specialTitles = {
+  329: 'Fog of War, Infinite Jumper in Phaser 3, and Multipod',
+  359: 'NFTs, hoisting, and Caves',
+  364: 'The 15 best video games of 2020, Game Off 2020 results, and Countdown to New Year',
+  409: 'SkyOffice, 252\u202f144 particles, and Stack Three',
+  428: 'Gamedev.js Survey 2022, Gamedev.js Jam 2022, and Brush Ninja',
+  523: 'Godot games from Game Off, Monster Valle, and Monster Tamer'
+}
+
 // The original emails and their subjects remain untouched. Only the site uses these excerpts.
 export function displayTitle({ i, title }) {
+  if (specialTitles[i]) return specialTitles[i]
   const parts = headlines[i]
   if (!parts || title !== 'Gamedev.js Weekly #' + i) return title
   return parts[0] + ', ' + parts[1] + ', and ' + parts[2]
@@ -23,7 +35,25 @@ const topics = [
   ['playcanvas', 'PlayCanvas', /\bplaycanvas\b/i, [169, 538, 601],
     'Follow PlayCanvas through browser-based 3D games, editor updates, scripting examples and WebGPU experiments.'],
   ['js13kgames', 'js13kGames', /\bjs13kgames\b/i, [35, 137, 666],
-    'See what developers can fit into 13 kB. Browse competition results, postmortems, tiny sound engines and code golf techniques.']
+    'See what developers can fit into 13 kB. Browse competition results, postmortems, tiny sound engines and code golf techniques.'],
+  ['game-jams', 'Game jams', /\bgame jams?\b/i, [24, 43, 330],
+    'Find a theme, run your own jam and learn from other developers’ postmortems. Browse past deadlines, winners and experiments.'],
+  ['unity', 'Unity', /\bunity\b/i, [611, 632, 123],
+    'Learn how to shrink Unity builds, bring existing projects to the browser and keep up with changes to the engine.'],
+  ['webxr', 'WebXR and WebVR', /\bweb(?:xr|vr)\b/i, [665, 381, 585],
+    'Start a WebXR project, profile a headset experience and see how a developer fitted a VR game into 13 kB.'],
+  ['construct', 'Construct 2 and 3', /\bconstruct [23]\b/i, [161, 203, 145],
+    'Browse event-based game prototypes and tutorials, from early Construct 2 experiments to the latest Construct 3 releases.'],
+  ['babylon-js', 'Babylon.js', /\bbabylon\.?js\b/i, [149, 290, 534],
+    'Try shaders and virtual reality in Babylon.js and follow changes to the engine through game demos and release notes.'],
+  ['melonjs', 'melonJS', /\bmelon\.?js\b/i, [405, 304, 676],
+    'Build a platformer or a typing game with melonJS. Explore tutorials and engine releases from the archive.'],
+  ['webgpu', 'WebGPU', /\bwebgpu\b/i, [538, 663, 672],
+    'See how game engines, editors and graphics demos use the GPU for rendering and simulation in a browser.'],
+  ['webassembly', 'WebAssembly', /\b(?:webassembly|wasm)\b/i, [165, 578, 618],
+    'Explore WebAssembly through illustrated introductions, small compilers and physics engines for browser games.'],
+  ['ludum-dare', 'Ludum Dare', /\bludum dare\b/i, [330, 545, 86],
+    'Read Ludum Dare development stories and postmortems, and revisit compo entries and jam games.']
 ]
 
 const revision = '2026-12-24' // Archive navigation, issue headlines and Article markup.
@@ -67,8 +97,9 @@ export function discover(issues) {
     }
   }
   const related = new Map()
-  const dates = new Map()
-  for (const [pos, issue] of issues.entries()) {
+  const alternatives = new Map()
+  const incoming = new Map(issues.map(issue => [issue, 0]))
+  for (const issue of issues) {
     const scores = new Map()
     for (const term of words.get(issue)) {
       const matches = index.get(term)
@@ -85,9 +116,44 @@ export function discover(issues) {
     }
     const links = ranked.slice(0, 3)
     related.set(issue.i, links)
+    for (const target of links) incoming.set(target, incoming.get(target) + 1)
+
+    // Keep the two best matches. Only consider replacements close to the third score.
+    const cutoff = scores.get(links[2])
+    if (!cutoff) continue
+    for (const target of ranked.slice(3)) {
+      const ratio = (scores.get(target) || 0) / cutoff
+      if (ratio < 0.8) break
+      if (!alternatives.has(target)) alternatives.set(target, [])
+      alternatives.get(target).push({ issue, ratio })
+    }
+  }
+
+  // Give issues without topic links first choice. Never remove the only link to an issue.
+  const unlinked = issues.filter(item => !incoming.get(item)).sort((a, b) =>
+    tags.get(a).length - tags.get(b).length || a.i - b.i)
+  const used = new Set()
+  for (const target of unlinked) {
+    const options = alternatives.get(target) || []
+    const candidate = options.sort((a, b) => b.ratio - a.ratio).find(({ issue }) =>
+      !used.has(issue) && incoming.get(related.get(issue.i)[2]) > 1)
+    if (!candidate) continue
+    const links = related.get(candidate.issue.i)
+    incoming.set(links[2], incoming.get(links[2]) - 1)
+    links[2] = target
+    incoming.set(target, 1)
+    used.add(candidate.issue)
+  }
+
+  const dates = new Map()
+  for (const [pos, issue] of issues.entries()) {
+    const links = related.get(issue.i)
     dates.set(issue.href, latest(revised(issue), ...links.map(revised), ...issues.slice(Math.max(0, pos - 1), pos + 2).map(revised)))
   }
   for (const topic of collections) dates.set(topic.href, latest(revision, ...topic.entries.map(row => revised(row.issue))))
+  dates.set('/about', latest(revision, published(issues[0])))
+  dates.set('/featured', latest(revision, published(issues[0])))
+  dates.set('/topics', latest(revision, ...collections.map(topic => dates.get(topic.href))))
   dates.set('/archive', latest(revision, ...issues.map(revised)))
   dates.set('/', latest(revision, ...issues.slice(0, 10).map(revised)))
   return { collections, related, tags, dates }

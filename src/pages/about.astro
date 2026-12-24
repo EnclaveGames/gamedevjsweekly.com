@@ -1,8 +1,15 @@
 ---
 import { email, audience } from '../data/sponsorship'
+import issues from '../data/issue-index'
 import Layout from '../layouts/Layout.astro'
 import { jam } from '../data/projects'
 import '../styles/about.sass'
+const first = new Date(issues.at(-1).dt)
+const last = new Date(issues[0].dt)
+const years = last.getUTCFullYear() - first.getUTCFullYear() -
+  Number(last.toISOString().slice(5, 10) < first.toISOString().slice(5, 10))
+const links = issues.reduce((count, issue) => count + issue.linkCount, 0)
+
 ---
 
 <Layout title="About" desc="Meet Andrzej Mazur, the editor of Gamedev.js Weekly. Find out how he picks links for Friday’s newsletter, read the first issue or get in touch.">
@@ -21,6 +28,12 @@ import '../styles/about.sass'
       </div>
       <img src="/weekly-about.svg" width="320" height="210" alt="" />
     </header>
+
+    <dl class="stats" aria-label="The newsletter in numbers">
+      <div><dt>Years of publishing</dt><dd>{years}+</dd></div>
+      <div><dt>Issues published</dt><dd>{issues.length.toLocaleString('en-US')}</dd></div>
+      <div><dt>Links shared</dt><dd>{links.toLocaleString('en-US')}</dd></div>
+    </dl>
 
     <div class="story">
       <section>
@@ -43,6 +56,7 @@ import '../styles/about.sass'
         <h2>Share your work</h2>
         <p>Made a game, written a tutorial or built a tool? Send me the link and a sentence about what makes it interesting.</p>
         <p>Submitting is free. I choose the editorial links myself and can’t include every submission.</p>
+        <p>Already featured? <a href="/featured">Get a badge for your website</a>.</p>
         <a href="/submit">Submit a link <span aria-hidden="true">→</span></a>
       </article>
       <article id="sponsor">

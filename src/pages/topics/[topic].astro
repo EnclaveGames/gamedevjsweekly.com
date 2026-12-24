@@ -16,7 +16,7 @@ const shortDate = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'sho
 <Layout title={topic.name + ' in the archive'} desc={topic.description}>
   <main id="m-topic" class="l-c">
     <header id="top">
-      <a href="/archive#topics">← Browse the archive</a>
+      <a href="/topics">← All topics</a>
       <h1>{topic.name}</h1>
       <p>{topic.description}</p>
     </header>
@@ -52,7 +52,8 @@ const shortDate = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'sho
     </section>
     <nav class="topic-links" aria-label="Other topics">
       <span>More topics</span>
-      {collections.filter(item => item.slug !== topic.slug).map(item => <a href={item.href}>{item.name}</a>)}
+      {collections.filter(item => item.slug !== topic.slug).slice(0, 5).map(item => <a href={item.href}>{item.name}</a>)}
+      <a href="/topics">All topics →</a>
     </nav>
   </main>
 </Layout>

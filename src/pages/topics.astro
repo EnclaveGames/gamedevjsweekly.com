@@ -1,0 +1,33 @@
+---
+import Layout from '../layouts/Layout.astro'
+import { collections } from '../data/issue-index'
+import '../styles/topic.sass'
+
+const groups = [
+  ['Game engines and libraries', ['phaser', 'three-js', 'godot', 'pixijs', 'playcanvas', 'unity', 'construct', 'babylon-js', 'melonjs']],
+  ['Graphics and web technology', ['webgl', 'webgpu', 'webxr', 'webassembly']],
+  ['Jams and competitions', ['game-jams', 'js13kgames', 'ludum-dare']]
+]
+---
+<Layout title="Browse by topic" desc="Find game engines, graphics tutorials and game jams in the Gamedev.js Weekly archive. Explore hand-picked starting points and every matching issue by year.">
+  <main id="m-topic" class="l-c">
+    <header>
+      <a href="/archive#topics">← Back to the archive</a>
+      <h1>Browse by topic</h1>
+      <p>Pick a subject to start with three selected reads or browse matching newsletter issues by year.</p>
+    </header>
+    {groups.map(([label, slugs]) => (
+      <section>
+        <h2>{label}</h2>
+        <div class="recommendations directory">
+          {collections.filter(topic => slugs.includes(topic.slug)).map(topic => (
+            <a href={topic.href}>
+              <strong>{topic.name}</strong>
+              <span>{topic.entries.length} issues <span aria-hidden="true">→</span></span>
+            </a>
+          ))}
+        </div>
+      </section>
+    ))}
+  </main>
+</Layout>

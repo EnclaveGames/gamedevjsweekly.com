@@ -1,5 +1,6 @@
 ---
 import issues, { collections } from '../data/issue-index'
+import { categories } from '../data/sections.js'
 import Signup from '../components/Signup.astro'
 import Layout from '../layouts/Layout.astro'
 import '../styles/archive.sass'
@@ -46,16 +47,26 @@ const years = [...new Set(issues.map(issue => yearOf(issue.at)))].map(year => {
 
     <nav class="topic-links" aria-label="Browse by topic" id="topics">
       <span>Browse by topic</span>
-      {collections.map(topic => <a href={topic.href}>{topic.name}</a>)}
+      {collections.slice(0, 7).map(topic => <a href={topic.href}>{topic.name}</a>)}
+      <a class="all-topics" href="/topics">All {collections.length} topics →</a>
     </nav>
 
     <section id="browse" aria-label="Browse issues">
       <div class="search" role="search" hidden>
-        <label for="query">Search the archive</label>
+        <div class="search-head">
+          <label for="query">Search the archive</label>
+          <button type="button" id="random">Random issue ↗</button>
+        </div>
+        <div class="search-controls">
         <div class="search-box">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
           <input type="search" id="query" placeholder="Keyword, project or issue number" maxlength="120" autocomplete="off" aria-controls="issues" />
           <button type="button" id="clear" hidden>Clear</button>
+        </div>
+        <select id="category" aria-label="Filter by category" aria-controls="issues">
+          <option value="">All categories</option>
+          {Object.entries(categories).map(([key, label]) => <option value={key}>{label}</option>)}
+        </select>
         </div>
       </div>
       {latest && <nav class="years" aria-label="Browse by year">
@@ -69,7 +80,7 @@ const years = [...new Set(issues.map(issue => yearOf(issue.at)))].map(year => {
         <button type="button" id="retry" hidden>Retry full search</button>
         <div id="empty" hidden>
           <h2>No matching issues</h2>
-          <p>Try a shorter search, choose all years or <button type="button" id="reset">reset the filters</button>.</p>
+          <p>Try a shorter search, choose another category or <button type="button" id="reset">reset the filters</button>.</p>
         </div>
         <div id="issues">
           {years.map(({year, groups}) =>
@@ -77,8 +88,8 @@ const years = [...new Set(issues.map(issue => yearOf(issue.at)))].map(year => {
               {groups.map(([month, entries]) =>
                 <section class="month">
                   <h2>{month}</h2>
-                  {entries.map(({i, title, lead, at, href}) =>
-                    <a href={href} data-issue={i}>
+                  {entries.map(({i, title, lead, at, href, groups}) =>
+                    <a href={href} data-issue={i} data-categories={Object.keys(groups).join(" ")}>
                       <span class="meta">
                         {at && <time datetime={at.replaceAll('/', '-')}>{dateLabel(at)}</time>}
                         <span class="number">#{i}</span>

@@ -36,3 +36,26 @@
       grid-template-columns: 1fr
     .story
       gap: 26px
+  .stats
+    display: grid
+    grid-template-columns: repeat(3, 1fr)
+    padding: 22px 10px
+    border-radius: 18px
+    background: #f0f6fa
+    margin-bottom: 36px
+    div
+      display: flex
+      flex-direction: column-reverse
+      text-align: center
+      justify-content: flex-end
+      padding: 0 6px
+      + div
+        border-left: 1px solid #c5d6e4
+    dt
+      font-size: clamp(14px, 2vw, 17px)
+    dd
+      color: #205e8b
+      font-size: clamp(24px, 4vw, 36px)
+      line-height: 1.25
+      font-weight: 600
+      margin: 0 0 6px

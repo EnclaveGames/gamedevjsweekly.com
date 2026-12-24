@@ -1,0 +1,45 @@
+---
+const { url, title, number } = Astro.props
+const permalink = encodeURIComponent(url)
+const message = encodeURIComponent('Gamedev.js Weekly ' + title.replace(/^Issue /, '') + '\n\n' + url)
+const destinations = [
+  ['X', 'https://twitter.com/intent/tweet?text=' + message],
+  ['LinkedIn', 'https://www.linkedin.com/sharing/share-offsite/?url=' + permalink],
+  ['Facebook', 'https://www.facebook.com/sharer/sharer.php?u=' + permalink],
+  ['Mastodon', 'https://share.joinmastodon.org/#text=' + message]
+]
+---
+<aside class="share" aria-label="Share this issue">
+  <div>
+    <strong>Share this issue</strong>
+    <button id="copy-issue" data-url={url} type="button" hidden>Copy link</button>
+    {destinations.map(([label, href]) => (
+      <a href={href} target="_blank" rel="noopener noreferrer" aria-label={'Share on ' + label}>{label}</a>
+    ))}
+  </div>
+  <span id="copy-status" role="status"></span>
+  <p>Featured in this issue? <a href={'/featured?issue=' + number}>Get your badge</a></p>
+</aside>
+<script>
+  const copy = document.querySelector<HTMLButtonElement>('#copy-issue')!
+  copy.hidden = false
+  copy.addEventListener('click', async () => {
+    const url = copy.dataset.url!
+    const status = document.getElementById('copy-status')!
+    try {
+      await navigator.clipboard.writeText(url)
+      status.textContent = 'Link copied'
+    } catch {
+      status.textContent = url
+    }
+  })
+</script>
+<style>
+  .share {margin-top:24px;padding:18px 0;border-top:1px solid #d3e1ec}
+  .share div {display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px}
+  .share strong {margin-right:auto}
+  .share button {border:0;border-radius:20px;background:#205e8b;color:white;padding:7px 15px;font:inherit;font-weight:600;cursor:pointer}
+  .share button:hover,.share button:focus-visible {background:#fd1;color:#234}
+  .share p,.share span {font-size:15px;color:#475f73}
+  @media(max-width:600px){.share strong {width:100%}}
+</style>

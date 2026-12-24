@@ -3,7 +3,8 @@ import { fileURLToPath } from 'node:url'
 
 import { defineConfig } from 'astro/config'
 import sitemap          from '@astrojs/sitemap'
-import { dates } from './src/data/issue-index.js'
+import issues, { dates } from './src/data/issue-index.js'
+import { checkSite } from './scripts/check-site.js'
 import { minify }       from 'html-minifier-terser'
 
 // https://astro.build/config
@@ -64,6 +65,11 @@ export default defineConfig({
           }))
         .then(v => fs.writeFile(p, v))
       }))
+    }
+  }, {
+    name: 'weekly:check-output',
+    hooks: {
+      'astro:build:done': ({ dir }) => checkSite(fileURLToPath(dir), site, issues)
     }
   }]
 })

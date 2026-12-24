@@ -22,7 +22,7 @@ function shareImage(value?: string) {
 }
 const imageUrl = shareImage(image)
 // Only the issue route has an id, so the static 404 has no active section.
-const section = Astro.params.id || path.startsWith('/topics/') ? '/archive' : path === '/media-kit' ? '/sponsor' : undefined
+const section = Astro.params.id || path === '/topics' || path.startsWith('/topics/') ? '/archive' : path === '/media-kit' ? '/sponsor' : undefined
 const menu = [
   ['/archive', 'Archive'],
   ['/submit', 'Submit'],
@@ -46,6 +46,8 @@ const menu = [
   {!noindex && <meta property="og:url" content={canonical} />}
   <meta property="og:type" content={Astro.params.id ? 'article' : 'website'} />
   <meta property="og:image" content={imageUrl} />
+  {Astro.params.id && <meta property="og:image:alt" content={pageTitle} />}
+  {Astro.params.id && <meta name="twitter:image:alt" content={pageTitle} />}
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content={pageTitle} />
   <meta name="twitter:description" content={description} />

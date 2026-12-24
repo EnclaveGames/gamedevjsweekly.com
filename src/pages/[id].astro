@@ -3,6 +3,7 @@ import { parse } from 'node-html-parser'
 import { renderLinks } from '../data/unavailable.js'
 import issues, { related, tags, dates } from '../data/issue-index'
 import { article } from '../data/discovery.js'
+import Share from '../components/Share.astro'
 import Signup from '../components/Signup.astro'
 import { audience } from '../data/sponsorship'
 import Layout from '../layouts/Layout.astro'
@@ -62,6 +63,7 @@ const body = renderLinks(issue).content.replace(/<h2\b([^>]*)>([\s\S]*?)<\/h2>/g
 
     <article data-issue-body set:html={body} />
 
+    <Share url={metadata.url} title={issueTitle} number={issue.i} />
     <div class="issue-actions">
       <a href="#top">Back to top ↑</a>
       <a href="/submit">Submit a link</a>

@@ -1,4 +1,6 @@
 const input = document.querySelector('#query')
+const category = document.querySelector('#category')
+const random = document.querySelector('#random')
 const clear = document.querySelector('#clear')
 const count = document.querySelector('#results')
 const empty = document.querySelector('#empty')
@@ -11,7 +13,7 @@ const months = [...document.querySelectorAll('#issues .month')].map(section => (
     return {
       link, title, label: title.textContent,
       number: link.querySelector('.number'),
-      id: link.dataset.issue,
+      id: link.dataset.issue, href: link.getAttribute('href'), sections: link.dataset.categories.split(' '),
       snippet: link.querySelector('.snippet')
     }
   })
@@ -20,9 +22,10 @@ const months = [...document.querySelectorAll('#issues .month')].map(section => (
 const latestYear = months[0]?.year || 'all'
 let year = latestYear
 let explicitYear = false
-let index
-let loading = false
-let failed = false
+let results = []
+const indexes = {}
+const loading = new Set()
+const failedIndexes = new Set()
 let timer
 
 // Highlight plain text, including punctuation such as C++ and Phaser.js.
@@ -37,17 +40,17 @@ function highlight(node, text, term) {
   node.replaceChildren(text.slice(0, pos), mark, text.slice(pos + term.length))
 }
 
-async function loadIndex() {
-  loading = true
-  failed = false
+async function loadIndex(file) {
+  loading.add(file)
+  failedIndexes.delete(file)
   try {
-    const response = await fetch('/archive-search.json')
+    const response = await fetch(file)
     if (!response.ok) throw new Error('Search index unavailable')
-    index = await response.json()
+    indexes[file] = await response.json()
   } catch {
-    failed = true
+    failedIndexes.add(file)
   } finally {
-    loading = false
+    loading.delete(file)
     render()
   }
 }
@@ -55,7 +58,12 @@ async function loadIndex() {
 function render() {
   const term = input.value.trim().toLowerCase()
   const id = term.match(/^#?(\d+)$/)?.[1]
+  const key = category.value
+  const file = key ? '/archive-sections.json' : '/archive-search.json'
+  const index = indexes[file]
+  const failed = failedIndexes.has(file)
   const needsText = term && !id
+  results = []
   const pending = needsText && !index && !failed
   let matches = 0
   let missing = false
@@ -70,15 +78,22 @@ function render() {
     if (included) {
       for (const row of month.rows) {
         const { link, title, label, snippet, number } = row
-        const titleMatch = !term || label.toLowerCase().includes(term)
-        const body = index?.[row.id] || ''
-        if (needsText && index && !body) missing = true
+        if (key && !row.sections.includes(key)) {
+          link.hidden = true
+          continue
+        }
+        const titleMatch = !term || (!key && label.toLowerCase().includes(term))
+        const section = key && needsText && index?.[row.id]?.[key]?.find(item => item.text.toLowerCase().includes(term))
+        const body = key ? section?.text || '' : index?.[row.id] || ''
+        if (needsText && index && !index[row.id]) missing = true
         const pos = needsText && !titleMatch ? body.toLowerCase().indexOf(term) : -1
         link.hidden = id ? id !== row.id : !titleMatch && pos === -1
         if (link.hidden) continue
+        link.setAttribute('href', section ? row.href + '#' + section.id : row.href)
+        results.push(link)
         visible++
         highlight(number, '#' + row.id, id ? term : '')
-        highlight(title, label, id ? '' : term)
+        highlight(title, label, id || key ? '' : term)
         snippet.hidden = pos === -1
         if (pos !== -1) {
           const start = Math.max(0, pos - 50)
@@ -92,12 +107,14 @@ function render() {
   }
   const scope = year === 'all' ? ' across all years' : year === 'samples' ? '' : ' in ' + year
   const message = matches + (matches === 1 ? ' issue' : ' issues') + scope
+  random.disabled = !results.length || Boolean(pending)
+  random.title = !term && !key && !explicitYear ? 'Open a random issue from the full archive' : 'Open a random issue from the current results'
   count.textContent = pending ? 'Searching full issues…' : message +
-    (needsText && failed ? ' · Only titles are available. Retry full search below.' :
+    (needsText && failed ? ' · Search unavailable. Retry full search below.' :
       missing ? ' · Some issues are searchable by title only.' : '')
   empty.hidden = !!matches || !!pending || !!(needsText && failed)
   document.querySelector('#retry').hidden = !(needsText && failed)
-  if (pending && !loading) loadIndex()
+  if (pending && !loading.has(file)) loadIndex(file)
 }
 
 function update(push = false) {
@@ -105,7 +122,9 @@ function update(push = false) {
   const term = input.value.trim()
   if (term) url.searchParams.set('q', term)
   else url.searchParams.delete('q')
-  url.hash = !explicitYear && !term ? '' : year === 'all' ? 'all' : 'year-' + year
+  if (category.value) url.searchParams.set('category', category.value)
+  else url.searchParams.delete('category')
+  url.hash = !explicitYear && !term && !category.value ? '' : year === 'all' ? 'all' : 'year-' + year
   history[push ? 'pushState' : 'replaceState'](null, '', url)
   render()
 }
@@ -113,14 +132,26 @@ function update(push = false) {
 function restore() {
   const url = new URL(location.href)
   input.value = (url.searchParams.get('q') || '').slice(0, 120)
+  category.value = url.searchParams.get('category') || ''
+  if (category.selectedIndex < 0) category.value = ''
   const chosen = filters.find(a => a.hash === url.hash)
   explicitYear = Boolean(chosen)
-  year = chosen?.dataset.filter || (input.value ? 'all' : latestYear)
+  year = chosen?.dataset.filter || (input.value || category.value ? 'all' : latestYear)
   render()
 }
 
+random.addEventListener('click', () => {
+  const pool = !input.value.trim() && !category.value && !explicitYear ? document.querySelectorAll('[data-issue]') : results
+  if (pool.length) location.assign(pool[Math.floor(Math.random() * pool.length)].href)
+})
+category.addEventListener('change', () => {
+  clearTimeout(timer)
+  if (!explicitYear) year = category.value || input.value.trim() ? 'all' : latestYear
+  update(true)
+})
+
 input.addEventListener('input', () => {
-  if (!explicitYear) year = input.value.trim() ? 'all' : latestYear
+  if (!explicitYear) year = category.value || input.value.trim() ? 'all' : latestYear
   clearTimeout(timer)
   timer = setTimeout(() => update(), 100)
 })
@@ -138,6 +169,7 @@ for (const filter of filters) {
 function reset() {
   clearTimeout(timer)
   input.value = ''
+  category.value = ''
   explicitYear = false
   year = latestYear
   update()
@@ -146,10 +178,16 @@ function reset() {
 
 document.querySelector('#reset').addEventListener('click', reset)
 document.querySelector('#retry').addEventListener('click', () => {
-  failed = false
+  failedIndexes.clear()
   render()
 })
-clear.addEventListener('click', reset)
+clear.addEventListener('click', () => {
+  clearTimeout(timer)
+  input.value = ''
+  if (!explicitYear && !category.value) year = latestYear
+  update()
+  input.focus()
+})
 window.addEventListener('popstate', () => {
   if (location.hash === '#browse' || location.hash === '#subscribe') return
   clearTimeout(timer)

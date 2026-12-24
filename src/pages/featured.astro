@@ -1,0 +1,86 @@
+---
+import Layout from '../layouts/Layout.astro'
+import issues from '../data/issue-index'
+import '../styles/_landing.sass'
+const latest = issues[0]
+const url = new URL(latest.href, Astro.site).href
+const image = new URL('/featured.svg', Astro.site).href
+const alt = 'Featured in Gamedev.js Weekly'
+const code = '<a href="' + url + '"><img src="' + image + '" width="246" height="60" alt="' + alt + ' #' + latest.i + '"></a>'
+---
+<Layout title="Featured in Gamedev.js Weekly" desc="Get a free Gamedev.js Weekly badge for your project. Choose the issue that featured you and copy the HTML for your site.">
+  <main class="l-c" id="m-featured">
+    <a href="/archive">← Find your issue in the archive</a>
+    <h1>Featured in Gamedev.js Weekly?</h1>
+    <p>Show readers where your game, tool or article appeared. Enter the issue number and copy the HTML into your site.</p>
+    <section class="panel" aria-label="Badge generator">
+      <label for="issue-number">Issue number</label>
+      <input id="issue-number" type="number" min="1" max={latest.i} required value={latest.i} />
+      <p id="feedback" role="status"></p>
+      <a href={latest.href} id="badge-preview">
+        <img src="/featured.svg" alt={alt + ' #' + latest.i} width="246" height="60" />
+      </a>
+      <label for="embed">HTML for your website</label>
+      <textarea id="embed" readonly rows="5" spellcheck="false" data-image={image}>{code}</textarea>
+      <div class="actions">
+        <button id="copy-badge" class="i-b" type="button" hidden>Copy HTML</button>
+        <a href="/featured.svg" download>Download SVG</a>
+      </div>
+      <noscript>To link to another issue, replace the issue number in the link and image text. For #404 use /issue-404.</noscript>
+    </section>
+    <p>Use this badge for an editorial feature. It’s free and optional.</p>
+  </main>
+</Layout>
+<script>
+  const number = document.querySelector<HTMLInputElement>('#issue-number')!
+  const preview = document.querySelector<HTMLAnchorElement>('#badge-preview')!
+  const html = document.querySelector<HTMLTextAreaElement>('#embed')!
+  const copy = document.querySelector<HTMLButtonElement>('#copy-badge')!
+  const status = document.getElementById('feedback')!
+  const query = new URL(location.href).searchParams.get('issue')
+  if (query !== null) number.value = query
+  copy.hidden = false
+  function update() {
+    const i = number.valueAsNumber
+    const invalid = !number.validity.valid || !Number.isInteger(i)
+    number.setAttribute('aria-invalid', String(invalid))
+    copy.disabled = invalid
+    preview.hidden = invalid
+    if (invalid) {
+      status.textContent = 'Enter a whole number from 1 to ' + number.max + '.'
+      html.value = ''
+      return
+    }
+    const path = i === 404 ? '/issue-404' : '/' + i
+    const url = new URL(path, html.dataset.image).href
+    const label = 'Featured in Gamedev.js Weekly #' + i
+    preview.href = path
+    preview.querySelector('img')!.alt = label
+    status.textContent = 'Links to issue #' + i
+    html.value = '<a href="' + url + '"><img src="' + html.dataset.image + '" width="246" height="60" alt="' + label + '"></a>'
+  }
+  update()
+  number.addEventListener('input', update)
+  copy.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(html.value)
+      status.textContent = 'HTML copied for issue #' + number.valueAsNumber
+    } catch {
+      html.select()
+      status.textContent = 'Copy the selected HTML using your device’s copy command.'
+    }
+  })
+</script>
+<style>
+  #m-featured {max-width:710px;margin-top:38px}
+  h1 {margin:20px 0 14px;font-size:clamp(34px,5vw,46px)}
+  label {font-weight:600;display:block;margin-bottom:6px}
+  input,textarea {background:white;border:1px solid #89a9c1;padding:10px 12px;border-radius:10px;color:#234}
+  input {font:inherit;width:110px}
+  textarea {width:100%;font:15px/1.5 monospace;resize:vertical;overflow-wrap:anywhere}
+  #badge-preview:not([hidden]) {display:block;width:fit-content;margin:18px 0 26px}
+  img {max-width:100%;height:auto}
+  #copy-badge {border:0;cursor:pointer}
+  #copy-badge:disabled {opacity:.5;cursor:default}
+  [hidden] {display:none!important}
+</style>
