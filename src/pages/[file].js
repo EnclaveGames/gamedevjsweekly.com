@@ -13,5 +13,9 @@ export function GET() {
   const rules = Object.entries(paths).flatMap(([from, to]) => [
     from + ' ' + to + ' 302', from + '/ ' + to + ' 302'
   ])
+  // Match only the old issue links, leaving /issues/*.png artwork untouched.
+  for (const number of [662, 670]) {
+    rules.push(`/issues/${number} /${number} 301`, `/issues/${number}/ /${number} 301`)
+  }
   return new Response(rules.join('\n') + '\n')
 }
