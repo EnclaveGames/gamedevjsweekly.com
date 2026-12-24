@@ -3,6 +3,7 @@ import { fileURLToPath } from 'node:url'
 
 import { defineConfig } from 'astro/config'
 import sitemap          from '@astrojs/sitemap'
+import { dates } from './src/data/issue-index.js'
 import { minify }       from 'html-minifier-terser'
 
 // https://astro.build/config
@@ -22,7 +23,12 @@ export default defineConfig({
   // Astro excludes /500 as an error route. It is a published issue here.
   integrations: [sitemap({
     customPages: [site + '/500'],
-    filter: url => !new URL(url).pathname.startsWith('/unavailable/')
+    filter: url => !new URL(url).pathname.startsWith('/unavailable/'),
+    serialize(item) {
+      const path = new URL(item.url).pathname.replace(/(?:\.html|\/)$/, '') || '/'
+      const lastmod = dates.get(path)
+      return lastmod ? { ...item, lastmod } : item
+    }
   }), {
     name: 'gdjs:post:minify',
     hooks: {

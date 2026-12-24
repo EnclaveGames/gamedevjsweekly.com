@@ -1,0 +1,58 @@
+---
+import Layout from '../../layouts/Layout.astro'
+import { collections } from '../../data/issue-index'
+import '../../styles/topic.sass'
+
+export function getStaticPaths() {
+  return collections.map(topic => ({ params: { topic: topic.slug }, props: { topic } }))
+}
+
+const { topic } = Astro.props
+const byYear = Map.groupBy(topic.entries, ({ issue }) => issue.dt.slice(0, 4))
+const years = [...byYear.keys()]
+const shortDate = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' })
+---
+
+<Layout title={topic.name + ' in the archive'} desc={topic.description}>
+  <main id="m-topic" class="l-c">
+    <header id="top">
+      <a href="/archive#topics">← Browse the archive</a>
+      <h1>{topic.name}</h1>
+      <p>{topic.description}</p>
+    </header>
+    <section aria-labelledby="picks">
+      <h2 id="picks">Start here</h2>
+      <div class="recommendations">
+        {topic.featured.map(({issue, matches}) => (
+          <a href={issue.href}>
+            <span>Issue #{issue.i}</span>
+            <strong>{matches[0]}</strong>
+          </a>
+        ))}
+      </div>
+    </section>
+    <section aria-labelledby="all">
+      <h2 id="all">All {topic.entries.length} issues featuring {topic.name}</h2>
+      <nav class="topic-links" aria-label="Jump to year">
+        {years.map(year => <a href={'#year-' + year}>{year}</a>)}
+      </nav>
+      {years.map(year => (
+        <section class="year">
+          <h3 id={'year-' + year}>{year}</h3>
+          {byYear.get(year).map(({ issue, matches }) => (
+            <a class="entry" href={issue.href}>
+              <span><b>#{issue.i}</b> <time datetime={issue.dt.slice(0, 10)}>{shortDate.format(new Date(issue.dt))}</time></span>
+              <strong>{matches[0]}{matches.length > 1 && <small> +{matches.length - 1} more</small>}</strong>
+              <span aria-hidden="true">→</span>
+            </a>
+          ))}
+          <a class="back" href="#all">Back to years ↑</a>
+        </section>
+      ))}
+    </section>
+    <nav class="topic-links" aria-label="Other topics">
+      <span>More topics</span>
+      {collections.filter(item => item.slug !== topic.slug).map(item => <a href={item.href}>{item.name}</a>)}
+    </nav>
+  </main>
+</Layout>

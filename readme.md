@@ -33,3 +33,11 @@ For each confirmed failure set `status` to `missing` and `checked` to the last c
 The issue renderer adds a badge and an unlisted, noindex page under `/unavailable/` for each missing issue link. The original issue files, search text and RSS content stay intact. The website build makes no requests to the Internet Archive.
 
 When the same content is available at a verified new address, use `"status": "moved"` and map issue numbers to HTTPS destinations in `byIssue`. The issue page links directly to the new address without a warning. Only the listed issues change, so a competition homepage can point to the right edition in each newsletter. Keep existing snapshot details for reference.
+
+## Archive discovery
+
+The website uses three case-sensitive excerpts from three separate link labels in each of issues 1-240. Edit `src/data/issue-headlines.json` for editorial corrections. Leave the historical emails intact. Later subjects come from the original newsletter. Run `npm test` to check the excerpts and cross-links.
+
+The rules and three reading suggestions for each topic live in `src/data/discovery.js`. New issues join matching topics automatically. Related issues share keywords or topics with the current email and exclude the adjacent issues already linked below it.
+
+The sitemap and Article data use the same dates. The December 2026 archive update is a fixed baseline. New publication dates flow through to affected pages. Record a significant correction in `corrections` with its issue number and ISO date, and update the baseline only for a material archive-wide change. Omit unknown modification dates instead of using build timestamps.

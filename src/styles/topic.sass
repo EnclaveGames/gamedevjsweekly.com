@@ -1,0 +1,52 @@
+@use 'config' as *
+@use 'landing' as *
+
+#m-topic
+  header
+    margin-top: clamp(30px, 4vw, 48px)
+    h1
+      font-size: clamp(36px, 5vw, 52px)
+      margin: 14px 0 10px
+    p
+      max-width: 64ch
+      font-size: 18px
+  .year
+    margin-top: 32px
+    h3
+      font-size: 23px
+      border-left: 5px solid $g-color-highlight
+      padding-left: 12px
+      margin-bottom: 12px
+  .entry
+    display: grid
+    grid-template-columns: 130px 1fr auto
+    align-items: baseline
+    gap: 14px
+    border-top: 1px solid $line
+    padding: 14px 10px
+    text-decoration: none
+    b
+      display: inline-block
+      min-width: 48px
+    time, small
+      font-size: 15px
+      color: #475f73
+      font-weight: $t-wgt-regular
+    small
+      white-space: nowrap
+    strong
+      color: $ink
+      font-weight: $t-wgt-bold
+    &:hover, &:focus-visible
+      background: $g-color-shade-5
+      strong
+        text-decoration: underline
+    @media (max-width: 600px)
+      grid-template-columns: 1fr auto
+      gap: 4px 10px
+      strong
+        grid-column: 1
+  .back
+    display: inline-block
+    margin: 10px 0 12px
+    font-size: 15px

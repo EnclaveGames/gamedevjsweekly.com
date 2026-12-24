@@ -1,5 +1,5 @@
 ---
-import issues from '../data/issue-index'
+import issues, { collections } from '../data/issue-index'
 import Signup from '../components/Signup.astro'
 import Layout from '../layouts/Layout.astro'
 import '../styles/archive.sass'
@@ -43,6 +43,11 @@ const years = [...new Set(issues.map(issue => yearOf(issue.at)))].map(year => {
       </div>
       <a class="i-b primary" href={latest.href}>Read the latest issue <span aria-hidden="true">→</span></a>
     </section>}
+
+    <nav class="topic-links" aria-label="Browse by topic" id="topics">
+      <span>Browse by topic</span>
+      {collections.map(topic => <a href={topic.href}>{topic.name}</a>)}
+    </nav>
 
     <section id="browse" aria-label="Browse issues">
       <div class="search" role="search" hidden>

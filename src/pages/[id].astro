@@ -1,7 +1,8 @@
 ---
 import { parse } from 'node-html-parser'
 import { renderLinks } from '../data/unavailable.js'
-import issues from '../data/issue-index'
+import issues, { related, tags, dates } from '../data/issue-index'
+import { article } from '../data/discovery.js'
 import Signup from '../components/Signup.astro'
 import { audience } from '../data/sponsorship'
 import Layout from '../layouts/Layout.astro'
@@ -27,6 +28,10 @@ const lead = issue.lead && issue.lead.length > 95
 const description = lead
   ? 'Gamedev.js Weekly #' + issue.i + ' features “' + lead + '” and more web game development links.'
   : 'Read Gamedev.js Weekly #' + issue.i + ' for web game development news, tools and games.'
+const recommendations = related.get(issue.i)
+const topics = tags.get(issue)
+const metadata = article(issue, Astro.site, dates.get(issue.href))
+const json = JSON.stringify(metadata).replace(/</g, '\\u003c')
 const sections: { id: string, label: string }[] = []
 // Keep Mailchimp's body and any existing section links intact.
 const body = renderLinks(issue).content.replace(/<h2\b([^>]*)>([\s\S]*?)<\/h2>/gi, (html: string, attrs: string, inner: string) => {
@@ -41,6 +46,7 @@ const body = renderLinks(issue).content.replace(/<h2\b([^>]*)>([\s\S]*?)<\/h2>/g
 ---
 
 <Layout title={issueTitle} image={issue.image} desc={description}>
+  <script type="application/ld+json" is:inline set:html={json}></script>
   <main id="i" class="l-c">
     <header class="issue-header" id="top">
       <div class="issue-meta">
@@ -72,6 +78,22 @@ const body = renderLinks(issue).content.replace(/<h2\b([^>]*)>([\s\S]*?)<\/h2>/g
         <strong>{newer.title === 'Gamedev.js Weekly #' + newer.i && newer.lead ? newer.lead : newer.title}</strong>
       </a>}
     </nav>
+
+    <section class="related" aria-labelledby="related-title">
+      <h2 id="related-title">Related issues</h2>
+      <div class="recommendations">
+        {recommendations.map(item => (
+          <a href={item.href}>
+            <span>Issue #{item.i}</span>
+            <strong>{item.title}</strong>
+          </a>
+        ))}
+      </div>
+      {topics.length > 0 && <nav aria-label="Topics in this issue" class="topic-links">
+        <span>More on</span>
+        {topics.map(topic => <a href={topic.href}>{topic.name}</a>)}
+      </nav>}
+    </section>
 
     <section class="panel reader">
       <h2>Get the next issue on Friday</h2>

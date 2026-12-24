@@ -6,7 +6,7 @@ $line: #d3e1ec
 $space: clamp(18px, 3vw, 32px)
 $width: 984px
 
-$landing: ':is(#m-su, #m-s, #m-i, #m-privacy, #m-h, #m-about, #i, #m-404, #m-kit, #m-unavailable)'
+$landing: ':is(#m-su, #m-s, #m-i, #m-privacy, #m-h, #m-about, #i, #m-404, #m-kit, #m-unavailable, #m-topic)'
 
 #g-n:has(+ #{$landing})
   max-width: $width
@@ -60,6 +60,55 @@ $landing: ':is(#m-su, #m-s, #m-i, #m-privacy, #m-h, #m-about, #i, #m-404, #m-kit
     &:not(.i-b):hover
       color: $ink
       text-decoration-color: $blue
+  .topic-links
+    display: flex
+    flex-wrap: wrap
+    align-items: center
+    gap: 8px
+    margin-top: 24px
+    span
+      font-weight: $t-wgt-bold
+      margin-right: 6px
+    a
+      color: $blue
+      font-size: 15px
+      padding: 7px 13px
+      background: $g-color-shade-5
+      text-decoration: none
+      border-radius: 20px
+      &:hover, &:focus-visible
+        background: $g-color-highlight
+        color: $ink
+    @media (max-width: 600px)
+      span
+        width: 100%
+  .recommendations
+    display: grid
+    grid-template-columns: repeat(3, minmax(0, 1fr))
+    gap: 14px
+    margin-top: 16px
+    a
+      display: block
+      padding: 16px
+      border-radius: 14px
+      background: $g-color-shade-5
+      text-decoration: none
+      span
+        font-size: 15px
+        color: $blue
+      strong
+        display: block
+        color: $ink
+        font-weight: $t-wgt-bold
+        margin-top: 6px
+        line-height: 1.35
+      &:hover, &:focus-visible
+        background: $g-color-brand-20
+        strong
+          text-decoration: underline
+    @media (max-width: 700px)
+      grid-template-columns: 1fr
+      gap: 10px
   .actions
     display: flex
     align-items: center
