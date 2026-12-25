@@ -39,6 +39,38 @@ function checkPreview(doc, path, site, issue, skip, previews, fail) {
   previews.set(asset, size)
 }
 
+// Compare the sitemap with the canonical pages that a reader can reach by
+// following HTML links. A file existing on disk alone doesn't guarantee either.
+async function checkDiscovery(root, site, expected, links, errors) {
+  const read = path => readFile(join(root, path), 'utf8')
+  const locations = xml => parse(xml).querySelectorAll('loc').map(node => node.text.trim())
+  const index = locations(await read('sitemap-index.xml'))
+  const urls = new Set()
+  for (const map of index) {
+    const { origin, pathname } = new URL(map)
+    if (origin !== new URL(site).origin || !/^\/sitemap-\d+\.xml$/.test(pathname)) {
+      errors.push('Unexpected sitemap ' + map)
+      continue
+    }
+    for (const url of locations(await read(pathname))) {
+      if (urls.has(url)) errors.push('Duplicate sitemap entry ' + url)
+      urls.add(url)
+    }
+  }
+  const depth = new Map([['/', 0]])
+  for (const [page, level] of depth) {
+    for (const target of links.get(page) || []) {
+      if (expected.has(target) && !depth.has(target)) depth.set(target, level + 1)
+    }
+  }
+  for (const page of expected) {
+    if (!depth.has(page)) errors.push('No HTML link path from home to ' + page)
+    if (!urls.delete(new URL(page, site).href)) errors.push('Missing from sitemap ' + page)
+  }
+  for (const url of urls) errors.push('Noncanonical sitemap URL ' + url)
+  console.log('Discovery:', expected.size, 'indexable pages,', depth.size, 'reachable, max depth', Math.max(...depth.values()), 'clicks')
+}
+
 // Run against the final minified output, including files copied from public/.
 export async function checkSite(root, site, issues) {
   const files = new Set((await readdir(root, { recursive: true, withFileTypes: true }))
@@ -46,6 +78,9 @@ export async function checkSite(root, site, issues) {
   const pages = new Map()
   const errors = []
   const titles = new Map()
+  const links = new Map()
+  const headings = new Set()
+  const descriptions = new Set()
   const references = []
   const images = new Set()
   const previews = new Map()
@@ -64,6 +99,11 @@ export async function checkSite(root, site, issues) {
     if (!skip) {
       if (titles.has(title)) fail('duplicate title with ' + titles.get(title))
       titles.set(title, path)
+      links.set(path, new Set())
+      const h1 = doc.querySelectorAll('h1')
+      if (h1.length !== 1 || !h1[0]?.text.trim()) fail('expected one nonempty H1')
+      headings.add(h1[0]?.text.trim())
+      descriptions.add(doc.querySelector('meta[name=description]')?.getAttribute('content')?.trim())
       if (canon.length !== 1 || canon[0].getAttribute('href') !== new URL(path, site).href) fail('wrong canonical')
     } else if (canon.length || !(path === '/404' || path.startsWith('/unavailable/'))) fail('unexpected robots or canonical tag')
     checkPreview(doc, path, site, paths.get(path), skip, previews, fail)
@@ -95,7 +135,9 @@ export async function checkSite(root, site, issues) {
         if (url.hostname !== new URL(site).hostname) continue
         const local = decodeURIComponent(url.pathname).replace(/\/$/, '') || '/'
         if (image) images.add(local)
-        references.push([path, redirects.get(local) || local, url.hash.slice(1)])
+        const target = redirects.get(local) || local
+        if (selector === 'a[href]') links.get(path)?.add(target)
+        references.push([path, target, url.hash.slice(1)])
       }
     }
   }
@@ -114,6 +156,8 @@ export async function checkSite(root, site, issues) {
       errors.push('Invalid social preview ' + asset + ' (' + format + ' ' + width + 'x' + height + ', advertised ' + size + ')')
     }
   }
+  await checkDiscovery(root, site, new Set(titles.values()), links, errors)
+  console.log('Unique H1s:', headings.size, 'unique descriptions:', descriptions.size, 'issues:', issues.length)
   if (errors.length) throw new Error('Site checks failed\n' + [...new Set(errors)].slice(0, 25).join('\n'))
   console.log('Checked', pages.size, 'pages,', images.size, 'images,', previews.size, 'social previews and', references.length, 'internal references')
 }
