@@ -18,5 +18,11 @@ jobs:
         with:
           node-version: '24'
       - run: npm ci --ignore-scripts
+      - name: Exercise a production rebuild and verify the backup is idempotent
+        if: github.event_name == 'push' && github.ref == 'refs/heads/weekly-reader-tools'
+        run: |
+          CF_PAGES=1 CF_PAGES_BRANCH=main npm run build
+          test -s "dist/$(cat archive/latest.txt).html"
+          node --input-type=module -e "import { sync } from './scripts/sync.js'; if (await sync() !== 0) throw new Error('Second import was not empty')"
       - run: npm test
       - run: npm run build

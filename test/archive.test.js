@@ -71,3 +71,55 @@ test('stop before writing a gap, stale feed, template change or unsafe asset', a
   }
   assert.deepEqual(await readdir(root), [])
 })
+
+test('a Cloudflare rebuild checks only the sent folder and imports new public content and art once', async t => {
+  const root = await temporary(t)
+  const calls = []
+  const auth = 'test-authorization'
+  const apiRequest = async (input, options) => {
+    const url = new URL(input)
+    calls.push({ url, options })
+    if (url.pathname === '/3.0/campaigns') {
+      const row = { id: 'abc677', send_time: '2026-12-25T12:45:00+00:00',
+        settings: { subject_line: 'Issue #677: Mojo Ski, Preá, and Dying Dreams' },
+        social_card: { image_url: cover } }
+      return Response.json({ total_items: 3, campaigns: [
+        { ...row, id: 'old', settings: { subject_line: 'Issue #676: older' } },
+        { ...row, id: 'other', settings: { subject_line: 'Other campaign' } },
+        row
+      ] })
+    }
+    const html = feed(677).toString().split('<![CDATA[')[1].split(']]>')[0].replace(/^<meta[^>]+>/, '')
+    return Response.json({ archive_html: html, html: 'Do not publish the private template' })
+  }
+  const options = { root, current, auth, apiRequest, request: request(null) }
+  assert.equal(await sync(options), 1)
+  assert.deepEqual(calls.map(call => call.url.pathname), ['/3.0/campaigns', '/3.0/campaigns/abc677/content'])
+  for (const { url, options } of calls) {
+    assert.equal(url.origin, 'https://us3.api.mailchimp.com')
+    assert.equal(options.headers.Authorization, auth)
+    assert.equal(options.redirect, 'error')
+  }
+  const params = calls[0].url.searchParams
+  assert.equal(params.get('status'), 'sent')
+  assert.equal(params.get('folder_id'), '73571a9f27')
+  assert.equal(params.get('since_send_time'), current.dt)
+  assert.equal(calls[1].url.searchParams.get('fields'), 'archive_html')
+  const json = await readFile(join(root, 'archive/677.json'), 'utf8')
+  assert.doesNotMatch(json, /abc677|private|test-authorization|mcusercontent|utm_/)
+  const row = JSON.parse(json)
+  assert.equal(row.title, 'Mojo Ski, Preá, and Dying Dreams')
+  assert.equal(row.image, '/issues/677.png')
+  assert.equal((await readFile(join(root, 'archive/latest.txt'), 'utf8')).trim(), '677')
+  assert.equal(await sync({ ...options, current: { i: 677, dt: row.published } }), 0)
+  assert.equal(calls.length, 3)
+})
+
+test('an empty folder never imports another send, a failed connection can use public RSS', async t => {
+  const root = await temporary(t)
+  const options = { root, current, auth: 'test', request: request(feed(677)) }
+  const empty = async () => Response.json({ total_items: 0, campaigns: [] })
+  assert.equal(await sync({ ...options, apiRequest: empty }), 0)
+  assert.deepEqual(await readdir(root), [])
+  assert.equal(await sync({ ...options, apiRequest: async () => new Response(null, { status: 503 }) }), 1)
+})

@@ -4,13 +4,15 @@ Weekly newsletter about Web Game Development. Visit [gamedevjsweekly.com](https:
 
 ## Build from the public archive
 
-Use Node 24 and run `npm ci`, `npm test`, then `npm run build`. After dependencies are installed, builds work offline with no Mailchimp account or environment variables. Both preview and production use the same local files. Run `npm run dev` for local development.
+Use Node 24 and run `npm ci`, `npm test`, then `npm run build`. Local builds, branch previews and tests use the checked-in archive offline. Cloudflare production additionally checks for newly sent issues before building. Run `npm run dev` for local development.
 
 Each `archive/NNN.json` contains an issue number, UTC publication time, title, public HTML fragment and local sharing image path. The historical import comes from the published website through #676. Issues 1-25 use the site default, 26-499 share one banner, and 500 onward have individual artwork. Files under `public/issues/` include the inline sponsor artwork used in #675. Issue 404 lives at `/issue-404` because Cloudflare reserves `/404` for errors.
 
 ## Add a Friday issue
 
-The Archive new issues workflow runs on main after merge. It checks Friday at 13:23, 16:23, 19:23 and 22:23 UTC and checks again during the week for late sends. You can also use Run workflow on main. The job needs permission to push the archive to main. It uses the repository token and the public newsletter RSS feed. No Mailchimp secret is required.
+For immediate publication, send the numbered issue from Mailchimp 01 in the Weekly folder, then retry the **latest production deployment on main** in Cloudflare Pages. The Astro configuration runs the importer before loading the issue index. It uses the existing production-only `MAILCHIMP_AUTH` header for the US3 sent folder. Newer numbered issues are appended to the temporary build checkout using archive HTML and verified artwork. No credentials, campaign IDs or raw emails are written to the site. If the folder is unavailable or the header is absent, a warning is logged and the same public RSS source as the backup is used. A successful empty folder result is respected. Check the build log for the source and new issue count. Cloudflare never writes to GitHub.
+
+The separate **Archive new issues** workflow saves a permanent copy from the public feed to main, including when Cloudflare has already published it. It also checks immediately when the importer changes on main. It checks Friday at 13:23, 16:23, 19:23 and 22:23 UTC and checks again during the week for late sends. You can also use Run workflow on main. The job needs permission to push the archive to main. It uses the repository token and the public newsletter RSS feed. GitHub does not need a Mailchimp secret.
 
 To run it locally, use `npm run archive:sync` from a clean checkout. Inspect the changes under `archive/` and `public/issues/`, run tests and build, then commit those files together. The importer appends consecutive numbered issues, saves local PNGs and updates `archive/latest.txt`. Existing issues are never overwritten. For a corrected send, review and edit the existing public record.
 

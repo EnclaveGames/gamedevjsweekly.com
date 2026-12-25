@@ -4,6 +4,7 @@ import { mkdir, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { publicPng } from './artwork.js'
+import { folderIssues, issueSubject } from './mailchimp.js'
 import { cleanBody, validateIssue } from '../src/data/public-issue.js'
 import archive from '../src/data/archive.js'
 
@@ -26,20 +27,19 @@ export function readFeed(xml) {
   if (channel?.title !== 'Gamedev.js Weekly Archive Feed' || !channel.item) throw new Error('Invalid public newsletter feed')
   const latest = new Map()
   for (const item of [channel.item].flat()) {
-    const m = /^Issue #(\d+):\s*(.+)$/i.exec(item.title)
-    if (!m) continue
-    const number = Number(m[1])
+    const subject = issueSubject(item.title)
+    if (!subject) continue
+    const { number } = subject
     const published = new Date(item.pubDate).toISOString()
-    const title = text(m[2])
     if (!latest.has(number) || latest.get(number).published < published) {
-      latest.set(number, { number, title: title[0].toUpperCase() + title.slice(1), published, body: item.description })
+      latest.set(number, { ...subject, published, body: item.description })
     }
   }
   if (!latest.size) throw new Error('No numbered campaigns in feed')
   return [...latest.values()].sort((a, b) => a.number - b.number)
 }
 
-export async function prepareIssue({ number, published, title, body }, request = download) {
+export async function prepareIssue({ number, published, title, body, cover }, request = download) {
   const page = parse(body)
   const blocks = page.querySelectorAll('.mcnTextContent')
   const [heading, introduction, ...sections] = blocks[1]?.childNodes.filter(el => el.rawTagName || el.text.trim()) || []
@@ -60,7 +60,7 @@ export async function prepareIssue({ number, published, title, body }, request =
     assets.set(filename, await publicPng(await request(remote.href)))
     return filename
   }
-  const image = await saveImage(page.querySelector('meta[property="og:image"]')?.getAttribute('content'))
+  const image = await saveImage(page.querySelector('meta[property="og:image"]')?.getAttribute('content') || cover)
   const article = parse(sections.map(e => e.toString()).join(''))
   let position = 0
   for (const img of article.querySelectorAll('img')) {
@@ -80,9 +80,25 @@ export async function prepareIssue({ number, published, title, body }, request =
   return { row, assets }
 }
 
-export async function sync({ root = process.cwd(), current = archive[0], request = download } = {}) {
-  const items = readFeed((await request(feed)).toString('utf8'))
-  if (items.at(-1).number < current.i) throw new Error('Stale feed. Check the latest campaign.')
+export async function sync({
+  root = process.cwd(), current = archive[0], request = download, auth, apiRequest
+} = {}) {
+  let items
+  if (auth?.trim()) {
+    try {
+      items = await folderIssues(current, auth, apiRequest)
+      console.log('Checked sent issues in the Mailchimp 01 folder after #' + current.i)
+    } catch {
+      // Do not log request errors or Mailchimp response bodies in build logs.
+      console.warn('Mailchimp folder unavailable. Checking the public archive feed instead.')
+    }
+  }
+  // An empty folder result is authoritative. Only use the feed as the
+  // independent GitHub importer or when the folder could not be queried.
+  if (!items) {
+    items = readFeed((await request(feed)).toString('utf8'))
+    if (items.at(-1).number < current.i) throw new Error('Stale feed. Check the latest campaign.')
+  }
   const pending = []
   let previous = current
   for (const item of items.filter(item => item.number > current.i)) {
@@ -105,5 +121,8 @@ export async function sync({ root = process.cwd(), current = archive[0], request
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  console.log('New public issues saved:', await sync())
+  const production = process.argv[2] === '--cloudflare'
+  const auth = production ? process.env.MAILCHIMP_AUTH : undefined
+  if (production && !auth?.trim()) console.warn('No MAILCHIMP_AUTH. Checking the public archive feed.')
+  console.log('New public issues saved:', await sync({ auth }))
 }

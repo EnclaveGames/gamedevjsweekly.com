@@ -1,11 +1,19 @@
 import fs from 'node:fs/promises'
+import { execFileSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 
 import { defineConfig } from 'astro/config'
 import sitemap          from '@astrojs/sitemap'
-import issues, { dates } from './src/data/issue-index.js'
 import { checkSite } from './scripts/check-site.js'
 import { minify }       from 'html-minifier-terser'
+
+// On a production retry Cloudflare checks out the same commit again. Refresh its
+// temporary checkout before Astro or the sitemap loads the cached issue index.
+// The importer reads the old index in its own Node process. It never pushes.
+if (process.env.CF_PAGES === '1' && process.env.CF_PAGES_BRANCH === 'main') {
+  execFileSync(process.execPath, ['scripts/sync.js', '--cloudflare'], { stdio: 'inherit' })
+}
+const { default: issues, dates } = await import('./src/data/issue-index.js')
 
 // https://astro.build/config
 const site = 'https://gamedevjsweekly.com'

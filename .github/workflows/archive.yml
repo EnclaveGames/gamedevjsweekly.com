@@ -1,6 +1,14 @@
 name: Archive new issues
 
 on:
+  # Verify and save any pending issue immediately when the importer changes.
+  # Archive-only commits cannot trigger another import.
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/sync.js'
+      - 'scripts/mailchimp.js'
+      - '.github/workflows/archive.yml'
   schedule:
     # UTC. Recheck late Friday and over the weekend for delayed sends.
     - cron: '23 13,16,19,22 * * 5'
