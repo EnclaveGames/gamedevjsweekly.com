@@ -53,6 +53,10 @@ The sitemap and Article data use the same dates. The December 2026 archive updat
 
 Use `/topics` for the topic directory and `/archive?category=games` for a category. Search within a category jumps to the matching section. Random issue uses the entire archive initially and respects explicit filters. Share links use the production canonical. In a publication confirmation, link to `/featured?issue=676` with the published number substituted. The embed contains only a link and an SVG image.
 
+### Social previews
+
+The homepage and every section have their own 1200 by 630 PNG for Open Graph and X. `src/data/social-cards.js` maps routes to headlines, captions and illustrations. Add new sections there. Topic pages get a card automatically from their collection name. To customise a topic, add its caption and matching `src/assets/social/<slug>.webp`. The source illustrations are build inputs. Share the page URL, with no separate attachment.
+
 The first 499 issues get individual 1200 by 630 PNG social cards at build time. Issue #500 onward keeps the original art. Display-only title corrections are in `specialTitles`. Neither the archive sources nor the RSS content are rewritten.
 
-Every Astro production build checks the final HTML for broken internal pages and fragments, missing image files, duplicate or missing titles, incorrect canonicals, absent issue pages and invalid issue metadata. An error stops the build before deployment. External destinations still need a separate link audit.
+Every Astro production build checks the final HTML for broken internal pages and fragments, missing image files, duplicate or missing titles, incorrect canonicals, mismatched social tags or image dimensions, absent issue pages and invalid issue metadata. An error stops the build before deployment. External destinations still need a separate link audit.

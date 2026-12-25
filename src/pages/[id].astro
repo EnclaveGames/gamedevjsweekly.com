@@ -46,7 +46,7 @@ const body = renderLinks(issue).content.replace(/<h2\b([^>]*)>([\s\S]*?)<\/h2>/g
 })
 ---
 
-<Layout title={issueTitle} image={issue.image} desc={description}>
+<Layout title={issueTitle} image={issue.image} published={issue.dt} desc={description}>
   <script type="application/ld+json" is:inline set:html={json}></script>
   <main id="i" class="l-c">
     <header class="issue-header" id="top">
