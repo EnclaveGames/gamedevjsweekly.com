@@ -72,7 +72,7 @@ test('stop before writing a gap, stale feed, template change or unsafe asset', a
   assert.deepEqual(await readdir(root), [])
 })
 
-test('a Cloudflare rebuild checks only the sent folder and imports new public content and art once', async t => {
+test('a Cloudflare rebuild imports sent content once and keeps credentials on the API host', async t => {
   const root = await temporary(t)
   const calls = []
   const auth = 'test-authorization'
@@ -80,8 +80,8 @@ test('a Cloudflare rebuild checks only the sent folder and imports new public co
     const url = new URL(input)
     calls.push({ url, options })
     if (url.pathname === '/3.0/campaigns') {
-      const row = { id: 'abc677', send_time: '2026-12-25T12:45:00+00:00',
-        settings: { subject_line: 'Issue #677: Mojo Ski, Preá, and Dying Dreams' },
+      const row = { id: 'abc677', status: 'sent', send_time: '2026-12-25T12:45:00+00:00',
+        settings: { folder_id: '73571a9f27', subject_line: 'Issue #677: Mojo Ski, Preá, and Dying Dreams' },
         social_card: { image_url: cover } }
       return Response.json({ total_items: 3, campaigns: [
         { ...row, id: 'old', settings: { subject_line: 'Issue #676: older' } },
@@ -101,9 +101,9 @@ test('a Cloudflare rebuild checks only the sent folder and imports new public co
     assert.equal(options.redirect, 'error')
   }
   const params = calls[0].url.searchParams
-  assert.equal(params.get('status'), 'sent')
+  assert.equal(params.has('status'), false)
   assert.equal(params.get('folder_id'), '73571a9f27')
-  assert.equal(params.get('since_send_time'), current.dt)
+  assert.equal(params.has('since_send_time'), false)
   assert.equal(calls[1].url.searchParams.get('fields'), 'archive_html')
   const json = await readFile(join(root, 'archive/677.json'), 'utf8')
   assert.doesNotMatch(json, /abc677|private|test-authorization|mcusercontent|utm_/)
@@ -122,4 +122,87 @@ test('an empty folder never imports another send, a failed connection can use pu
   assert.equal(await sync({ ...options, apiRequest: empty }), 0)
   assert.deepEqual(await readdir(root), [])
   assert.equal(await sync({ ...options, apiRequest: async () => new Response(null, { status: 503 }) }), 1)
+})
+
+function campaign(number, status = 'save', id = 'draft' + number) {
+  return {
+    id, status, settings: { folder_id: '73571a9f27', subject_line: 'Issue #' + number + ': A new puzzle game' },
+    social_card: { image_url: cover }
+  }
+}
+
+function folderApi(rows, content, calls = []) {
+  return async input => {
+    const url = new URL(input)
+    if (url.pathname === '/3.0/campaigns') {
+      const offset = Number(url.searchParams.get('offset'))
+      return Response.json({ campaigns: rows.slice(offset, offset + 2), total_items: rows.length })
+    }
+    calls.push(url)
+    return Response.json(content)
+  }
+}
+
+const preSendTime = new Date('2026-12-25T12:40:00Z')
+const draftHtml = feed(677, story, '*|CAMPAIGN_SOCIAL_IMAGE|*').toString().split('<![CDATA[')[1].split(']]>')[0]
+
+test('only the next approved issue goes live, including an unsent draft with no send time', async t => {
+  for (const status of ['save', 'schedule', 'sending']) {
+    const root = await temporary(t)
+    const calls = []
+    const rows = [
+      { ...campaign(677), settings: { ...campaign(677).settings, folder_id: 'another' } },
+      campaign(677, 'paused'), campaign(676), campaign(678),
+      { ...campaign(677, status), send_time: status === 'save' ? '' : '2026-12-25T12:45:00Z' }
+    ]
+    const apiRequest = folderApi(rows, { archive_html: '', html: draftHtml }, calls)
+    assert.equal(await sync({ root, current, now: preSendTime, auth: 'test', apiRequest, request: request(null) }), 1)
+    assert.deepEqual(calls.map(c => c.pathname), ['/3.0/campaigns/draft677/content'])
+    assert.equal(calls[0].searchParams.get('fields'), 'archive_html,html')
+    const json = await readFile(join(root, 'archive/677.json'), 'utf8')
+    assert.doesNotMatch(json, /draft677|preSend|private|preheader|unsubscribe|utm_|mcusercontent|CAMPAIGN_SOCIAL_IMAGE/i)
+    const row = JSON.parse(json)
+    validateIssue(row, 677)
+    assert.equal(row.published, preSendTime.toISOString())
+    assert.match(row.content, /A new puzzle game/)
+    assert.equal(row.image, '/issues/677.png')
+    assert.deepEqual(await readdir(join(root, 'public/issues')), ['677.png'])
+    assert.deepEqual((await readdir(join(root, 'archive'))).sort(), ['677.json', 'latest.txt'])
+  }
+})
+
+test('the public backup sees no draft and later saves the actual sent version', async t => {
+  const root = await temporary(t)
+  const options = { root, current, apiRequest: () => assert.fail('GitHub must never query the private API') }
+  assert.equal(await sync({ ...options, request: request(feed(676)) }), 0)
+  assert.deepEqual(await readdir(root), [])
+  assert.equal(await sync({ ...options, request: request(feed(677, story.replace('A new puzzle game', 'Sent headline'))) }), 1)
+  const saved = JSON.parse(await readFile(join(root, 'archive/677.json'), 'utf8'))
+  assert.match(saved.content, /Sent headline/)
+  assert.equal(saved.published, '2026-12-25T15:00:00.000Z')
+})
+
+test('a completed send wins over a stale draft of the same number', async t => {
+  const root = await temporary(t)
+  const sent = { ...campaign(677, 'sent', 'sent677'), send_time: '2026-12-25T12:45:00Z' }
+  const calls = []
+  const apiRequest = folderApi([sent, campaign(677)], { archive_html: draftHtml.replace('*|CAMPAIGN_SOCIAL_IMAGE|*', cover) }, calls)
+  assert.equal(await sync({ root, current, auth: 'test', apiRequest, request: request(null) }), 1)
+  assert.deepEqual(calls.map(c => c.pathname), ['/3.0/campaigns/sent677/content'])
+  assert.equal(calls[0].searchParams.get('fields'), 'archive_html')
+})
+
+test('no guessing between candidates, skipping issues or releasing an incompatible draft', async t => {
+  const root = await temporary(t)
+  const options = { root, current, auth: 'test', now: preSendTime, request: request(feed(677)) }
+  const calls = []
+  assert.equal(await sync({ ...options, apiRequest: folderApi([campaign(678)], {}, calls) }), 0)
+  const duplicates = [campaign(677), campaign(677, 'save', 'other677')]
+  await assert.rejects(sync({ ...options, apiRequest: folderApi(duplicates, {}, calls) }), /Multiple drafts/)
+  assert.equal(calls.length, 0)
+  for (const html of ['', draftHtml.replace('Issue #677', 'Issue #675'), draftHtml.replace('A new puzzle game', 'private@example.org')]) {
+    await assert.rejects(sync({ ...options, apiRequest: folderApi([campaign(677)], { html }) }),
+      /Missing email content|Review email template|Review public content/)
+  }
+  assert.deepEqual(await readdir(root), [])
 })

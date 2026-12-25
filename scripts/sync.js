@@ -4,7 +4,7 @@ import { mkdir, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { publicPng } from './artwork.js'
-import { folderIssues, issueSubject } from './mailchimp.js'
+import { FolderUnavailable, folderIssues, issueSubject } from './mailchimp.js'
 import { cleanBody, validateIssue } from '../src/data/public-issue.js'
 import archive from '../src/data/archive.js'
 
@@ -39,7 +39,7 @@ export function readFeed(xml) {
   return [...latest.values()].sort((a, b) => a.number - b.number)
 }
 
-export async function prepareIssue({ number, published, title, body, cover }, request = download) {
+export async function prepareIssue({ number, published, title, body, cover, preSend }, request = download) {
   const page = parse(body)
   const blocks = page.querySelectorAll('.mcnTextContent')
   const [heading, introduction, ...sections] = blocks[1]?.childNodes.filter(el => el.rawTagName || el.text.trim()) || []
@@ -50,6 +50,7 @@ export async function prepareIssue({ number, published, title, body, cover }, re
   }
   const assets = new Map()
   async function saveImage(url, suffix = '') {
+    if (!URL.canParse(url)) throw new Error('Review artwork for issue #' + number)
     const remote = new URL(url)
     if (remote.origin !== 'https://mcusercontent.com' || remote.username || remote.password ||
         remote.search || remote.hash || !remote.pathname.startsWith('/' + account + '/images/') ||
@@ -60,7 +61,9 @@ export async function prepareIssue({ number, published, title, body, cover }, re
     assets.set(filename, await publicPng(await request(remote.href)))
     return filename
   }
-  const image = await saveImage(page.querySelector('meta[property="og:image"]')?.getAttribute('content') || cover)
+  // The raw editor template may still have a merge tag for the social image.
+  const ogImage = page.querySelector('meta[property="og:image"]')?.getAttribute('content')
+  const image = await saveImage(preSend && cover ? cover : ogImage || cover)
   const article = parse(sections.map(e => e.toString()).join(''))
   let position = 0
   for (const img of article.querySelectorAll('img')) {
@@ -81,14 +84,15 @@ export async function prepareIssue({ number, published, title, body, cover }, re
 }
 
 export async function sync({
-  root = process.cwd(), current = archive[0], request = download, auth, apiRequest
+  root = process.cwd(), current = archive[0], request = download, auth, apiRequest, now
 } = {}) {
   let items
   if (auth?.trim()) {
     try {
-      items = await folderIssues(current, auth, apiRequest)
-      console.log('Checked sent issues in the Mailchimp 01 folder after #' + current.i)
-    } catch {
+      items = await folderIssues(current, auth, apiRequest, now)
+      console.log('Checked the Mailchimp 01 folder for sent and ready issues after #' + current.i)
+    } catch (error) {
+      if (!(error instanceof FolderUnavailable)) throw error
       // Do not log request errors or Mailchimp response bodies in build logs.
       console.warn('Mailchimp folder unavailable. Checking the public archive feed instead.')
     }
@@ -117,6 +121,7 @@ export async function sync({
     await writeFile(join(root, 'archive', row.number + '.json'), JSON.stringify(row, null, 2) + '\n', { flag: 'wx' })
   }
   await writeFile(join(root, 'archive/latest.txt'), previous.i + '\n')
+  if (items.at(-1)?.preSend) console.log('Prepared pre-send issue #' + previous.i + ' for Cloudflare')
   return pending.length
 }
 

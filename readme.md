@@ -4,13 +4,18 @@ Weekly newsletter about Web Game Development. Visit [gamedevjsweekly.com](https:
 
 ## Build from the public archive
 
-Use Node 24 and run `npm ci`, `npm test`, then `npm run build`. Local builds, branch previews and tests use the checked-in archive offline. Cloudflare production additionally checks for newly sent issues before building. Run `npm run dev` for local development.
+Use Node 24 and run `npm ci`, `npm test`, then `npm run build`. Local builds, branch previews and tests use the checked-in archive offline. Cloudflare production also checks the Mailchimp 01 folder before building. Run `npm run dev` for local development.
 
 Each `archive/NNN.json` contains an issue number, UTC publication time, title, public HTML fragment and local sharing image path. The historical import comes from the published website through #676. Issues 1-25 use the site default, 26-499 share one banner, and 500 onward have individual artwork. Files under `public/issues/` include the inline sponsor artwork used in #675. Issue 404 lives at `/issue-404` because Cloudflare reserves `/404` for errors.
 
 ## Add a Friday issue
 
-For immediate publication, send the numbered issue from Mailchimp 01 in the Weekly folder, then retry the **latest production deployment on main** in Cloudflare Pages. The Astro configuration runs the importer before loading the issue index. It uses the existing production-only `MAILCHIMP_AUTH` header for the US3 sent folder. Newer numbered issues are appended to the temporary build checkout using archive HTML and verified artwork. No credentials, campaign IDs or raw emails are written to the site. If the folder is unavailable or the header is absent, a warning is logged and the same public RSS source as the backup is used. A successful empty folder result is respected. Check the build log for the source and new issue count. Cloudflare never writes to GitHub.
+1. Finish the issue and its social artwork in Mailchimp 01. Use the usual subject (`Issue #N: headline`) and matching issue number in the email.
+2. Move the next numbered draft into the Weekly folder **only when ready to publish**. Any production build, including one triggered by a push to main, can now publish it. Keep unfinished drafts outside this folder.
+3. Before sending, retry the **latest production deployment on main** in Cloudflare Pages. Look for `Prepared pre-send issue #N for Cloudflare` in the build log. Open the numbered link from the email and check the title, content and artwork. If you edit the email, rebuild again.
+4. Send the issue. GitHub backs up the final sent copy, artwork and send time automatically. A pre-send build uses its publication time until the sent copy replaces it.
+
+The production-only `MAILCHIMP_AUTH` header is sent to the US3 API. The importer accepts sent campaigns and at most one matching next issue in draft, scheduled or sending status. Paused campaigns are ignored. Duplicate drafts for the next number stop the build. Only cleaned editorial content and checked images go into Cloudflare's temporary checkout. Cloudflare never writes to GitHub. If the folder is unavailable or authorization is missing, the public RSS fallback can recover sent issues only. Check the numbered page before sending even after a successful build.
 
 The separate **Archive new issues** workflow saves a permanent copy from the public feed to main, including when Cloudflare has already published it. It also checks immediately when the importer changes on main. It checks Friday at 13:23, 16:23, 19:23 and 22:23 UTC and checks again during the week for late sends. You can also use Run workflow on main. The job needs permission to push the archive to main. It uses the repository token and the public newsletter RSS feed. GitHub does not need a Mailchimp secret.
 
