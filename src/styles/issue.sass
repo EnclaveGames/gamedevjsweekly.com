@@ -47,7 +47,12 @@
       margin: 0 0 20px
     a
       font-weight: $t-wgt-bold
-    p > a:first-child
+    .topic-anchor
+      scroll-margin-top: 20vh
+      &:target + a
+        background: #fff3bd
+        color: $ink
+    p > a:first-child, p > .topic-anchor:first-child + a
       font-size: 18px
     span
       font-size: 15px

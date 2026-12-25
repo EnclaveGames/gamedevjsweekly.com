@@ -22,37 +22,37 @@ export function displayTitle({ i, title }) {
 // Use link labels, not the footer or a passing mention in a description.
 // The three picks are hand-selected entry points into each collection.
 const topics = [
-  ['phaser', 'Phaser', /\bphaser(?:js|[234])?\b/i, [673, 669, 655],
+  ['phaser', 'Phaser tutorials and browser game examples', 'Phaser', /\bphaser(?:js|[234])?\b/i, [673, 669, 655],
     'Build a browser game with Phaser. Explore game physics, input, animation and examples from the first releases through Phaser 4.'],
-  ['three-js', 'Three.js', /\bthree\.?js\b/i, [665, 664, 662],
+  ['three-js', 'Three.js games, shaders and 3D tutorials', 'Three.js', /\bthree\.?js\b/i, [665, 664, 662],
     'Explore 3D scenes in the browser, from your first WebXR project to shaders, lighting and real-time visual effects.'],
-  ['godot', 'Godot', /\bgodot\b/i, [506, 507, 556],
+  ['godot', 'Godot tutorials and web exports', 'Godot', /\bgodot\b/i, [506, 507, 556],
     'Try building a Godot game, explore the engine’s UI tools and follow the evolution of its web exports.'],
-  ['webgl', 'WebGL', /\bwebgl2?\b/i, [528, 645, 674],
+  ['webgl', 'WebGL tutorials and rendering demos', 'WebGL', /\bwebgl2?\b/i, [528, 645, 674],
     'Learn how developers draw scenes, reduce build sizes and render text with WebGL and WebGL 2.'],
-  ['pixijs', 'PixiJS', /\bpixi\.?js\b/i, [87, 520, 676],
+  ['pixijs', 'PixiJS tutorials and 2D game tools', 'PixiJS', /\bpixi\.?js\b/i, [87, 520, 676],
     'Explore fast 2D rendering with PixiJS, from sprites and bitmap fonts to game templates and visual editors.'],
-  ['playcanvas', 'PlayCanvas', /\bplaycanvas\b/i, [169, 538, 601],
+  ['playcanvas', 'PlayCanvas games, tools and tutorials', 'PlayCanvas', /\bplaycanvas\b/i, [169, 538, 601],
     'Follow PlayCanvas through browser-based 3D games, editor updates, scripting examples and WebGPU experiments.'],
-  ['js13kgames', 'js13kGames', /\bjs13kgames\b/i, [35, 137, 666],
+  ['js13kgames', 'js13kGames entries and postmortems', 'js13kGames', /\bjs13kgames\b/i, [35, 137, 666],
     'See what developers can fit into 13 kB. Browse competition results, postmortems, tiny sound engines and code golf techniques.'],
-  ['game-jams', 'Game jams', /\bgame jams?\b/i, [24, 43, 330],
+  ['game-jams', 'Game jams, winners and postmortems', 'Game jams', /\bgame jams?\b/i, [24, 43, 330],
     'Find a theme, run your own jam and learn from other developers’ postmortems. Browse past deadlines, winners and experiments.'],
-  ['unity', 'Unity', /\bunity\b/i, [611, 632, 123],
+  ['unity', 'Unity web games and build optimization', 'Unity', /\bunity\b/i, [611, 632, 123],
     'Learn how to shrink Unity builds, bring existing projects to the browser and keep up with changes to the engine.'],
-  ['webxr', 'WebXR and WebVR', /\bweb(?:xr|vr)\b/i, [665, 381, 585],
+  ['webxr', 'WebXR and WebVR demos and tutorials', 'WebXR and WebVR', /\bweb(?:xr|vr)\b/i, [665, 381, 585],
     'Start a WebXR project, profile a headset experience and see how a developer fitted a VR game into 13 kB.'],
-  ['construct', 'Construct 2 and 3', /\bconstruct [23]\b/i, [161, 203, 145],
+  ['construct', 'Construct 2 and 3 game tutorials', 'Construct 2 and 3', /\bconstruct [23]\b/i, [161, 203, 145],
     'Browse event-based game prototypes and tutorials, from early Construct 2 experiments to the latest Construct 3 releases.'],
-  ['babylon-js', 'Babylon.js', /\bbabylon\.?js\b/i, [149, 290, 534],
+  ['babylon-js', 'Babylon.js demos and game tutorials', 'Babylon.js', /\bbabylon\.?js\b/i, [149, 290, 534],
     'Try shaders and virtual reality in Babylon.js and follow changes to the engine through game demos and release notes.'],
-  ['melonjs', 'melonJS', /\bmelon\.?js\b/i, [405, 304, 676],
+  ['melonjs', 'melonJS game tutorials and releases', 'melonJS', /\bmelon\.?js\b/i, [405, 304, 676],
     'Build a platformer or a typing game with melonJS. Explore tutorials and engine releases from the archive.'],
-  ['webgpu', 'WebGPU', /\bwebgpu\b/i, [538, 663, 672],
-    'See how game engines, editors and graphics demos use the GPU for rendering and simulation in a browser.'],
-  ['webassembly', 'WebAssembly', /\b(?:webassembly|wasm)\b/i, [165, 578, 618],
-    'Explore WebAssembly through illustrated introductions, small compilers and physics engines for browser games.'],
-  ['ludum-dare', 'Ludum Dare', /\bludum dare\b/i, [330, 545, 86],
+  ['webgpu', 'WebGPU games, graphics demos and tools', 'WebGPU', /\bwebgpu\b/i, [538, 663, 672],
+    'Build a WebGPU app with PlayCanvas, explore the SuperSplat editor and see how a browser can simulate cloth in real time.'],
+  ['webassembly', 'WebAssembly for games, compilers and physics', 'WebAssembly', /\b(?:webassembly|wasm)\b/i, [165, 578, 618],
+    'Start with a cartoon guide to WebAssembly, write a tiny Wasm compiler or try Box2D physics in a browser game.'],
+  ['ludum-dare', 'Ludum Dare games and development stories', 'Ludum Dare', /\bludum dare\b/i, [330, 545, 86],
     'Read Ludum Dare development stories and postmortems, and revisit compo entries and jam games.']
 ]
 
@@ -70,15 +70,29 @@ function keywords(issue) {
 }
 
 export function discover(issues) {
-  const collections = topics.map(([slug, name, pattern, picks, description]) => {
+  // One anchor per story, even when two topics point to the same link.
+  const targets = new Map(issues.map(issue => [issue, new Map()]))
+  const collections = topics.map(([slug, title, name, pattern, picks, description]) => {
     const entries = []
     for (const issue of issues) {
       const matches = issue.anchors.filter(label => pattern.test(label))
-      if (matches.length) entries.push({ issue, matches })
+      if (!matches.length) continue
+      const marks = targets.get(issue)
+      if (!marks.has(matches[0])) marks.set(matches[0], 'topic-' + slug)
+      const href = issue.href + '#' + marks.get(matches[0])
+      entries.push({ issue, matches, href })
     }
     const featured = picks.map(i => entries.find(entry => entry.issue.i === i)).filter(Boolean)
-    return { slug, name, description, href: '/topics/' + slug, entries, featured }
+    return { slug, title, name, description, href: '/topics/' + slug, entries, featured }
   })
+  // Rank other collections by the share of issues they have in common.
+  for (const topic of collections) {
+    const ids = new Set(topic.entries.map(entry => entry.issue.i))
+    topic.neighbors = collections.filter(item => item !== topic).map(other => {
+      const both = other.entries.filter(entry => ids.has(entry.issue.i)).length
+      return { name: other.name, href: other.href, score: both / (ids.size + other.entries.length - both) }
+    }).filter(row => row.score > 0).sort((a, b) => b.score - a.score).slice(0, 5)
+  }
   const words = new Map(issues.map(issue => [issue, keywords(issue)]))
   const tags = new Map(issues.map(issue => [issue, []]))
   for (const topic of collections) {
@@ -150,13 +164,14 @@ export function discover(issues) {
     const links = related.get(issue.i)
     dates.set(issue.href, latest(revised(issue), ...links.map(revised), ...issues.slice(Math.max(0, pos - 1), pos + 2).map(revised)))
   }
-  for (const topic of collections) dates.set(topic.href, latest(revision, ...topic.entries.map(row => revised(row.issue))))
+  const topicsRevised = '2026-12-25'
+  for (const topic of collections) dates.set(topic.href, latest(topicsRevised, ...topic.entries.map(row => revised(row.issue))))
   dates.set('/about', latest(revision, published(issues[0])))
   dates.set('/featured', latest(revision, published(issues[0])))
   dates.set('/topics', latest(revision, ...collections.map(topic => dates.get(topic.href))))
   dates.set('/archive', latest(revision, ...issues.map(revised)))
   dates.set('/', latest(revision, ...issues.slice(0, 10).map(revised)))
-  return { collections, related, tags, dates }
+  return { collections, related, tags, dates, targets }
 }
 
 export function article(issue, site, modified) {

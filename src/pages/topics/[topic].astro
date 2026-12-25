@@ -13,23 +13,24 @@ const years = [...byYear.keys()]
 const shortDate = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' })
 ---
 
-<Layout title={topic.name + ' in the archive'} desc={topic.description}>
+<Layout title={topic.title} desc={topic.description}>
   <main id="m-topic" class="l-c">
     <header id="top">
       <a href="/topics">← All topics</a>
-      <h1>{topic.name}</h1>
+      <h1>{topic.title}</h1>
       <p>{topic.description}</p>
     </header>
     <section aria-labelledby="picks">
       <h2 id="picks">Start here</h2>
       <div class="recommendations">
-        {topic.featured.map(({issue, matches}) => (
-          <a href={issue.href}>
+        {topic.featured.map(({ issue, matches, href }) => (
+          <a href={href}>
             <span>Issue #{issue.i}</span>
             <strong>{matches[0]}</strong>
           </a>
         ))}
       </div>
+      <p class="subscribe-link"><a href="/#subscribe">Subscribe for free</a> to get browser games, tools and tutorials every Friday.</p>
     </section>
     <section aria-labelledby="all">
       <h2 id="all">All {topic.entries.length} issues featuring {topic.name}</h2>
@@ -39,8 +40,8 @@ const shortDate = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'sho
       {years.map(year => (
         <section class="year">
           <h3 id={'year-' + year}>{year}</h3>
-          {byYear.get(year).map(({ issue, matches }) => (
-            <a class="entry" href={issue.href}>
+          {byYear.get(year).map(({ issue, matches, href }) => (
+            <a class="entry" href={href}>
               <span><b>#{issue.i}</b> <time datetime={issue.dt.slice(0, 10)}>{shortDate.format(new Date(issue.dt))}</time></span>
               <strong>{matches[0]}{matches.length > 1 && <small> +{matches.length - 1} more</small>}</strong>
               <span aria-hidden="true">→</span>
@@ -52,7 +53,7 @@ const shortDate = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'sho
     </section>
     <nav class="topic-links" aria-label="Other topics">
       <span>More topics</span>
-      {collections.filter(item => item.slug !== topic.slug).slice(0, 5).map(item => <a href={item.href}>{item.name}</a>)}
+      {topic.neighbors.map(item => <a href={item.href}>{item.name}</a>)}
       <a href="/topics">All topics →</a>
     </nav>
   </main>

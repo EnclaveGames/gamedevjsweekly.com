@@ -1,7 +1,7 @@
 ---
 import { parse } from 'node-html-parser'
 import { renderLinks } from '../data/unavailable.js'
-import issues, { related, tags, dates } from '../data/issue-index'
+import issues, { related, tags, dates, targets } from '../data/issue-index'
 import { article } from '../data/discovery.js'
 import Share from '../components/Share.astro'
 import Signup from '../components/Signup.astro'
@@ -35,7 +35,7 @@ const metadata = article(issue, Astro.site, dates.get(issue.href))
 const json = JSON.stringify(metadata).replace(/</g, '\\u003c')
 const sections: { id: string, label: string }[] = []
 // Keep Mailchimp's body and any existing section links intact.
-const body = renderLinks(issue).content.replace(/<h2\b([^>]*)>([\s\S]*?)<\/h2>/gi, (html: string, attrs: string, inner: string) => {
+const body = renderLinks(issue, undefined, targets.get(issue)).content.replace(/<h2\b([^>]*)>([\s\S]*?)<\/h2>/gi, (html: string, attrs: string, inner: string) => {
   const heading = parse(html).querySelector('h2')
   const label = heading?.text.trim()
   if (!label) return html

@@ -1,6 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import issues, { collections, dates, related, tags } from '../src/data/issue-index.js'
+import issues, { collections, dates, related, tags, targets } from '../src/data/issue-index.js'
+import { parse } from 'node-html-parser'
+import { renderLinks } from '../src/data/unavailable.js'
 import { article } from '../src/data/discovery.js'
 import headlines from '../src/data/issue-headlines.json' with { type: 'json' }
 
@@ -69,4 +71,28 @@ test('category search separates articles and games, preserving anchor targets', 
   assert.ok(groups.tools.length >= 2)
   assert.notEqual(groups.games[0].id, groups.articles[0].id)
   assert.ok(groups.tools.every(section => section.text))
+})
+
+test('topic links open at the promised story, including shared and unavailable links', () => {
+  assert.equal(new Set(collections.map(topic => topic.title)).size, collections.length)
+  for (const topic of collections) {
+    assert.ok(topic.title && topic.neighbors.length > 0)
+    assert.ok(topic.neighbors.every(item => item.href !== topic.href && item.score > 0))
+    for (const entry of topic.entries) {
+      const [path, id] = entry.href.split('#')
+      assert.equal(path, entry.issue.href)
+      assert.equal(targets.get(entry.issue).get(entry.matches[0]), id)
+    }
+  }
+  for (const [issue, marks] of targets) {
+    if (!marks.size) continue
+    const doc = parse(renderLinks(issue, undefined, marks).content)
+    for (const [label, id] of marks) {
+      const nodes = doc.querySelectorAll('#' + id)
+      assert.equal(nodes.length, 1, issue.href + '#' + id)
+      const a = nodes[0].nextElementSibling
+      assert.equal(a?.rawTagName, 'a')
+      assert.equal(a.text.replace(/\s+/g, ' ').trim().replace(/ Link unavailable$/, ''), label)
+    }
+  }
 })

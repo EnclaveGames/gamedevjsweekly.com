@@ -16,5 +16,5 @@ const issues = archive.map(issue => {
     linkCount: body.querySelectorAll('a[href]').length, groups: sectionsOf(issue.content), text: clean(body.structuredText) }
 })
 
-export const { collections, related, tags, dates } = discover(issues)
+export const { collections, related, tags, dates, targets } = discover(issues)
 export default issues
