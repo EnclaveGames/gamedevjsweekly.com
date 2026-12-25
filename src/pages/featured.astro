@@ -37,8 +37,6 @@ const code = '<a href="' + url + '"><img src="' + image + '" width="246" height=
   const html = document.querySelector<HTMLTextAreaElement>('#embed')!
   const copy = document.querySelector<HTMLButtonElement>('#copy-badge')!
   const status = document.getElementById('feedback')!
-  const query = new URL(location.href).searchParams.get('issue')
-  if (query !== null) number.value = query
   copy.hidden = false
   function update() {
     const i = number.valueAsNumber
@@ -59,7 +57,14 @@ const code = '<a href="' + url + '"><img src="' + image + '" width="246" height=
     status.textContent = 'Links to issue #' + i
     html.value = '<a href="' + url + '"><img src="' + html.dataset.image + '" width="246" height="60" alt="' + label + '"></a>'
   }
-  update()
+  function selectIssue() {
+    // All issue pages share one HTTP resource. Honour old emails and bookmarks.
+    const fragment = new URLSearchParams(location.hash.slice(1))
+    number.value = fragment.get('issue') ?? new URL(location.href).searchParams.get('issue') ?? number.defaultValue
+    update()
+  }
+  selectIssue()
+  window.addEventListener('hashchange', selectIssue)
   number.addEventListener('input', update)
   copy.addEventListener('click', async () => {
     try {

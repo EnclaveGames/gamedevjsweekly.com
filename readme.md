@@ -51,7 +51,7 @@ The sitemap and Article data use the same dates. The December 2026 archive updat
 
 ## Reader tools and deployment checks
 
-Use `/topics` for the topic directory and `/archive?category=games` for a category. Search within a category jumps to the matching section. Random issue uses the entire archive initially and respects explicit filters. Share links use the production canonical. In a publication confirmation, link to `/featured?issue=676` with the published number substituted. The embed contains only a link and an SVG image.
+Use `/topics` for the topic directory and `/archive?category=games` for a category. Search within a category jumps to the matching section. Random issue uses the entire archive initially and respects explicit filters. Share links use the production canonical. In a publication confirmation, link to `/featured#issue=676` with the published number substituted. The fragment preselects the badge without creating a separate page to crawl for every issue. Bookmarks using `?issue=676` still work. The embed contains only a link and an SVG image.
 
 ### Social previews
 

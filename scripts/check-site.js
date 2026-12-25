@@ -108,6 +108,8 @@ export async function checkSite(root, site, issues) {
     } else if (canon.length || !(path === '/404' || path.startsWith('/unavailable/'))) fail('unexpected robots or canonical tag')
     checkPreview(doc, path, site, paths.get(path), skip, previews, fail)
     if (paths.has(path)) {
+      const badge = doc.querySelector('.share a[href^="/featured"]')
+      if (badge?.getAttribute('href') !== '/featured#issue=' + paths.get(path).i) fail('wrong badge issue')
       paths.delete(path)
       if (doc.querySelectorAll('.related .recommendations a').length !== 3) fail('expected three related issues')
       const json = JSON.parse(doc.querySelector('script[type="application/ld+json"]')?.innerHTML || '{}')
@@ -119,6 +121,8 @@ export async function checkSite(root, site, issues) {
       const id = parse(tag + '</section>').querySelector('section')?.getAttribute('id')
       if (id) ids.add(id)
     }
+    // The badge form also accepts a client-side selection for any published issue.
+    if (path === '/featured') for (const issue of issues) ids.add('issue=' + issue.i)
     pages.set(path, ids)
     for (const [selector, attr, image] of [
       ['a[href]', 'href', false], ['link[rel=stylesheet]', 'href', false], ['script[src]', 'src', false],
