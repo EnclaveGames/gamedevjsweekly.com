@@ -12,8 +12,8 @@ const pages = [
   ['privacy', 'Privacy policy', 'How we handle your data.'],
   ['featured', 'Get your\nbadge', 'Show readers where your\nproject was featured.'],
   ['topics', 'Browse\nby topic', 'Game engines, graphics\nand game jams.'],
-  ['404', 'Page not found', 'Try searching the\nnewsletter archive.', 'weekly-archive.svg'],
-  ['unavailable', 'Link\nunavailable', 'Look for a saved copy\nof the page.', 'weekly-archive.svg']
+  ['404', 'Page not found', 'Try searching the\nnewsletter archive.'],
+  ['unavailable', 'Link\nunavailable', 'Look for a saved copy\nof the page.']
 ]
 
 const captions = {
